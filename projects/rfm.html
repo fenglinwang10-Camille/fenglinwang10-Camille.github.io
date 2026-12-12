@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which grocery customers should we keep, and which should we win back? · Fenglin Wang</title>
+<meta name="claude:search" content="A personal portfolio site for a mathematics undergraduate seeking a data analyst internship, in English with a Chinese toggle. It opens with a white big-type hero and a blue-gradient about section with a photo, then deep navy sections: four project case studies written as problem, method, result and my role, with dashboard screenshots and labelled illustrative diagrams, plus experience, education, skills with evidence and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1a30;--bg2:#0e2140;--card:#13294a;--line:#24406a;--ink:#ffffff;--mute:#a7b6cc;--sky:#8eb4e3;--pink:#c9a96e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+html[data-lang=zh] .en,html[data-lang=en] .zh{display:none}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:300}
+h1{font-size:clamp(48px,8vw,104px);letter-spacing:-.02em}
+h2{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.01em}
+h3{font-size:clamp(24px,2.4vw,30px);font-weight:500}
+p{margin:0 0 14px}
+a{color:var(--sky)}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:9;background:rgba(11,26,48,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:12px 0;max-width:1240px}
+nav{padding-inline:max(5vw,16px)}
+.logo{font-weight:700;color:var(--ink);text-decoration:none;font-size:18px}
+.logo i{font-style:normal;color:var(--pink)}
+.links{display:flex;gap:22px;flex:1;justify-content:flex-end;overflow-x:auto}
+.links a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:10px 0}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;background:var(--card);border-radius:99px;padding:3px}
+.lang button{font:600 14px "Hanken Grotesk",sans-serif;background:none;color:var(--mute);border:0;min-width:48px;min-height:38px;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;min-height:min(78vh,760px)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--sky);font-weight:500;margin-bottom:22px}
+.dot{width:9px;height:9px;border-radius:50%;background:#c9a96e;box-shadow:0 0 0 5px rgba(201,169,110,.15)}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:32em;margin:26px 0 30px}
+.lede b{color:var(--ink);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--card)}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#0b1a30}
+.btn.main:hover{background:#dcc08a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chips span{font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.art{position:relative}
+.art svg{width:100%;height:auto;display:block}
+.float{position:absolute;background:rgba(17,53,89,.92);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.float b{display:block;font-size:30px;font-weight:600;line-height:1.1}
+.float span{font-size:13px;color:var(--mute)}
+.f1{left:3%;top:0}.f2{left:3%;top:21%}
+@media(max-width:600px){.float{position:static;display:inline-block;margin:10px 8px 0 0}}
+.f1 b{color:var(--pink)}.f2 b{color:var(--sky)}
+.grow{transform-origin:bottom;transform-box:fill-box;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both}
+.grow:nth-of-type(2){animation-delay:.12s}.grow:nth-of-type(3){animation-delay:.24s}
+@keyframes grow{from{transform:scaleY(0)}}
+.draw{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2s .5s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.strip{background:var(--bg2);border-block:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stats b{display:block;font-size:clamp(36px,4.4vw,58px);font-weight:300;line-height:1;margin-bottom:10px}
+.stats div:nth-child(odd) b{color:var(--sky)}.stats div:nth-child(even) b{color:var(--pink)}
+.stats span{color:var(--mute);font-size:15px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.head p{color:var(--mute);max-width:30em;margin:0}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.5vw,48px);margin-bottom:28px;transition:transform .3s,border-color .3s}
+.case:hover{transform:translateY(-4px);border-color:#3a5a86}
+.case.flip .shot{order:-1}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.t1{background:rgba(201,169,110,.16);color:var(--pink)}.t2{background:rgba(142,180,227,.16);color:var(--sky)}
+.case h3{margin-bottom:12px}
+.case .q{color:var(--mute)}
+.case ul{margin:0 0 18px;padding:0;list-style:none}
+.case li{padding:8px 0 8px 22px;border-top:1px solid var(--line);position:relative;font-size:16px}
+.case li::before{content:"";position:absolute;left:2px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--sky)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 20px}
+.nums b{display:block;font-size:clamp(26px,2.8vw,36px);font-weight:400;line-height:1.1}
+.nums span{font-size:13px;color:var(--mute);line-height:1.35;display:block}
+.case.c1 .nums b{color:var(--pink)}.case.c2 .nums b{color:var(--sky)}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 20px}
+.sk div{background:var(--bg);border-radius:14px;padding:12px 14px}
+.sk b{display:block;font-size:16px;font-weight:600;line-height:1.25;margin-bottom:4px}
+.case.c1 .sk b{color:var(--pink)}.case.c2 .sk b{color:var(--sky)}
+.sk div>span{font-size:13px;color:var(--mute);line-height:1.4;display:block}
+.flow{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.5vw,28px)}
+.flow .ft{color:var(--mute);font-size:14px;margin-bottom:14px}
+.flow ol{list-style:none;margin:0;padding:0;position:relative}
+.flow li{position:relative;padding:0 0 20px 34px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{content:"";position:absolute;left:6px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 5px rgba(142,180,227,.15)}
+.flow li:last-child::before{background:var(--pink);box-shadow:0 0 0 5px rgba(201,169,110,.18)}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:11px;top:22px;bottom:2px;width:2px;background:var(--line)}
+.flow .st{font-weight:600;font-size:17px}
+.flow .sd{grid-column:1;color:var(--mute);font-size:14.5px;line-height:1.45;margin-top:2px}
+.flow .skl{grid-column:2;grid-row:1/span 2;font-size:12.5px;font-weight:600;color:var(--sky);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap;align-self:center}
+@media(max-width:600px){.sk{grid-template-columns:minmax(0,1fr)}.flow li{grid-template-columns:minmax(0,1fr)}.flow .skl{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}}
+.pgw{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.3)}.pg{width:100%;height:auto;display:block}
+html[data-lang=zh] svg .en,html[data-lang=en] svg .zh{display:none}
+.sfhero{background:#fff;color:#0b1a30;min-height:min(82vh,780px);display:flex;align-items:center;padding:80px max(5vw,16px) 120px;font-family:Montserrat,"PingFang SC","Microsoft YaHei",sans-serif}
+.sfhero .wrap{width:100%}
+.sft{font:700 clamp(34px,4.6vw,58px)/1.2 Montserrat,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;margin-bottom:22px}
+.hl{background:linear-gradient(135deg,#1e3a8a,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sfs{color:#5b6b7b;font-size:clamp(15px,1.4vw,19px);margin-bottom:30px}
+.sfbtn{display:inline-block;font:700 clamp(17px,1.6vw,22px) Montserrat,sans-serif;color:#1e3a8a;border:2px solid #3b82f6;padding:8px 18px;text-decoration:none;transition:background .3s,color .3s}
+.sfbtn:hover{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff}
+.sfabout{position:relative;z-index:1;background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;clip-path:polygon(0 0,100% 0,100% 82%,0 100%);padding:70px max(5vw,16px) 150px;margin-top:-1px;font-family:Montserrat,"PingFang SC","Microsoft YaHei",sans-serif}
+.sfh{text-align:center;font:700 clamp(28px,3.4vw,40px) Montserrat,sans-serif;text-transform:uppercase;margin-bottom:44px}
+.sfrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.sfimg{display:flex;justify-content:center}.sfimg img{width:min(320px,100%);border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.sftxt p{font-size:16px;line-height:1.7;margin-bottom:14px}
+.sftxt mark{background:rgba(255,255,255,.18);color:#fff;font-style:italic;padding:0 4px}
+.rdl{margin-top:14px;font:500 15px Montserrat,sans-serif;color:#555}.rdl a{color:#1e3a8a;font-weight:700;text-decoration:underline;text-underline-offset:3px}.rdl a:hover{color:#3b82f6}
+.sfbtn2{display:inline-block;margin-top:8px;font:700 16px Montserrat,sans-serif;color:#fff;border:2px solid #fff;padding:8px 16px;text-decoration:none;transition:background .3s,color .3s}
+.sfbtn2:hover{background:#fff;color:#1e3a8a}
+.sfabout+.strip{border-top:0;margin-top:-140px;padding-top:180px!important}
+@media(max-width:900px){.sfrow{grid-template-columns:minmax(0,1fr)}.sftxt{text-align:center}.sfabout{clip-path:none;padding-bottom:70px}.sfhero{text-align:center;min-height:0;padding:90px 16px}.sfabout+.strip{margin-top:0;padding-top:48px!important}}
+.sfcta{display:flex;flex-wrap:wrap;gap:12px}
+.sfbtn.main{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-color:transparent}
+.pm{margin:6px 0 20px;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0}
+.pm dt,.pm dd{margin:0;padding:10px 0;border-top:1px solid var(--line)}
+.pm dt{font-weight:600;font-size:14px;color:var(--sky)}
+.case.c1 .pm dt{color:var(--pink)}
+.pm dd{font-size:15.5px;line-height:1.55}
+.pgw.realc{margin-top:16px;padding:18px 18px 12px}.chart{width:100%;height:auto;display:block;font-family:Hanken Grotesk,PingFang SC,Microsoft YaHei,sans-serif}.chart g:hover rect,.chart g:hover polyline{filter:brightness(1.15)}.illus.ok{color:var(--sky)}@media(max-width:600px){.pgw.realc{overflow-x:auto;padding:14px 10px}.chart{min-width:540px}}
+.illus{margin:2px 6px 8px;font-size:13px;font-weight:600;color:var(--pink)}
+.real{color:var(--pink);font-weight:600}
+.ev{list-style:none;margin:8px 0 0;padding:0}
+.ev li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}
+.evk{font-weight:600}.evv{color:var(--mute);text-align:right}
+a.mail{display:block;color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){.pm{grid-template-columns:minmax(0,1fr)}.pm dt{border-top:1px solid var(--line);padding-bottom:0}.pm dd{border-top:0;padding-top:4px}}
+@media(prefers-reduced-motion:reduce){.sfbtn,.sfbtn2{transition:none}}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{font-size:13px;background:var(--bg);border-radius:99px;padding:4px 11px;color:var(--mute)}
+.shot{background:#f7f7f5;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.bar{display:flex;gap:6px;padding:10px 14px;background:#e9e9e6}
+.bar i{width:10px;height:10px;border-radius:50%;background:#cfcfca}
+.bar i:first-child{background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.shot img{width:100%}
+.shot.two img+img{border-top:1px solid #e2e2de}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.small{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px)}
+.small.wip{background:none;border:1px dashed #3a5a86}
+.small h3{font-size:24px;margin-bottom:10px}
+.small p{color:var(--mute)}
+.xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,64px)}
+.tl{border-left:1px solid var(--line);padding-left:28px}
+.job{position:relative;padding-bottom:36px}
+.job::before{content:"";position:absolute;left:-34px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--pink)}
+.job .when{color:var(--sky);font-size:14px;font-weight:600}
+.job h3{font-size:22px;margin:4px 0 10px}
+.job p{color:var(--mute);margin-bottom:6px;font-size:16px}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.edu .small b{font-size:44px;font-weight:300;color:var(--sky);display:block;line-height:1;margin-bottom:10px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.skills span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:15px}
+.contact{background:linear-gradient(135deg,#14305a,#24497a);color:#fff;border-radius:32px;padding:clamp(32px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact h2{font-weight:400}
+.contact p{color:rgba(255,255,255,.88);margin-top:16px}
+.mail{font-size:clamp(20px,2.4vw,28px);font-weight:600;overflow-wrap:anywhere;margin-bottom:14px}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.w{background:#fff;color:#0b1a30}
+.contact a.gh{color:#fff}
+footer{color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 40px;text-align:center}
+@media(max-width:900px){.hero,.case,.xp,.contact{grid-template-columns:minmax(0,1fr)}.case.flip .shot{order:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.edu,.more{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}}
+@media(max-width:600px){.links{display:none}nav .wrap{justify-content:space-between}.nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.float b{font-size:22px}.float{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grow,.draw{animation:none;stroke-dashoffset:0}.case,.btn{transition:none}}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,3.5vw,56px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.2vw,44px);margin-bottom:28px;transition:transform .3s,border-color .3s}
+.pc:hover{transform:translateY(-4px);border-color:#3a5a86}.pc.flip .pci{order:-1}
+.pc h3{font-size:clamp(24px,2.4vw,32px);line-height:1.2;margin:0 0 10px}
+.pc .tags{font:600 13px/1.5 Montserrat,sans-serif;letter-spacing:.04em;color:var(--sky);margin:0 0 14px}
+.pc.c1 .tags{color:var(--pink)}
+.pc .ctx{color:var(--mute);margin:0 0 18px;font-size:16px}
+.kn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.kn div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px}
+.kn b{display:block;font:700 clamp(18px,1.8vw,23px)/1.15 Montserrat,sans-serif;color:#fff;margin-bottom:4px}
+.pc.c1 .kn b{color:var(--pink)}.pc.c2 .kn b{color:var(--sky)}
+.kn span{font-size:13px;color:var(--mute);line-height:1.35;display:block}
+.rec{margin:0 0 20px;padding:12px 14px;border-left:3px solid var(--pink);background:rgba(201,169,110,.07);border-radius:0 10px 10px 0;font-size:15px}
+.pc.c2 .rec{border-color:var(--sky);background:rgba(142,180,227,.07)}
+.rec b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.lk{display:flex;flex-wrap:wrap;gap:10px}
+.lk a{font:700 15px Montserrat,sans-serif;color:#fff;text-decoration:none;border:1.5px solid var(--sky);border-radius:999px;padding:8px 16px;transition:background .2s,color .2s}
+.lk a:hover{background:var(--sky);color:var(--bg)}
+.lk a.pri{background:var(--sky);color:var(--bg)}.lk a.pri:hover{background:#fff}
+.pci .shot img{display:block;width:100%;height:auto}
+.back{display:inline-block;margin:0 0 20px;color:var(--sky);font-weight:600;text-decoration:none}
+@media(max-width:860px){.pc{grid-template-columns:minmax(0,1fr)}.pc.flip .pci{order:0}.kn{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.pc{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="../index.html">Fenglin Wang<i>.</i></a>
+  <div class="links"><a href="../index.html#work"><span class="en">← All projects</span><span class="zh">← 全部项目</span></a></div>
+  <div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-zh" aria-pressed="false">中文</button></div>
+</div></nav>
+<section class="band" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
+  <a class="back" href="../index.html#p-rfm"><span class="en">← Back to portfolio</span><span class="zh">← 返回作品集</span></a>
+  <article class="case c2 flip">
+    <div>
+      <span class="tag t2"><span class="en">Segmentation · Retention</span><span class="zh">用户分层 · 留存</span></span>
+      <h3><span class="en">Customer segmentation that predicts, not just describes</span><span class="zh">能预测未来的用户分层</span></h3>
+      <dl class="pm"><dt><span class="en">Problem</span><span class="zh">问题</span></dt><dd><span class="en">With a small outreach budget, which grocery customers should we keep and which should we win back? The segments must predict future behaviour, not just describe the past.</span><span class="zh">运营预算有限，生鲜零售该维护哪些客户、召回哪些客户？分层要能预测未来，而不只是描述过去。</span></dd><dt><span class="en">Method</span><span class="zh">方法</span></dt><dd><span class="en">SQL joins across customer, product and transaction tables with cleaning of returns and non-retail items; ntile-based RFM on H1 data only; validation on H2; order gaps with lag and a monthly cohort matrix via self-join.</span><span class="zh">SQL 关联客户、商品、交易三张表并清洗退货与非零售品；只用上半年数据做 ntile 五分位 RFM；用下半年数据验证；lag 计算下单间隔，自连接生成月度留存矩阵。</span></dd><dt><span class="en">Result</span><span class="zh">结果</span></dt><dd><span class="en">On 1.47M line items from 2,469 households: 45% of customers (Champions) drove 76% of sales; H2 monthly retention was 96–99% vs 58–66% for the lowest group and the ranking held all 6 months; repurchase 96% vs 54%. The at-risk high-value group (11% of customers, $35.7 basket) saw H2 spend fall 7%, so it is the top win-back target with a 14-day trigger.</span><span class="zh">基于 2,469 户、147 万条交易明细：45% 的重要价值客户贡献 76% 的销售额；下半年月留存 96–99%，最低群 58–66%，排序 6 个月不变；月复购率 96% vs 54%。重要挽留客群（11% 客户，客单价 $35.7）下半年消费下降 7%，列为召回首选，以 14 天未购为触发。</span></dd><dt><span class="en">My role</span><span class="zh">我的贡献</span></dt><dd><span class="en">Solo project: SQL, Python analysis, Power BI model and the written recommendations.</span><span class="zh">个人独立项目：SQL、Python 分析、Power BI 模型和策略建议均由我完成。</span></dd></dl>
+      <div class="sk"><div><b><span class="en">Data cleaning & joins</span><span class="zh">数据清洗与关联</span></b><span><span class="en">3-table SQL joins, returns and non-retail removed</span><span class="zh">三表关联，剔除退货与非零售品</span></span></div><div><b><span class="en">Out-of-time validation</span><span class="zh">跨期验证</span></b><span><span class="en">H1 segment, H2 test, ranking held 6/6 months</span><span class="zh">上半年分层、下半年验证，6 个月稳定</span></span></div><div><b><span class="en">Retention analytics</span><span class="zh">留存分析</span></b><span><span class="en">lag order gaps, cohort matrix via self-join</span><span class="zh">lag 下单间隔、自连接留存矩阵</span></span></div></div>
+      <div class="pills"><span>SQL</span><span>pandas</span><span>RFM</span><span>Cohorts</span><span>Power BI</span></div>
+    </div>
+    <div><div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" decoding="async" src="../img/rfm-segments.png" alt="Segment share chart"><img loading="lazy" decoding="async" src="../img/rfm-retention.png" alt="Monthly cohort retention heatmap"></div><p class="note"><b class="real"><span class="en">Real output</span><span class="zh">真实产出</span></b> <span class="en">Charts from my analysis. Data: 84.51°/dunnhumby The Complete Journey, a public US grocery panel.</span><span class="zh">我的分析图表。数据：84.51°/dunnhumby The Complete Journey，美国商超公开数据。</span></p></div>
+  </article>
+  
+</div></section>
+<footer>© 2026 Fenglin Wang · <span class="en">All figures come from my own analysis of public datasets.</span><span class="zh">所有数字均来自我对公开数据集的分析。</span></footer>
+
+<script>
+{
+  const root=document.documentElement,be=document.getElementById('b-en'),bz=document.getElementById('b-zh'),cp=document.getElementById('cp');
+  const set=l=>{root.dataset.lang=l;root.lang=l==='zh'?'zh-CN':'en';be.setAttribute('aria-pressed',l==='en');bz.setAttribute('aria-pressed',l==='zh');try{localStorage.setItem('fw-lang2',l)}catch(e){}};
+  let s='en';try{s=localStorage.getItem('fw-lang2')||'en'}catch(e){}
+  if(location.hash==='#zh')s='zh';
+  set(s);
+  be.addEventListener('click',()=>set('en'));bz.addEventListener('click',()=>set('zh'));
+  cp&&cp.addEventListener('click',async()=>{const zh=root.dataset.lang==='zh';try{await navigator.clipboard.writeText('fenglinwang10@gmail.com');cp.textContent=zh?'已复制':'Copied'}catch(e){cp.textContent=zh?'请手动复制':'Select to copy'}});
+}
+</script>
+</body>
+</html>
