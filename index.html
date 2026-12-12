@@ -192,6 +192,7 @@ footer{color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 40px;text-ali
 .back{display:inline-block;margin:0 0 20px;color:var(--sky);font-weight:600;text-decoration:none}
 @media(max-width:860px){.pc{grid-template-columns:minmax(0,1fr)}.pc.flip .pci{order:0}.kn{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.pc{transition:none}}
+.more>.small:only-child{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -238,7 +239,75 @@ footer{color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 40px;text-ali
     <p><span class="en">Experiments, analysis and machine learning, each one ending in a clear finding or decision.</span><span class="zh">实验分析、数据分析和机器学习项目，每个都落到明确的结论或决策。</span></p>
   </div>
 
-  <article class="pc c1" id="p-email">
+  <article class="pc c1" id="p-rival">
+    <div class="pct">
+      <p class="tags" style="margin-bottom:6px"><span class="en">Rival Pro · AI product MVP, in progress</span><span class="zh">Rival Pro · AI 产品 MVP（开发中）</span></p>
+      <h3><span class="en">What do competitors’ users hate, and what should we build next?</span><span class="zh">竞品用户最不满意什么？我们下一步该做什么功能？</span></h3>
+      <p class="tags">AI Product · LLM Application · Prompt Design · Model Evaluation</p>
+      <p class="ctx"><span class="en">An AI competitor-analysis tool for product managers: enter 2–5 apps, it collects App Store reviews, uses Gemini to extract pain points with links back to the original reviews, and drafts SWOT, PRD and a clickable prototype.</span><span class="zh">面向产品经理的 AI 竞品分析工具：输入 2–5 款竞品，自动采集 App Store 评论，用 Gemini 提炼痛点并附原评论引用，再生成 SWOT、PRD 和可点击原型。</span></p>
+      <div class="kn"><div><b>18% / 46% / 60%</b><span><span class="en">1–2★ share: Duolingo / Speak / ELSA (sample run)</span><span class="zh">低分评论占比：Duolingo / Speak / ELSA（真实样本）</span></span></div><div><b>8 · 5 · 0</b><span><span class="en">price mentions in low-rated reviews: ELSA · Speak · Duolingo</span><span class="zh">低分评论中价格相关提及：ELSA · Speak · Duolingo</span></span></div><div><b>A1, B3…</b><span><span class="en">every AI finding cites the original review</span><span class="zh">每条 AI 结论都可点回原评论</span></span></div></div>
+      <p class="rec"><b><span class="en">Recommendation</span><span class="zh">业务建议</span></b><span class="en">For a new AI English-learning app, test flexible pricing (e.g. a student plan) first: price is the top complaint in this sample. Validate with an A/B test before building.</span><span class="zh">做 AI 英语学习新产品时，先验证更灵活的付费方式（如学生套餐）：这批样本里价格是最集中的抱怨。上线前用 A/B 实验验证。</span></p>
+      <div class="lk"><a class="pri" href="projects/rival.html"><span class="en">See the product case ↗</span><span class="zh">查看产品案例 ↗</span></a></div>
+    </div>
+    <div class="pci"><div class="pgw realc"><p class="illus ok"><span class="en">Real sample data</span><span class="zh">真实样本数据</span></p><svg class="chart" viewBox="0 0 640 470" role="img" aria-label="Share of 1-2 star reviews: Duolingo 18%, Speak 46%, ELSA Speak 60%; pain-point mentions by theme">
+<text x="0" y="16" font-size="14" fill="#ffffff" text-anchor="start" font-weight="600"><tspan class="en">Sample run: share of 1–2★ reviews</tspan><tspan class="zh">真实样本：1–2 星评论占比</tspan></text>
+<text x="0" y="53" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">Duolingo</text>
+<rect x="110" y="36" width="460" height="24" rx="4" fill="#24406a" opacity=".45"/>
+<g><title>Duolingo: 18% low ratings</title><rect x="110" y="36" width="82.8" height="24" rx="4" fill="#8eb4e3"/></g>
+<text x="200.8" y="53" font-size="13" fill="#ffffff" text-anchor="start" font-weight="700">18%</text>
+<text x="0" y="93" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">Speak</text>
+<rect x="110" y="76" width="460" height="24" rx="4" fill="#24406a" opacity=".45"/>
+<g><title>Speak: 46% low ratings</title><rect x="110" y="76" width="211.6" height="24" rx="4" fill="#8eb4e3"/></g>
+<text x="329.6" y="93" font-size="13" fill="#ffffff" text-anchor="start" font-weight="700">46%</text>
+<text x="0" y="133" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">ELSA Speak</text>
+<rect x="110" y="116" width="460" height="24" rx="4" fill="#24406a" opacity=".45"/>
+<g><title>ELSA Speak: 60% low ratings</title><rect x="110" y="116" width="276.0" height="24" rx="4" fill="#c9a96e"/></g>
+<text x="394.0" y="133" font-size="13" fill="#ffffff" text-anchor="start" font-weight="700">60%</text>
+<text x="0" y="180" font-size="14" fill="#ffffff" text-anchor="start" font-weight="600"><tspan class="en">Pain-point mentions in low-rated reviews (count)</tspan><tspan class="zh">低分评论中的痛点提及次数</tspan></text>
+<text x="181.0" y="208" font-size="12" fill="#a7b6cc" text-anchor="middle" font-weight="600"><tspan class="en">Price</tspan><tspan class="zh">价格</tspan></text>
+<text x="283.0" y="208" font-size="12" fill="#a7b6cc" text-anchor="middle" font-weight="600"><tspan class="en">Reliability</tspan><tspan class="zh">稳定性</tspan></text>
+<text x="385.0" y="208" font-size="12" fill="#a7b6cc" text-anchor="middle" font-weight="600"><tspan class="en">Speed</tspan><tspan class="zh">速度</tspan></text>
+<text x="487.0" y="208" font-size="12" fill="#a7b6cc" text-anchor="middle" font-weight="600"><tspan class="en">Usability</tspan><tspan class="zh">易用性</tspan></text>
+<text x="589.0" y="208" font-size="12" fill="#a7b6cc" text-anchor="middle" font-weight="600"><tspan class="en">Interruptions</tspan><tspan class="zh">干扰</tspan></text>
+<text x="0" y="244" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">Duolingo</text>
+<g><title>Duolingo · Price: 0</title><rect x="134.0" y="224" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.00" stroke="#24406a"/></g>
+<text x="181.0" y="247" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">0</text>
+<g><title>Duolingo · Reliability: 0</title><rect x="236.0" y="224" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.00" stroke="#24406a"/></g>
+<text x="283.0" y="247" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">0</text>
+<g><title>Duolingo · Speed: 0</title><rect x="338.0" y="224" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.00" stroke="#24406a"/></g>
+<text x="385.0" y="247" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">0</text>
+<g><title>Duolingo · Usability: 0</title><rect x="440.0" y="224" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.00" stroke="#24406a"/></g>
+<text x="487.0" y="247" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">0</text>
+<g><title>Duolingo · Interruptions: 2</title><rect x="542.0" y="224" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.34" stroke="#24406a"/></g>
+<text x="589.0" y="247" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+<text x="0" y="290" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">Speak</text>
+<g><title>Speak · Price: 5</title><rect x="134.0" y="270" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.67" stroke="#24406a"/></g>
+<text x="181.0" y="293" font-size="13" fill="#0b1a30" text-anchor="middle" font-weight="700">5</text>
+<g><title>Speak · Reliability: 0</title><rect x="236.0" y="270" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.00" stroke="#24406a"/></g>
+<text x="283.0" y="293" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">0</text>
+<g><title>Speak · Speed: 1</title><rect x="338.0" y="270" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.23" stroke="#24406a"/></g>
+<text x="385.0" y="293" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<g><title>Speak · Usability: 0</title><rect x="440.0" y="270" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.00" stroke="#24406a"/></g>
+<text x="487.0" y="293" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">0</text>
+<g><title>Speak · Interruptions: 1</title><rect x="542.0" y="270" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.23" stroke="#24406a"/></g>
+<text x="589.0" y="293" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<text x="0" y="336" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">ELSA Speak</text>
+<g><title>ELSA Speak · Price: 8</title><rect x="134.0" y="316" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="1.00" stroke="#24406a"/></g>
+<text x="181.0" y="339" font-size="13" fill="#0b1a30" text-anchor="middle" font-weight="700">8</text>
+<g><title>ELSA Speak · Reliability: 1</title><rect x="236.0" y="316" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.23" stroke="#24406a"/></g>
+<text x="283.0" y="339" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<g><title>ELSA Speak · Speed: 0</title><rect x="338.0" y="316" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.00" stroke="#24406a"/></g>
+<text x="385.0" y="339" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">0</text>
+<g><title>ELSA Speak · Usability: 1</title><rect x="440.0" y="316" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.23" stroke="#24406a"/></g>
+<text x="487.0" y="339" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<g><title>ELSA Speak · Interruptions: 1</title><rect x="542.0" y="316" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.23" stroke="#24406a"/></g>
+<text x="589.0" y="339" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<text x="0" y="424" font-size="12" fill="#a7b6cc" text-anchor="start" font-weight="400"><tspan class="en">ELSA Speak and Speak complaints cluster on price/subscription; Duolingo’s on interruptions.</tspan><tspan class="zh">ELSA Speak 和 Speak 的抱怨集中在价格/订阅；Duolingo 集中在干扰。</tspan></text>
+<text x="0" y="444" font-size="11" fill="#6b7f99" text-anchor="start" font-weight="400"><tspan class="en">Source: one real Rival Pro run, US App Store, up to 50 recent written reviews per app.</tspan><tspan class="zh">来源：Rival Pro 一次真实运行，美区 App Store，每款最多 50 条近期书面评论。</tspan></text>
+<text x="0" y="460" font-size="11" fill="#6b7f99" text-anchor="start" font-weight="400"><tspan class="en">Small sample: a directional signal, not a market-wide conclusion.</tspan><tspan class="zh">样本量小：只代表方向性信号，不是市场整体结论。</tspan></text>
+</svg></div></div>
+  </article>
+  <article class="pc c2 flip" id="p-email">
     <div class="pct">
       <h3><span class="en">Which customers are worth emailing?</span><span class="zh">哪些用户值得发送营销邮件？</span></h3>
       <p class="tags">A/B Testing · Causal Inference · Uplift Modeling</p>
@@ -249,7 +318,7 @@ footer{color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 40px;text-ali
     </div>
     <div class="pci"><div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" decoding="async" src="img/email-dashboard.png" alt="Email experiment dashboard"></div></div>
   </article>
-  <article class="pc c2 flip" id="p-rfm">
+  <article class="pc c1" id="p-rfm">
     <div class="pct">
       <h3><span class="en">Which grocery customers should we keep, and which should we win back?</span><span class="zh">有限预算下，该留住哪些客户、召回哪些客户？</span></h3>
       <p class="tags">RFM Segmentation · Cohort Retention · SQL</p>
@@ -260,7 +329,7 @@ footer{color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 40px;text-ali
     </div>
     <div class="pci"><div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" decoding="async" src="img/rfm-retention.png" alt="Monthly cohort retention heatmap"></div></div>
   </article>
-  <article class="pc c1" id="p-eeg">
+  <article class="pc c2 flip" id="p-eeg">
     <div class="pct">
       <h3><span class="en">Can we detect seizures from raw EEG signals?</span><span class="zh">能否从原始脑电信号中自动识别癫痫？</span></h3>
       <p class="tags">Time Series · Machine Learning · SVM · Bayesian Optimization</p>
@@ -301,7 +370,7 @@ footer{color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 40px;text-ali
 <text x="0" y="458" font-size="11" fill="#6b7f99" text-anchor="start" font-weight="400"><tspan class="en">Each trace is scaled to its own range; p-p = peak-to-peak amplitude.</tspan><tspan class="zh">每条曲线按各自幅度缩放；p-p = 峰峰值。</tspan></text>
 </svg></div></div>
   </article>
-  <article class="pc c2 flip" id="p-llm">
+  <article class="pc c1" id="p-llm">
     <div class="pct">
       <h3><span class="en">LLM fine-tuning &amp; evaluation</span><span class="zh">大语言模型微调与评估</span></h3>
       <p class="tags">LLM Fine-tuning · LoRA · LLM Evaluation · LLM-as-judge</p>
@@ -354,11 +423,6 @@ footer{color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 40px;text-ali
       <span class="tag t2">Excel · Risk</span>
       <h3><span class="en">Portfolio risk &amp; scenario analysis</span><span class="zh">投资组合风险与情景分析</span></h3>
       <p><span class="en">Estimated 99% Value at Risk for a five-stock portfolio with historical simulation, delta-normal and Monte Carlo methods, then compared hedging options across seven market scenarios. Coursework project.</span><span class="zh">用历史模拟、Delta-正态、蒙特卡洛三种方法估算五只股票组合的 99% VaR，并对比七种市场情景下的对冲方案。独立课程项目。</span></p>
-    </div>
-    <div class="small wip">
-      <span class="tag t1"><span class="en">In progress</span><span class="zh">进行中</span></span>
-      <h3><span class="en">An AI product, built solo</span><span class="zh">独立打造的 AI 产品</span></h3>
-      <p><span class="en">From PRD and competitor research to a working demo and an evaluation report. It will appear here when it ships.</span><span class="zh">从需求文档、竞品分析到可试用的 demo 和评测报告，完成后会放在这里。</span></p>
     </div>
   </div>
 </div></section>

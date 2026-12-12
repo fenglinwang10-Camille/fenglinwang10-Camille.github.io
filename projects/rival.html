@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rival Pro · Fenglin Wang</title>
+<meta name="claude:search" content="A personal portfolio site for a mathematics undergraduate seeking a data analyst internship, in English with a Chinese toggle. It opens with a white big-type hero and a blue-gradient about section with a photo, then deep navy sections: four project case studies written as problem, method, result and my role, with dashboard screenshots and labelled illustrative diagrams, plus experience, education, skills with evidence and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1a30;--bg2:#0e2140;--card:#13294a;--line:#24406a;--ink:#ffffff;--mute:#a7b6cc;--sky:#8eb4e3;--pink:#c9a96e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+html[data-lang=zh] .en,html[data-lang=en] .zh{display:none}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:300}
+h1{font-size:clamp(48px,8vw,104px);letter-spacing:-.02em}
+h2{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.01em}
+h3{font-size:clamp(24px,2.4vw,30px);font-weight:500}
+p{margin:0 0 14px}
+a{color:var(--sky)}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:9;background:rgba(11,26,48,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:12px 0;max-width:1240px}
+nav{padding-inline:max(5vw,16px)}
+.logo{font-weight:700;color:var(--ink);text-decoration:none;font-size:18px}
+.logo i{font-style:normal;color:var(--pink)}
+.links{display:flex;gap:22px;flex:1;justify-content:flex-end;overflow-x:auto}
+.links a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:10px 0}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;background:var(--card);border-radius:99px;padding:3px}
+.lang button{font:600 14px "Hanken Grotesk",sans-serif;background:none;color:var(--mute);border:0;min-width:48px;min-height:38px;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;min-height:min(78vh,760px)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--sky);font-weight:500;margin-bottom:22px}
+.dot{width:9px;height:9px;border-radius:50%;background:#c9a96e;box-shadow:0 0 0 5px rgba(201,169,110,.15)}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:32em;margin:26px 0 30px}
+.lede b{color:var(--ink);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--card)}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#0b1a30}
+.btn.main:hover{background:#dcc08a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chips span{font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.art{position:relative}
+.art svg{width:100%;height:auto;display:block}
+.float{position:absolute;background:rgba(17,53,89,.92);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.float b{display:block;font-size:30px;font-weight:600;line-height:1.1}
+.float span{font-size:13px;color:var(--mute)}
+.f1{left:3%;top:0}.f2{left:3%;top:21%}
+@media(max-width:600px){.float{position:static;display:inline-block;margin:10px 8px 0 0}}
+.f1 b{color:var(--pink)}.f2 b{color:var(--sky)}
+.grow{transform-origin:bottom;transform-box:fill-box;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both}
+.grow:nth-of-type(2){animation-delay:.12s}.grow:nth-of-type(3){animation-delay:.24s}
+@keyframes grow{from{transform:scaleY(0)}}
+.draw{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2s .5s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.strip{background:var(--bg2);border-block:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stats b{display:block;font-size:clamp(36px,4.4vw,58px);font-weight:300;line-height:1;margin-bottom:10px}
+.stats div:nth-child(odd) b{color:var(--sky)}.stats div:nth-child(even) b{color:var(--pink)}
+.stats span{color:var(--mute);font-size:15px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.head p{color:var(--mute);max-width:30em;margin:0}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.5vw,48px);margin-bottom:28px;transition:transform .3s,border-color .3s}
+.case:hover{transform:translateY(-4px);border-color:#3a5a86}
+.case.flip .shot{order:-1}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.t1{background:rgba(201,169,110,.16);color:var(--pink)}.t2{background:rgba(142,180,227,.16);color:var(--sky)}
+.case h3{margin-bottom:12px}
+.case .q{color:var(--mute)}
+.case ul{margin:0 0 18px;padding:0;list-style:none}
+.case li{padding:8px 0 8px 22px;border-top:1px solid var(--line);position:relative;font-size:16px}
+.case li::before{content:"";position:absolute;left:2px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--sky)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 20px}
+.nums b{display:block;font-size:clamp(26px,2.8vw,36px);font-weight:400;line-height:1.1}
+.nums span{font-size:13px;color:var(--mute);line-height:1.35;display:block}
+.case.c1 .nums b{color:var(--pink)}.case.c2 .nums b{color:var(--sky)}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 20px}
+.sk div{background:var(--bg);border-radius:14px;padding:12px 14px}
+.sk b{display:block;font-size:16px;font-weight:600;line-height:1.25;margin-bottom:4px}
+.case.c1 .sk b{color:var(--pink)}.case.c2 .sk b{color:var(--sky)}
+.sk div>span{font-size:13px;color:var(--mute);line-height:1.4;display:block}
+.flow{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.5vw,28px)}
+.flow .ft{color:var(--mute);font-size:14px;margin-bottom:14px}
+.flow ol{list-style:none;margin:0;padding:0;position:relative}
+.flow li{position:relative;padding:0 0 20px 34px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{content:"";position:absolute;left:6px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 5px rgba(142,180,227,.15)}
+.flow li:last-child::before{background:var(--pink);box-shadow:0 0 0 5px rgba(201,169,110,.18)}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:11px;top:22px;bottom:2px;width:2px;background:var(--line)}
+.flow .st{font-weight:600;font-size:17px}
+.flow .sd{grid-column:1;color:var(--mute);font-size:14.5px;line-height:1.45;margin-top:2px}
+.flow .skl{grid-column:2;grid-row:1/span 2;font-size:12.5px;font-weight:600;color:var(--sky);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap;align-self:center}
+@media(max-width:600px){.sk{grid-template-columns:minmax(0,1fr)}.flow li{grid-template-columns:minmax(0,1fr)}.flow .skl{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}}
+.pgw{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.3)}.pg{width:100%;height:auto;display:block}
+html[data-lang=zh] svg .en,html[data-lang=en] svg .zh{display:none}
+.sfhero{background:#fff;color:#0b1a30;min-height:min(82vh,780px);display:flex;align-items:center;padding:80px max(5vw,16px) 120px;font-family:Montserrat,"PingFang SC","Microsoft YaHei",sans-serif}
+.sfhero .wrap{width:100%}
+.sft{font:700 clamp(34px,4.6vw,58px)/1.2 Montserrat,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;margin-bottom:22px}
+.hl{background:linear-gradient(135deg,#1e3a8a,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sfs{color:#5b6b7b;font-size:clamp(15px,1.4vw,19px);margin-bottom:30px}
+.sfbtn{display:inline-block;font:700 clamp(17px,1.6vw,22px) Montserrat,sans-serif;color:#1e3a8a;border:2px solid #3b82f6;padding:8px 18px;text-decoration:none;transition:background .3s,color .3s}
+.sfbtn:hover{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff}
+.sfabout{position:relative;z-index:1;background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;clip-path:polygon(0 0,100% 0,100% 82%,0 100%);padding:70px max(5vw,16px) 150px;margin-top:-1px;font-family:Montserrat,"PingFang SC","Microsoft YaHei",sans-serif}
+.sfh{text-align:center;font:700 clamp(28px,3.4vw,40px) Montserrat,sans-serif;text-transform:uppercase;margin-bottom:44px}
+.sfrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.sfimg{display:flex;justify-content:center}.sfimg img{width:min(320px,100%);border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.sftxt p{font-size:16px;line-height:1.7;margin-bottom:14px}
+.sftxt mark{background:rgba(255,255,255,.18);color:#fff;font-style:italic;padding:0 4px}
+.rdl{margin-top:14px;font:500 15px Montserrat,sans-serif;color:#555}.rdl a{color:#1e3a8a;font-weight:700;text-decoration:underline;text-underline-offset:3px}.rdl a:hover{color:#3b82f6}
+.sfbtn2{display:inline-block;margin-top:8px;font:700 16px Montserrat,sans-serif;color:#fff;border:2px solid #fff;padding:8px 16px;text-decoration:none;transition:background .3s,color .3s}
+.sfbtn2:hover{background:#fff;color:#1e3a8a}
+.sfabout+.strip{border-top:0;margin-top:-140px;padding-top:180px!important}
+@media(max-width:900px){.sfrow{grid-template-columns:minmax(0,1fr)}.sftxt{text-align:center}.sfabout{clip-path:none;padding-bottom:70px}.sfhero{text-align:center;min-height:0;padding:90px 16px}.sfabout+.strip{margin-top:0;padding-top:48px!important}}
+.sfcta{display:flex;flex-wrap:wrap;gap:12px}
+.sfbtn.main{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-color:transparent}
+.pm{margin:6px 0 20px;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0}
+.pm dt,.pm dd{margin:0;padding:10px 0;border-top:1px solid var(--line)}
+.pm dt{font-weight:600;font-size:14px;color:var(--sky)}
+.case.c1 .pm dt{color:var(--pink)}
+.pm dd{font-size:15.5px;line-height:1.55}
+.pgw.realc{margin-top:16px;padding:18px 18px 12px}.chart{width:100%;height:auto;display:block;font-family:Hanken Grotesk,PingFang SC,Microsoft YaHei,sans-serif}.chart g:hover rect,.chart g:hover polyline{filter:brightness(1.15)}.illus.ok{color:var(--sky)}@media(max-width:600px){.pgw.realc{overflow-x:auto;padding:14px 10px}.chart{min-width:540px}}
+.illus{margin:2px 6px 8px;font-size:13px;font-weight:600;color:var(--pink)}
+.real{color:var(--pink);font-weight:600}
+.ev{list-style:none;margin:8px 0 0;padding:0}
+.ev li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}
+.evk{font-weight:600}.evv{color:var(--mute);text-align:right}
+a.mail{display:block;color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){.pm{grid-template-columns:minmax(0,1fr)}.pm dt{border-top:1px solid var(--line);padding-bottom:0}.pm dd{border-top:0;padding-top:4px}}
+@media(prefers-reduced-motion:reduce){.sfbtn,.sfbtn2{transition:none}}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{font-size:13px;background:var(--bg);border-radius:99px;padding:4px 11px;color:var(--mute)}
+.shot{background:#f7f7f5;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.bar{display:flex;gap:6px;padding:10px 14px;background:#e9e9e6}
+.bar i{width:10px;height:10px;border-radius:50%;background:#cfcfca}
+.bar i:first-child{background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.shot img{width:100%}
+.shot.two img+img{border-top:1px solid #e2e2de}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.small{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px)}
+.small.wip{background:none;border:1px dashed #3a5a86}
+.small h3{font-size:24px;margin-bottom:10px}
+.small p{color:var(--mute)}
+.xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,64px)}
+.tl{border-left:1px solid var(--line);padding-left:28px}
+.job{position:relative;padding-bottom:36px}
+.job::before{content:"";position:absolute;left:-34px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--pink)}
+.job .when{color:var(--sky);font-size:14px;font-weight:600}
+.job h3{font-size:22px;margin:4px 0 10px}
+.job p{color:var(--mute);margin-bottom:6px;font-size:16px}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.edu .small b{font-size:44px;font-weight:300;color:var(--sky);display:block;line-height:1;margin-bottom:10px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.skills span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:15px}
+.contact{background:linear-gradient(135deg,#14305a,#24497a);color:#fff;border-radius:32px;padding:clamp(32px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact h2{font-weight:400}
+.contact p{color:rgba(255,255,255,.88);margin-top:16px}
+.mail{font-size:clamp(20px,2.4vw,28px);font-weight:600;overflow-wrap:anywhere;margin-bottom:14px}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.w{background:#fff;color:#0b1a30}
+.contact a.gh{color:#fff}
+footer{color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 40px;text-align:center}
+@media(max-width:900px){.hero,.case,.xp,.contact{grid-template-columns:minmax(0,1fr)}.case.flip .shot{order:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.edu,.more{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}}
+@media(max-width:600px){.links{display:none}nav .wrap{justify-content:space-between}.nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.float b{font-size:22px}.float{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grow,.draw{animation:none;stroke-dashoffset:0}.case,.btn{transition:none}}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,3.5vw,56px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.2vw,44px);margin-bottom:28px;transition:transform .3s,border-color .3s}
+.pc:hover{transform:translateY(-4px);border-color:#3a5a86}.pc.flip .pci{order:-1}
+.pc h3{font-size:clamp(24px,2.4vw,32px);line-height:1.2;margin:0 0 10px}
+.pc .tags{font:600 13px/1.5 Montserrat,sans-serif;letter-spacing:.04em;color:var(--sky);margin:0 0 14px}
+.pc.c1 .tags{color:var(--pink)}
+.pc .ctx{color:var(--mute);margin:0 0 18px;font-size:16px}
+.kn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.kn div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px}
+.kn b{display:block;font:700 clamp(18px,1.8vw,23px)/1.15 Montserrat,sans-serif;color:#fff;margin-bottom:4px}
+.pc.c1 .kn b{color:var(--pink)}.pc.c2 .kn b{color:var(--sky)}
+.kn span{font-size:13px;color:var(--mute);line-height:1.35;display:block}
+.rec{margin:0 0 20px;padding:12px 14px;border-left:3px solid var(--pink);background:rgba(201,169,110,.07);border-radius:0 10px 10px 0;font-size:15px}
+.pc.c2 .rec{border-color:var(--sky);background:rgba(142,180,227,.07)}
+.rec b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.lk{display:flex;flex-wrap:wrap;gap:10px}
+.lk a{font:700 15px Montserrat,sans-serif;color:#fff;text-decoration:none;border:1.5px solid var(--sky);border-radius:999px;padding:8px 16px;transition:background .2s,color .2s}
+.lk a:hover{background:var(--sky);color:var(--bg)}
+.lk a.pri{background:var(--sky);color:var(--bg)}.lk a.pri:hover{background:#fff}
+.pci .shot img{display:block;width:100%;height:auto}
+.back{display:inline-block;margin:0 0 20px;color:var(--sky);font-weight:600;text-decoration:none}
+@media(max-width:860px){.pc{grid-template-columns:minmax(0,1fr)}.pc.flip .pci{order:0}.kn{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.pc{transition:none}}
+.dsec{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,40px);margin-bottom:22px}.dsec h3{margin:0 0 12px}.dsec p,.dsec li{color:var(--mute)}.dsec ul{padding-left:20px;margin:6px 0}.st{width:100%;border-collapse:collapse;font-size:15px}.st td{padding:8px 6px;border-top:1px solid var(--line);color:var(--mute)}.st td:first-child{color:#fff}.ok2{color:#8fd19e}.wip{color:var(--pink)}.todo{color:var(--mute)}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g2>div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}.g2 b{color:#fff;display:block;margin-bottom:4px}@media(max-width:700px){.g2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="../index.html">Fenglin Wang<i>.</i></a>
+  <div class="links"><a href="../index.html#work"><span class="en">← All projects</span><span class="zh">← 全部项目</span></a></div>
+  <div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-zh" aria-pressed="false">中文</button></div>
+</div></nav>
+<section class="band" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
+  <a class="back" href="../index.html#p-rival"><span class="en">← Back to portfolio</span><span class="zh">← 返回作品集</span></a>
+  <div class="dsec">
+    <span class="tag t1"><span class="en">Solo project · AI product MVP · in progress</span><span class="zh">个人项目 · AI 产品 MVP · 开发中</span></span>
+    <h2 style="margin:12px 0 8px">Rival Pro</h2>
+    <p style="font-size:18px;color:#fff"><span class="en">AI competitor analysis &amp; product decision platform</span><span class="zh">AI 智能竞品分析与产品决策平台</span></p>
+    <p><span class="en">Helps product managers collect competitors’ user feedback automatically, find pain points and market gaps with an LLM, and turn them into a PRD and an interactive prototype.</span><span class="zh">帮助产品经理自动收集竞品用户反馈，利用大模型发现用户痛点和市场机会，并把分析结果转化为产品需求文档和交互原型。</span></p>
+    <div class="pills"><span>Gemini API</span><span>Prompt engineering</span><span>Structured output</span><span>Python</span><span>JavaScript</span><span>SVG charts</span><span>Elo</span></div>
+  </div>
+  <div class="dsec"><h3><span class="en">The problem</span><span class="zh">要解决的问题</span></h3>
+    <p><span class="en">Scenario: your boss asks you to build an AI English-learning app. Who are the competitors, why do users pick them, what do they dislike, which needs are unmet, what should we build, and how do we validate it?</span><span class="zh">场景：老板让你做一款 AI 英语学习 App。竞争对手有哪些？用户为什么选它们？最不满意什么？哪些需求没被满足？该做什么功能？怎么验证？</span></p>
+    <ul><li><span class="en">Too many reviews to read by hand.</span><span class="zh">评论太多，人工阅读耗时。</span></li><li><span class="en">Feedback is scattered and hard to categorise.</span><span class="zh">反馈分散，难以系统归类。</span></li><li><span class="en">Conclusions get subjective and lack links to raw data.</span><span class="zh">结论容易主观，缺少原始数据支撑。</span></li><li><span class="en">Going from pain points to feature specs is repetitive work.</span><span class="zh">从痛点到功能设计有大量重复工作。</span></li></ul></div>
+  <div class="dsec"><h3><span class="en">Workflow</span><span class="zh">整体流程</span></h3><div class="pgw realc" style="margin-top:0"><p class="illus"><span class="en">Product workflow diagram</span><span class="zh">产品流程图</span></p><svg class="chart" viewBox="0 0 640 330" role="img" aria-label="Rival Pro workflow"><defs><marker id="ra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a7b6cc"/></marker></defs>
+<rect x="0" y="10" width="190" height="46" rx="12" fill="#13294a" stroke="#24406a"/>
+<text x="14" y="30" font-size="11" fill="#8eb4e3" text-anchor="start" font-weight="700">01</text><text x="14" y="46" font-size="12.5" fill="#ffffff" text-anchor="start" font-weight="600"><tspan class="en">Enter competitor names</tspan><tspan class="zh">输入竞品名称</tspan></text>
+<rect x="225" y="10" width="190" height="46" rx="12" fill="#13294a" stroke="#24406a"/>
+<text x="239" y="30" font-size="11" fill="#8eb4e3" text-anchor="start" font-weight="700">02</text><text x="239" y="46" font-size="12.5" fill="#ffffff" text-anchor="start" font-weight="600"><tspan class="en">Fetch App Store reviews</tspan><tspan class="zh">自动获取 App Store 评论</tspan></text>
+<rect x="450" y="10" width="190" height="46" rx="12" fill="#13294a" stroke="#24406a"/>
+<text x="464" y="30" font-size="11" fill="#8eb4e3" text-anchor="start" font-weight="700">03</text><text x="464" y="46" font-size="12.5" fill="#ffffff" text-anchor="start" font-weight="600"><tspan class="en">Clean &amp; count</tspan><tspan class="zh">数据清洗与统计</tspan></text>
+<rect x="450" y="90" width="190" height="46" rx="12" fill="#13294a" stroke="#24406a"/>
+<text x="464" y="110" font-size="11" fill="#8eb4e3" text-anchor="start" font-weight="700">04</text><text x="464" y="126" font-size="12.5" fill="#ffffff" text-anchor="start" font-weight="600"><tspan class="en">Rating &amp; pain-point charts</tspan><tspan class="zh">评分分布与痛点可视化</tspan></text>
+<rect x="225" y="90" width="190" height="46" rx="12" fill="#13294a" stroke="#c9a96e"/>
+<text x="239" y="110" font-size="11" fill="#c9a96e" text-anchor="start" font-weight="700">05</text><text x="239" y="126" font-size="12.5" fill="#ffffff" text-anchor="start" font-weight="600"><tspan class="en">Gemini semantic analysis</tspan><tspan class="zh">Gemini 语义分析</tspan></text>
+<rect x="0" y="90" width="190" height="46" rx="12" fill="#13294a" stroke="#24406a"/>
+<text x="14" y="110" font-size="11" fill="#8eb4e3" text-anchor="start" font-weight="700">06</text><text x="14" y="126" font-size="12.5" fill="#ffffff" text-anchor="start" font-weight="600"><tspan class="en">Side-by-side comparison</tspan><tspan class="zh">竞品横向对比</tspan></text>
+<rect x="0" y="170" width="190" height="46" rx="12" fill="#13294a" stroke="#c9a96e"/>
+<text x="14" y="190" font-size="11" fill="#c9a96e" text-anchor="start" font-weight="700">07</text><text x="14" y="206" font-size="12.5" fill="#ffffff" text-anchor="start" font-weight="600"><tspan class="en">SWOT &amp; opportunities</tspan><tspan class="zh">SWOT 与产品机会</tspan></text>
+<rect x="225" y="170" width="190" height="46" rx="12" fill="#13294a" stroke="#c9a96e"/>
+<text x="239" y="190" font-size="11" fill="#c9a96e" text-anchor="start" font-weight="700">08</text><text x="239" y="206" font-size="12.5" fill="#ffffff" text-anchor="start" font-weight="600"><tspan class="en">PRD draft</tspan><tspan class="zh">生成 PRD</tspan></text>
+<rect x="450" y="170" width="190" height="46" rx="12" fill="#13294a" stroke="#c9a96e"/>
+<text x="464" y="190" font-size="11" fill="#c9a96e" text-anchor="start" font-weight="700">09</text><text x="464" y="206" font-size="12.5" fill="#ffffff" text-anchor="start" font-weight="600"><tspan class="en">3-screen prototype</tspan><tspan class="zh">交互式原型</tspan></text>
+<rect x="450" y="250" width="190" height="46" rx="12" fill="#13294a" stroke="#24406a"/>
+<text x="464" y="270" font-size="11" fill="#8eb4e3" text-anchor="start" font-weight="700">10</text><text x="464" y="286" font-size="12.5" fill="#ffffff" text-anchor="start" font-weight="600"><tspan class="en">Export report</tspan><tspan class="zh">导出分析报告</tspan></text>
+<line x1="193" y1="33.0" x2="220" y2="33.0" stroke="#a7b6cc" stroke-width="1.5" marker-end="url(#ra)"/>
+<line x1="418" y1="33.0" x2="445" y2="33.0" stroke="#a7b6cc" stroke-width="1.5" marker-end="url(#ra)"/>
+<line x1="545.0" y1="59" x2="545.0" y2="85" stroke="#a7b6cc" stroke-width="1.5" marker-end="url(#ra)"/>
+<line x1="447" y1="113.0" x2="420" y2="113.0" stroke="#a7b6cc" stroke-width="1.5" marker-end="url(#ra)"/>
+<line x1="222" y1="113.0" x2="195" y2="113.0" stroke="#a7b6cc" stroke-width="1.5" marker-end="url(#ra)"/>
+<line x1="95.0" y1="139" x2="95.0" y2="165" stroke="#a7b6cc" stroke-width="1.5" marker-end="url(#ra)"/>
+<line x1="193" y1="193.0" x2="220" y2="193.0" stroke="#a7b6cc" stroke-width="1.5" marker-end="url(#ra)"/>
+<line x1="418" y1="193.0" x2="445" y2="193.0" stroke="#a7b6cc" stroke-width="1.5" marker-end="url(#ra)"/>
+<line x1="545.0" y1="219" x2="545.0" y2="245" stroke="#a7b6cc" stroke-width="1.5" marker-end="url(#ra)"/>
+<rect x="0" y="308" width="12" height="12" rx="3" fill="none" stroke="#c9a96e"/><text x="18" y="318" font-size="11.5" fill="#a7b6cc" text-anchor="start" font-weight="400"><tspan class="en">LLM-powered step</tspan><tspan class="zh">大模型参与的环节</tspan></text>
+</svg></div></div>
+  <div class="dsec"><h3><span class="en">Sample run: Duolingo vs Speak vs ELSA Speak</span><span class="zh">真实样本：Duolingo vs Speak vs ELSA Speak</span></h3><div class="pgw realc" style="margin-top:0"><p class="illus ok"><span class="en">Real sample data</span><span class="zh">真实样本数据</span></p><svg class="chart" viewBox="0 0 640 470" role="img" aria-label="Share of 1-2 star reviews: Duolingo 18%, Speak 46%, ELSA Speak 60%; pain-point mentions by theme">
+<text x="0" y="16" font-size="14" fill="#ffffff" text-anchor="start" font-weight="600"><tspan class="en">Sample run: share of 1–2★ reviews</tspan><tspan class="zh">真实样本：1–2 星评论占比</tspan></text>
+<text x="0" y="53" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">Duolingo</text>
+<rect x="110" y="36" width="460" height="24" rx="4" fill="#24406a" opacity=".45"/>
+<g><title>Duolingo: 18% low ratings</title><rect x="110" y="36" width="82.8" height="24" rx="4" fill="#8eb4e3"/></g>
+<text x="200.8" y="53" font-size="13" fill="#ffffff" text-anchor="start" font-weight="700">18%</text>
+<text x="0" y="93" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">Speak</text>
+<rect x="110" y="76" width="460" height="24" rx="4" fill="#24406a" opacity=".45"/>
+<g><title>Speak: 46% low ratings</title><rect x="110" y="76" width="211.6" height="24" rx="4" fill="#8eb4e3"/></g>
+<text x="329.6" y="93" font-size="13" fill="#ffffff" text-anchor="start" font-weight="700">46%</text>
+<text x="0" y="133" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">ELSA Speak</text>
+<rect x="110" y="116" width="460" height="24" rx="4" fill="#24406a" opacity=".45"/>
+<g><title>ELSA Speak: 60% low ratings</title><rect x="110" y="116" width="276.0" height="24" rx="4" fill="#c9a96e"/></g>
+<text x="394.0" y="133" font-size="13" fill="#ffffff" text-anchor="start" font-weight="700">60%</text>
+<text x="0" y="180" font-size="14" fill="#ffffff" text-anchor="start" font-weight="600"><tspan class="en">Pain-point mentions in low-rated reviews (count)</tspan><tspan class="zh">低分评论中的痛点提及次数</tspan></text>
+<text x="181.0" y="208" font-size="12" fill="#a7b6cc" text-anchor="middle" font-weight="600"><tspan class="en">Price</tspan><tspan class="zh">价格</tspan></text>
+<text x="283.0" y="208" font-size="12" fill="#a7b6cc" text-anchor="middle" font-weight="600"><tspan class="en">Reliability</tspan><tspan class="zh">稳定性</tspan></text>
+<text x="385.0" y="208" font-size="12" fill="#a7b6cc" text-anchor="middle" font-weight="600"><tspan class="en">Speed</tspan><tspan class="zh">速度</tspan></text>
+<text x="487.0" y="208" font-size="12" fill="#a7b6cc" text-anchor="middle" font-weight="600"><tspan class="en">Usability</tspan><tspan class="zh">易用性</tspan></text>
+<text x="589.0" y="208" font-size="12" fill="#a7b6cc" text-anchor="middle" font-weight="600"><tspan class="en">Interruptions</tspan><tspan class="zh">干扰</tspan></text>
+<text x="0" y="244" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">Duolingo</text>
+<g><title>Duolingo · Price: 0</title><rect x="134.0" y="224" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.00" stroke="#24406a"/></g>
+<text x="181.0" y="247" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">0</text>
+<g><title>Duolingo · Reliability: 0</title><rect x="236.0" y="224" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.00" stroke="#24406a"/></g>
+<text x="283.0" y="247" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">0</text>
+<g><title>Duolingo · Speed: 0</title><rect x="338.0" y="224" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.00" stroke="#24406a"/></g>
+<text x="385.0" y="247" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">0</text>
+<g><title>Duolingo · Usability: 0</title><rect x="440.0" y="224" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.00" stroke="#24406a"/></g>
+<text x="487.0" y="247" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">0</text>
+<g><title>Duolingo · Interruptions: 2</title><rect x="542.0" y="224" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.34" stroke="#24406a"/></g>
+<text x="589.0" y="247" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+<text x="0" y="290" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">Speak</text>
+<g><title>Speak · Price: 5</title><rect x="134.0" y="270" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.67" stroke="#24406a"/></g>
+<text x="181.0" y="293" font-size="13" fill="#0b1a30" text-anchor="middle" font-weight="700">5</text>
+<g><title>Speak · Reliability: 0</title><rect x="236.0" y="270" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.00" stroke="#24406a"/></g>
+<text x="283.0" y="293" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">0</text>
+<g><title>Speak · Speed: 1</title><rect x="338.0" y="270" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.23" stroke="#24406a"/></g>
+<text x="385.0" y="293" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<g><title>Speak · Usability: 0</title><rect x="440.0" y="270" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.00" stroke="#24406a"/></g>
+<text x="487.0" y="293" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">0</text>
+<g><title>Speak · Interruptions: 1</title><rect x="542.0" y="270" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.23" stroke="#24406a"/></g>
+<text x="589.0" y="293" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<text x="0" y="336" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">ELSA Speak</text>
+<g><title>ELSA Speak · Price: 8</title><rect x="134.0" y="316" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="1.00" stroke="#24406a"/></g>
+<text x="181.0" y="339" font-size="13" fill="#0b1a30" text-anchor="middle" font-weight="700">8</text>
+<g><title>ELSA Speak · Reliability: 1</title><rect x="236.0" y="316" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.23" stroke="#24406a"/></g>
+<text x="283.0" y="339" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<g><title>ELSA Speak · Speed: 0</title><rect x="338.0" y="316" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.00" stroke="#24406a"/></g>
+<text x="385.0" y="339" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">0</text>
+<g><title>ELSA Speak · Usability: 1</title><rect x="440.0" y="316" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.23" stroke="#24406a"/></g>
+<text x="487.0" y="339" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<g><title>ELSA Speak · Interruptions: 1</title><rect x="542.0" y="316" width="94.0" height="36" rx="6" fill="#c9a96e" fill-opacity="0.23" stroke="#24406a"/></g>
+<text x="589.0" y="339" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<text x="0" y="424" font-size="12" fill="#a7b6cc" text-anchor="start" font-weight="400"><tspan class="en">ELSA Speak and Speak complaints cluster on price/subscription; Duolingo’s on interruptions.</tspan><tspan class="zh">ELSA Speak 和 Speak 的抱怨集中在价格/订阅；Duolingo 集中在干扰。</tspan></text>
+<text x="0" y="444" font-size="11" fill="#6b7f99" text-anchor="start" font-weight="400"><tspan class="en">Source: one real Rival Pro run, US App Store, up to 50 recent written reviews per app.</tspan><tspan class="zh">来源：Rival Pro 一次真实运行，美区 App Store，每款最多 50 条近期书面评论。</tspan></text>
+<text x="0" y="460" font-size="11" fill="#6b7f99" text-anchor="start" font-weight="400"><tspan class="en">Small sample: a directional signal, not a market-wide conclusion.</tspan><tspan class="zh">样本量小：只代表方向性信号，不是市场整体结论。</tspan></text>
+</svg></div>
+    <p style="margin-top:14px"><span class="en">Hypotheses to check in the reviews next: subscription price and auto-renewal, AI pronunciation accuracy, stability, and the gap between expectations and experience.</span><span class="zh">下一步要用评论验证的假设：订阅价格与自动续费、AI 发音识别效果、稳定性、用户期望与实际体验的落差。</span></p></div>
+  <div class="dsec"><h3><span class="en">Modules</span><span class="zh">功能模块</span></h3><div class="g2"><div><b><span class="en">Competitor collection</span><span class="zh">竞品自动采集</span></b><span class="en">Search the App Store, match name and developer, fetch description, price and up to 50 recent written reviews per app; dedupe.</span><span class="zh">搜索 App Store、匹配名称与开发商，获取介绍、价格和每款最多 50 条近期书面评论，并去重。</span></div><div><b><span class="en">Rating analysis</span><span class="zh">评分分析</span></b><span class="en">Low-rating share = 1–2★ reviews ÷ all rated reviews; theme mention counts.</span><span class="zh">低评分占比 = 1–2 星评论数 ÷ 有效评分评论数；按主题统计提及次数。</span></div><div><b><span class="en">AI semantic analysis</span><span class="zh">AI 语义分析</span></b><span class="en">Gemini returns sentiment, pain-point summary, feature evidence and suggestions from up to 24 excerpts per app, each tagged with a citation (A1, B3) that opens the original review.</span><span class="zh">Gemini 基于每款最多 24 条评论节选，输出情绪分类、痛点总结、功能证据和产品建议，每条都带引用编号（A1、B3），可点回原文。</span></div><div><b><span class="en">Pain-point radar</span><span class="zh">痛点雷达图</span></b><span class="en">Five themes: price, reliability, speed, usability, interruptions; values are mention shares in low-rated reviews, not product strength.</span><span class="zh">价格、稳定性、速度、易用性、干扰五个维度；数值是低分评论中的提及比例，不代表产品能力。</span></div><div><b><span class="en">SWOT draft</span><span class="zh">SWOT 草稿</span></b><span class="en">Drafted from reviews and app descriptions; market size and internal resources still need other sources.</span><span class="zh">根据评论和产品介绍生成草稿；市场规模、内部资源等仍需其他资料验证。</span></div><div><b><span class="en">Opportunities → PRD</span><span class="zh">机会 → PRD</span></b><span class="en">Goals, user stories, acceptance criteria, success metrics, experiment plan, risks and scope; editable, exports to Markdown.</span><span class="zh">产品目标、用户故事、验收标准、成功指标、实验方案、风险和范围；可编辑并导出 Markdown。</span></div><div><b><span class="en">3-screen prototype</span><span class="zh">三屏原型</span></b><span class="en">A low-fidelity clickable prototype: choose scenario → choose practice → confirm plan.</span><span class="zh">低保真可点击原型：选择场景 → 选择练习 → 确认计划。</span></div><div><b><span class="en">AI Arena</span><span class="zh">AI Arena 模型评测</span></b><span class="en">Blind side-by-side model tests with votes, response time, token logging and Elo ranking, to choose the model for review analysis.</span><span class="zh">模型盲测对决：投票、响应时间、Token 记录和 Elo 排名，用于选择做评论分析的模型。</span></div></div></div>
+  <div class="dsec"><h3><span class="en">Designing for trust in AI output</span><span class="zh">让 AI 结论可信的设计</span></h3>
+    <ul><li><span class="en">Structured prompts split one review into sentiment, positives, negatives, technical issues and latent needs.</span><span class="zh">结构化 Prompt 把一条评论拆成情绪、正面反馈、负面反馈、技术问题和潜在需求。</span></li><li><span class="en">Every finding carries a citation ID that opens the original review, so users can check for hallucinations.</span><span class="zh">每条结论都带引用编号，点开就能看原文，方便检查幻觉。</span></li><li><span class="en">AI proposes options; the product manager makes the call on impact, willingness to pay, feasibility, cost and priority.</span><span class="zh">AI 提出候选方案，影响面、付费意愿、可行性、成本和优先级由产品经理判断。</span></li><li><span class="en">AI Arena compares models on user preference, response time and tokens before choosing one.</span><span class="zh">用 AI Arena 比较模型的用户偏好、响应时间和 Token 消耗，再做选型。</span></li></ul></div>
+  <div class="dsec"><h3><span class="en">Iterations</span><span class="zh">版本迭代</span></h3><ul><li><b style="color:#fff">Arena Studio</b> · <span class="en">AI model evaluation: model battles, blind tests, Elo ranking.</span><span class="zh">AI 模型评测：模型对决、盲测、Elo 排名。</span></li><li><b style="color:#fff">Rival Studio</b> · <span class="en">Competitor analysis: multi-app comparison, review analysis, requirement drafts.</span><span class="zh">竞品分析：多产品对比、评论分析、需求生成。</span></li><li><b style="color:#fff">Rival Pro</b> · <span class="en">Product decision platform: data collection, AI insight, SWOT, PRD, prototype.</span><span class="zh">产品决策平台：数据采集、AI 洞察、SWOT、PRD、产品原型。</span></li></ul></div>
+  <div class="dsec"><h3><span class="en">Status (MVP)</span><span class="zh">当前进度（MVP）</span></h3><table class="st"><tr><td><span class="en">App Store data collection</span><span class="zh">App Store 真实数据采集</span></td><td class="ok2"><span class="en">Verified</span><span class="zh">已验证</span></td></tr><tr><td><span class="en">Multi-app comparison, cleaning &amp; stats</span><span class="zh">多竞品对比、清洗与统计</span></td><td class="ok2"><span class="en">Built</span><span class="zh">已实现</span></td></tr><tr><td><span class="en">Gemini blind test &amp; Elo ranking</span><span class="zh">Gemini 盲测与 Elo 排名</span></td><td class="ok2"><span class="en">Verified</span><span class="zh">已验证</span></td></tr><tr><td><span class="en">Radar chart</span><span class="zh">雷达图</span></td><td class="ok2"><span class="en">Built</span><span class="zh">已编写</span></td></tr><tr><td><span class="en">Gemini deep review analysis</span><span class="zh">Gemini 深度评论分析</span></td><td class="wip"><span class="en">Built, awaiting live test</span><span class="zh">已开发，待真实联调</span></td></tr><tr><td><span class="en">SWOT / PRD generation</span><span class="zh">SWOT / PRD 生成</span></td><td class="wip"><span class="en">Awaiting live test</span><span class="zh">待真实联调</span></td></tr><tr><td><span class="en">Prototype · PDF export</span><span class="zh">原型 · PDF 导出</span></td><td class="wip"><span class="en">Basic / awaiting test</span><span class="zh">基础版 / 待验证</span></td></tr><tr><td><span class="en">Eval set, user tests, public demo</span><span class="zh">评测集、用户测试、公网演示</span></td><td class="todo"><span class="en">Not started</span><span class="zh">尚未完成</span></td></tr></table>
+    <p style="margin-top:12px"><span class="en">Next: a 100-review hand-labelled eval set (sentiment accuracy, macro-F1, citation accuracy, hallucination rate, latency, tokens), tests with 5–10 real users, and a formal competitor report.</span><span class="zh">下一步：人工标注 100 条评论做评测集（情感准确率、Macro-F1、引用正确率、幻觉率、延迟、Token），邀请 5–10 名真实用户测试，并完成正式竞品分析报告。</span></p></div>
+</div></section>
+<footer>© 2026 Fenglin Wang · <span class="en">All figures come from my own analysis of public datasets.</span><span class="zh">所有数字均来自我对公开数据集的分析。</span></footer>
+
+<script>
+{
+  const root=document.documentElement,be=document.getElementById('b-en'),bz=document.getElementById('b-zh'),cp=document.getElementById('cp');
+  const set=l=>{root.dataset.lang=l;root.lang=l==='zh'?'zh-CN':'en';be.setAttribute('aria-pressed',l==='en');bz.setAttribute('aria-pressed',l==='zh');try{localStorage.setItem('fw-lang2',l)}catch(e){}};
+  let s='en';try{s=localStorage.getItem('fw-lang2')||'en'}catch(e){}
+  if(location.hash==='#zh')s='zh';
+  set(s);
+  be.addEventListener('click',()=>set('en'));bz.addEventListener('click',()=>set('zh'));
+  cp&&cp.addEventListener('click',async()=>{const zh=root.dataset.lang==='zh';try{await navigator.clipboard.writeText('fenglinwang10@gmail.com');cp.textContent=zh?'已复制':'Copied'}catch(e){cp.textContent=zh?'请手动复制':'Select to copy'}});
+}
+</script>
+</body>
+</html>
