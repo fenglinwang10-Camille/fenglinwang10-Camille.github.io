@@ -612,13 +612,6 @@ html.cc,html.cc a,html.cc button{cursor:none}
   R.forEach(el=>el.classList.add('rv'));
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   R.forEach(el=>io.observe(el));
-  /* count-up */
-  const nums=[...document.querySelectorAll('.kn b')].filter(b=>!/[A-Za-z]/.test(b.textContent.replace(/vs|ms|pts/g,'')));
-  const cu=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cu.unobserve(e.target);const b=e.target,orig=b.textContent;if(RM)return;
-    const t0=performance.now(),D=1200;const st=t=>{const k=Math.min(1,(t-t0)/D),q=1-Math.pow(1-k,3);
-      b.textContent=orig.replace(/\d[\d,]*\.?\d*/g,x=>{const dec=(x.split('.')[1]||'').length,v=parseFloat(x.replace(/,/g,''))*q;let o=v.toFixed(dec);if(x.includes(','))o=Number(o).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});return o});
-      if(k<1)requestAnimationFrame(st);else b.textContent=orig};requestAnimationFrame(st)}),{threshold:.6});
-  nums.forEach(b=>cu.observe(b));
   /* spotlight + tilt */
   if(matchMedia('(hover:hover)').matches){
     document.querySelectorAll('.pc,.small').forEach(el=>{
