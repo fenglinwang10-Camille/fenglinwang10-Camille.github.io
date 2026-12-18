@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{if(sessionStorage.getItem("fw-pre")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("nopre")}catch(e){}</script>
 <style>
 :root{color-scheme:dark;--bg:#0b1a30;--bg2:#0e2140;--card:#13294a;--line:#24406a;--ink:#ffffff;--mute:#a7b6cc;--sky:#8eb4e3;--pink:#c9a96e}
 *{box-sizing:border-box;min-width:0}
@@ -292,6 +293,34 @@ nav .wrap{transition:padding .3s}
 .kn div{transition:transform .3s,border-color .3s}.kn div:hover{transform:translateY(-3px);border-color:var(--sky)}
 @media(hover:none){#glow{display:none}}
 @media(prefers-reduced-motion:reduce){#glow{display:none}.sft .w,.sfs,.sfcta,.rdl{opacity:1!important;animation:none!important;transform:none!important;filter:none!important}.pci .shot,.small .shot{clip-path:none!important}.pci .shot img{transform:none!important}.chart polyline.dr{stroke-dasharray:none}.tl::before{transform:none}.job.in::before{animation:none}}
+
+/* ===== cool layer 3 ===== */
+#pre{position:fixed;inset:0;z-index:100;background:#07111f;display:flex;align-items:center;justify-content:center;transition:transform .9s cubic-bezier(.77,0,.18,1)}
+#pre.done{transform:translateY(-100%)}
+#pre .pin{width:min(420px,80vw)}
+#pre .pn{font:700 clamp(28px,4vw,44px) Montserrat,sans-serif;color:#fff;margin:0 0 8px}#pre .pn i{font-style:normal;color:#c9a96e}
+#pre .pc2{font:600 14px "JetBrains Mono",monospace;color:#8eb4e3;margin:0 0 10px;text-align:right}
+#pre .pb{height:2px;background:rgba(255,255,255,.1)}#pre .pb s{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#c9a96e)}
+html.nopre #pre{display:none}
+#cur,#dot{position:fixed;left:0;top:0;pointer-events:none;z-index:99;border-radius:50%;transform:translate(-100px,-100px)}
+#dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#c9a96e}
+#cur{width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid rgba(142,180,227,.7);display:flex;align-items:center;justify-content:center;transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s}
+#cur span{font:700 12px Montserrat,sans-serif;color:#07111f;opacity:0;transition:opacity .2s;letter-spacing:.04em}
+#cur.lk{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(142,180,227,.15);border-color:#8eb4e3}
+#cur.vw{width:88px;height:88px;margin:-44px 0 0 -44px;background:#c9a96e;border-color:#c9a96e}#cur.vw span{opacity:1}
+html.cc,html.cc a,html.cc button{cursor:none}
+.kin{overflow:hidden;padding:clamp(36px,6vw,80px) 0 0;background:var(--bg);user-select:none}
+.kt{display:flex;gap:.35em;white-space:nowrap;font:800 clamp(56px,10vw,150px)/1 Montserrat,sans-serif;letter-spacing:-.02em;will-change:transform}
+.kt span{color:#fff}.kt span.o{color:transparent;-webkit-text-stroke:1.5px rgba(142,180,227,.65)}
+.kt>*{flex:none}.mqt span{flex:none}.kt em{font-style:normal;color:#c9a96e;font-weight:500}
+#kt2{font-size:clamp(28px,4.5vw,64px);margin-top:10px;opacity:.85}
+#kt2 span{color:rgba(255,255,255,.75)}
+.sftxt .wd{color:rgba(255,255,255,.28);transition:color .25s}
+.sftxt .wd.lit{color:#fff}
+.sftxt mark .wd.lit{color:#fff}
+.pci .shot{overflow:hidden}
+@media(hover:none){#cur,#dot{display:none}}
+@media(prefers-reduced-motion:reduce){#pre{display:none}#cur,#dot{display:none}.sftxt .wd{color:#fff}}
 </style>
 </head>
 <body>
@@ -306,6 +335,7 @@ nav .wrap{transition:padding .3s}
   <div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-zh" aria-pressed="false">中文</button></div>
 </div></nav>
 
+<div id="pre" aria-hidden="true"><div class="pin"><p class="pn">Fenglin Wang<i>.</i></p><p class="pc2"><span id="pct">0</span>%</p><div class="pb"><s id="pbar"></s></div></div></div><div id="cur" aria-hidden="true"><span></span></div><div id="dot" aria-hidden="true"></div>
 <div id="prog" aria-hidden="true"></div><div id="glow" aria-hidden="true"></div>
 <header class="sfhero" id="top"><canvas id="fx" aria-hidden="true"></canvas><div class="aur" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap">
   <p class="term" aria-hidden="true"><span class="pr">~/fenglin $</span> <span id="ty"></span><span class="car">▍</span></p>
@@ -330,6 +360,7 @@ nav .wrap{transition:padding .3s}
 <div class="mq" aria-hidden="true"><div class="mqt"><span>SQL / Hive</span><span>Python · pandas</span><span>A/B testing</span><span>Causal uplift</span><span>RFM &amp; retention</span><span>Tableau</span><span>Power BI</span><span>LoRA fine-tuning</span><span>LLM-as-judge</span><span>Gemini API</span><span>Prompt design</span><span>SVM</span><span>Bayesian optimisation</span><span>Time-series features</span><span>SQL / Hive</span><span>Python · pandas</span><span>A/B testing</span><span>Causal uplift</span><span>RFM &amp; retention</span><span>Tableau</span><span>Power BI</span><span>LoRA fine-tuning</span><span>LLM-as-judge</span><span>Gemini API</span><span>Prompt design</span><span>SVM</span><span>Bayesian optimisation</span><span>Time-series features</span></div></div>
 <section class="band strip" style="padding-block:clamp(32px,4.5vw,56px)"><div class="wrap tk"><div><b><span class="en">Data</span><span class="zh">数据</span></b><p><span class="en">SQL / Hive · Python (pandas) · Excel · Tableau · Power BI</span><span class="zh">SQL / Hive · Python（pandas）· Excel · Tableau · Power BI</span></p></div><div><b><span class="en">Stats &amp; experiments</span><span class="zh">统计与实验</span></b><p><span class="en">A/B testing · causal uplift · significance tests · RFM &amp; retention</span><span class="zh">A/B 实验 · 因果 uplift · 显著性检验 · RFM 与留存</span></p></div><div><b><span class="en">AI &amp; ML</span><span class="zh">AI 与机器学习</span></b><p><span class="en">LoRA fine-tuning · LLM evaluation · Gemini API · SVM &amp; Bayesian optimisation</span><span class="zh">LoRA 微调 · 大模型评测 · Gemini API · SVM 与贝叶斯优化</span></p></div><div><b><span class="en">Availability</span><span class="zh">可实习时间</span></b><p><span class="en">Full-time internship, Jan – Jun 2027 · English &amp; Mandarin</span><span class="zh">2027 年 1–6 月全职实习 · 中英双语</span></p></div></div></section>
 
+<div class="kin" aria-hidden="true"><div class="kt" id="kt1"><span>DATA</span><em>→</em><span class="o">INSIGHT</span><em>→</em><span>DECISION</span><em>→</em><span class="o">DATA</span><em>→</em><span>INSIGHT</span><em>→</em><span class="o">DECISION</span><em>→</em></div><div class="kt" id="kt2"><span class="o">SQL</span><em>·</em><span>PYTHON</span><em>·</em><span class="o">A/B TESTING</span><em>·</em><span>LLM EVAL</span><em>·</em><span class="o">SQL</span><em>·</em><span>PYTHON</span><em>·</em><span class="o">A/B TESTING</span><em>·</em><span>LLM EVAL</span><em>·</em></div></div>
 <section class="band" id="work"><div class="wrap">
   <div class="head">
     <h2><span class="en">Selected work</span><span class="zh">精选项目</span></h2>
@@ -630,6 +661,38 @@ nav .wrap{transition:padding .3s}
   hs.forEach(h=>ho.observe(h));
   /* Skatrix small card reveal */
   document.querySelectorAll('.small').forEach(x=>x.classList.add('rv'));
+}
+
+{
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  /* preloader */
+  const pre=document.getElementById('pre');
+  if(!root.classList.contains('nopre')){const pct=document.getElementById('pct'),bar=document.getElementById('pbar'),t0=performance.now(),D=1100;
+    document.body.style.overflow='hidden';
+    const st=t=>{const k=Math.min(1,(t-t0)/D),q=1-Math.pow(1-k,2);pct.textContent=Math.round(q*100);bar.style.width=q*100+'%';
+      if(k<1)requestAnimationFrame(st);else setTimeout(()=>{pre.classList.add('done');document.body.style.overflow='';try{sessionStorage.setItem('fw-pre','1')}catch(e){}
+        document.querySelectorAll('.sft .w,.sfs,.sfcta,.rdl').forEach(e=>{e.style.animation='none';e.offsetHeight;e.style.animation=''})},150)};
+    requestAnimationFrame(st)}
+  /* custom cursor */
+  if(FINE&&!RM){root.classList.add('cc');const cur=document.getElementById('cur'),dot=document.getElementById('dot'),lab=cur.querySelector('span');
+    let x=-100,y=-100,cx=-100,cy=-100;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;dot.style.transform='translate('+x+'px,'+y+'px)'});
+    const lp=()=>{cx+=(x-cx)*.18;cy+=(y-cy)*.18;cur.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(lp)};lp();
+    const setL=()=>lab.textContent=root.dataset.lang==='zh'?'查看':'VIEW';
+    document.addEventListener('pointerover',e=>{const t=e.target;if(t.closest('.pci,.skc')){setL();cur.className='vw'}else if(t.closest('a,button'))cur.className='lk';else cur.className=''});
+    document.addEventListener('pointerleave',()=>{x=y=-100})}
+  /* make project images clickable -> case page */
+  document.querySelectorAll('.pc').forEach(c=>{const a=c.querySelector('.lk a.pri');const im=c.querySelector('.pci');if(a&&im&&!im.closest('a')){im.style.cursor=FINE?'none':'pointer';im.addEventListener('click',()=>location.href=a.getAttribute('href'))}});
+  /* about scroll highlight */
+  const at=document.querySelector('.sftxt');const wds=[];
+  if(at&&!RM){const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){if(!c.textContent.trim())return;const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}
+      const parts=/[\u4e00-\u9fff]/.test(t)?t.match(/[\u4e00-\u9fff]{1,2}|[^\u4e00-\u9fff]+/g):[t];parts.forEach(q=>{const sp=document.createElement('span');sp.className='wd';sp.textContent=q;f.appendChild(sp)})});c.replaceWith(f)}else if(c.nodeType===1&&!c.classList.contains('sfbtn2'))walk(c)});
+    at.querySelectorAll('p').forEach(walk);}
+  /* kinetic text + about highlight on scroll */
+  const k1=document.getElementById('kt1'),k2=document.getElementById('kt2'),kin=document.querySelector('.kin');
+  const onS=()=>{if(RM)return;const r=kin.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(innerHeight-r.top)/(innerHeight+r.height);k1.style.transform='translateX('+(-p*40)+'%)';k2.style.transform='translateX('+(-40+p*40)+'%)'}
+    if(at){const vis=[...at.querySelectorAll('.'+(root.dataset.lang||'en')+' .wd')];const ar=at.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-ar.top)/(ar.height+innerHeight*.35)));const n=Math.round(p*vis.length);vis.forEach((w,i)=>w.classList.toggle('lit',i<n))}};
+  addEventListener('scroll',onS,{passive:true});onS();
+  document.getElementById('b-en').addEventListener('click',onS);document.getElementById('b-zh').addEventListener('click',onS);
 }
 </script>
 </body>
