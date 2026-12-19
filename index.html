@@ -322,53 +322,31 @@ html.cc,html.cc a,html.cc button{cursor:none}
 @media(hover:none){#cur,#dot{display:none}}
 @media(prefers-reduced-motion:reduce){#pre{display:none}#cur,#dot{display:none}.sftxt .wd{color:#fff}}
 </style>
-</head>
+<link rel="stylesheet" href="portfolio.css"></head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top">Fenglin Wang<i>.</i></a>
-  <div class="links">
+  <div class="links" id="sections">
     <a href="#work"><span class="en">Work</span><span class="zh">项目</span></a>
     <a href="#experience"><span class="en">Experience</span><span class="zh">经历</span></a>
     <a href="#about"><span class="en">About</span><span class="zh">关于</span></a>
     <a href="#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
   </div>
   <div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-zh" aria-pressed="false">中文</button></div>
-</div></nav>
+<button id="menu" aria-controls="sections" aria-expanded="false"><span class="en">Menu</span><span class="zh">菜单</span></button></div></nav>
 
 <div id="pre" aria-hidden="true"><div class="pin"><p class="pn">Fenglin Wang<i>.</i></p><p class="pc2"><span id="pct">0</span>%</p><div class="pb"><s id="pbar"></s></div></div></div><div id="cur" aria-hidden="true"><span></span></div><div id="dot" aria-hidden="true"></div>
 <div id="prog" aria-hidden="true"></div><div id="glow" aria-hidden="true"></div>
 <header class="sfhero" id="top"><canvas id="fx" aria-hidden="true"></canvas><div class="aur" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap">
   <p class="term" aria-hidden="true"><span class="pr">~/fenglin $</span> <span id="ty"></span><span class="car">▍</span></p>
-  <h1 class="sft"><span class="en">Hi, my name is <span class="hl">Fenglin Wang</span><br>I turn data into decisions.</span><span class="zh">你好，我是 <span class="hl">王枫淋</span><br>用数据帮团队做决定。</span></h1>
-  <p class="sfs"><span class="en">Mathematics &amp; Applied Mathematics undergraduate · Data analysis with SQL &amp; Python · Seeking a data analyst internship, Jan–Jun 2027</span><span class="zh">数学与应用数学本科生 · SQL / Python 数据分析 · 寻找 2027 年 1–6 月数据分析实习</span></p>
-  <div class="sfcta"><a class="sfbtn main" href="#work"><span class="en">View projects</span><span class="zh">查看项目</span></a><a class="sfbtn en" href="resume/Fenglin-Wang-Resume-EN.pdf" download="Fenglin-Wang-Resume-EN.pdf">Download résumé</a><a class="sfbtn zh" href="resume/Fenglin-Wang-Resume-CN.pdf" download="王枫淋-简历-中文.pdf">下载简历</a><a class="sfbtn" href="#contact"><span class="en">Contact me</span><span class="zh">联系我</span></a></div><p class="rdl"><span class="en">Résumé PDF:</span><span class="zh">简历 PDF：</span> <a href="resume/Fenglin-Wang-Resume-EN.pdf" download="Fenglin-Wang-Resume-EN.pdf">English</a> · <a href="resume/Fenglin-Wang-Resume-CN.pdf" download="王枫淋-简历-中文.pdf">中文</a></p>
-</div><a class="cue" href="#about" aria-label="Scroll to About"><span></span></a></header>
+<h1 class="sft"><span class="en">I build <span class="hl">AI products</span> and turn data into business decisions.</span><span class="zh">我用<span class="hl">数据分析与 AI 产品</span>，帮团队做业务决策。</span></h1><p class="sfs"><span class="en">Final-year mathematics student at Xiamen University Malaysia. I use SQL, Python and experiments to test product ideas. Available for an internship from January to June 2027.</span><span class="zh">厦门大学马来西亚分校数学与应用数学专业大四学生。用 SQL、Python 和实验验证产品想法。2027 年 1–6 月可全职实习。</span></p>  <div class="sfcta"><a class="sfbtn main" href="datamotion/"><span class="en">Explore DataMotion</span><span class="zh">体验 DataMotion</span></a><a class="sfbtn" href="#work"><span class="en">View projects</span><span class="zh">查看项目</span></a><a class="sfbtn en" href="resume/Fenglin-Wang-Resume-EN.pdf" download="Fenglin-Wang-Resume-EN.pdf">Download résumé</a><a class="sfbtn zh" href="resume/Fenglin-Wang-Resume-CN.pdf" download="王枫淋-简历-中文.pdf">下载简历</a></div></div><a class="cue" href="#work" aria-label="Scroll to projects"><span></span></a></header>
 
-<section class="sfabout" id="about"><div class="wrap">
-  <h2 class="sfh"><span class="en">About me</span><span class="zh">关于我</span></h2>
-  <div class="sfrow">
-    <div class="sfimg"><img src="img/profile.jpg" alt="Portrait of Fenglin Wang"></div>
-    <div class="sftxt">
-      <p><span class="en">I'm a final-year <mark>Mathematics &amp; Applied Mathematics</mark> student at Xiamen University Malaysia (CGPA 3.65/4.00, top 20% of major; Dean's List scholarship in 2024 and 2025).</span><span class="zh">我是厦门大学<mark>数学与应用数学</mark>专业大四学生，CGPA 3.65/4.00（专业前 20%），2024、2025 年连续两年获院长嘉许名单奖学金（Dean's List）。</span></p>
-      <p><span class="en">I like turning a business question into a test: check that the data can be trusted, find what really moved the numbers, then recommend what to do. I work in SQL (Hive), Python, Tableau and Power BI.</span><span class="zh">我喜欢把业务问题变成可以检验的实验：先确认数据可信，再找出真正带来变化的因素，最后给出建议。常用 SQL（Hive）、Python、Tableau 和 Power BI。</span></p>
-      <p><span class="en">Looking for a <mark>data analyst internship</mark> (also open to data-focused product roles). IELTS 7.0, native Mandarin, open to Shenzhen.</span><span class="zh">正在寻找<mark>数据分析实习</mark>（也考虑数据向产品岗位）。雅思 7.0，普通话母语，可到深圳。</span></p>
-      <a class="sfbtn2" href="#work"><span class="en">See my projects</span><span class="zh">看我的项目</span></a>
-    </div>
-  </div>
-</div></section>
-
-<div class="mq" aria-hidden="true"><div class="mqt"><span>SQL / Hive</span><span>Python · pandas</span><span>A/B testing</span><span>Causal uplift</span><span>RFM &amp; retention</span><span>Tableau</span><span>Power BI</span><span>LoRA fine-tuning</span><span>LLM-as-judge</span><span>Gemini API</span><span>Prompt design</span><span>SVM</span><span>Bayesian optimisation</span><span>Time-series features</span><span>SQL / Hive</span><span>Python · pandas</span><span>A/B testing</span><span>Causal uplift</span><span>RFM &amp; retention</span><span>Tableau</span><span>Power BI</span><span>LoRA fine-tuning</span><span>LLM-as-judge</span><span>Gemini API</span><span>Prompt design</span><span>SVM</span><span>Bayesian optimisation</span><span>Time-series features</span></div></div>
-<section class="band strip" style="padding-block:clamp(32px,4.5vw,56px)"><div class="wrap tk"><div><b><span class="en">Data</span><span class="zh">数据</span></b><p><span class="en">SQL / Hive · Python (pandas) · Excel · Tableau · Power BI</span><span class="zh">SQL / Hive · Python（pandas）· Excel · Tableau · Power BI</span></p></div><div><b><span class="en">Stats &amp; experiments</span><span class="zh">统计与实验</span></b><p><span class="en">A/B testing · causal uplift · significance tests · RFM &amp; retention</span><span class="zh">A/B 实验 · 因果 uplift · 显著性检验 · RFM 与留存</span></p></div><div><b><span class="en">AI &amp; ML</span><span class="zh">AI 与机器学习</span></b><p><span class="en">LoRA fine-tuning · LLM evaluation · Gemini API · SVM &amp; Bayesian optimisation</span><span class="zh">LoRA 微调 · 大模型评测 · Gemini API · SVM 与贝叶斯优化</span></p></div><div><b><span class="en">Availability</span><span class="zh">可实习时间</span></b><p><span class="en">Full-time internship, Jan – Jun 2027 · English &amp; Mandarin</span><span class="zh">2027 年 1–6 月全职实习 · 中英双语</span></p></div></div></section>
-
-<div class="kin" aria-hidden="true"><div class="kt" id="kt1"><span>DATA</span><em>→</em><span class="o">INSIGHT</span><em>→</em><span>DECISION</span><em>→</em><span class="o">DATA</span><em>→</em><span>INSIGHT</span><em>→</em><span class="o">DECISION</span><em>→</em></div><div class="kt" id="kt2"><span class="o">SQL</span><em>·</em><span>PYTHON</span><em>·</em><span class="o">A/B TESTING</span><em>·</em><span>LLM EVAL</span><em>·</em><span class="o">SQL</span><em>·</em><span>PYTHON</span><em>·</em><span class="o">A/B TESTING</span><em>·</em><span>LLM EVAL</span><em>·</em></div></div>
 <section class="band" id="work"><div class="wrap">
   <div class="head">
     <h2><span class="en">Selected work</span><span class="zh">精选项目</span></h2>
-    <p><span class="en">Experiments, analysis and machine learning, each one ending in a clear finding or decision.</span><span class="zh">实验分析、数据分析和机器学习项目，每个都落到明确的结论或决策。</span></p>
   </div>
 
-  <div class="how"><p class="howt"><span class="en">How I work</span><span class="zh">我的工作方法</span></p><div class="hws"><a class="hw" href="#p-rival"><i>01</i><b><span class="en">Data collection</span><span class="zh">数据采集</span></b><span><span class="en">App Store reviews, SQL pipelines</span><span class="zh">App Store 评论、SQL 数据链路</span></span><em>Rival Research ↓</em></a><a class="hw" href="#p-rfm"><i>02</i><b><span class="en">Statistical analysis</span><span class="zh">统计分析</span></b><span><span class="en">segmentation, retention, cohorts</span><span class="zh">分层、留存、同期群</span></span><em>RFM ↓</em></a><a class="hw" href="#p-rival"><i>03</i><b><span class="en">AI insight</span><span class="zh">AI 洞察</span></b><span><span class="en">LLM pain-point extraction with citations</span><span class="zh">大模型提炼痛点并附原文引用</span></span><em>Rival Research ↓</em></a><a class="hw" href="#p-email"><i>04</i><b><span class="en">Experiment validation</span><span class="zh">实验验证</span></b><span><span class="en">A/B tests, A/A checks, uplift</span><span class="zh">A/B 实验、A/A 校验、uplift</span></span><em>Email A/B ↓</em></a><a class="hw" href="#p-llm"><i>05</i><b><span class="en">Evaluation</span><span class="zh">效果评估</span></b><span><span class="en">quality, speed and cost; model tuning</span><span class="zh">质量、速度、成本；模型调优</span></span><em>LLM · FYP ↓</em></a></div></div>
-  <article class="pc c2 flip" id="p-datamotion">
+<div class="filters" role="group" aria-label="Projects"><button data-cat="all" aria-pressed="true"><span class="en">All</span><span class="zh">全部</span></button><button data-cat="ai" aria-pressed="false"><span class="en">AI Product</span><span class="zh">AI 产品</span></button><button data-cat="da" aria-pressed="false"><span class="en">Data Analytics</span><span class="zh">数据分析</span></button><button data-cat="ml" aria-pressed="false"><span class="en">Machine Learning</span><span class="zh">机器学习</span></button></div>  <article class="pc c2 flip" id="p-datamotion">
     <div class="pct">
       <p class="tags">DataMotion · <span class="en">Interactive demo</span><span class="zh">在线交互演示</span></p>
       <h3><span class="en">Why did December revenue rise by 25.9%?</span><span class="zh">12 月营收增长了 25.9%，钱从哪里来？</span></h3>
@@ -376,7 +354,7 @@ html.cc,html.cc a,html.cc button{cursor:none}
       <p class="ctx"><span class="en">I built DataMotion to help analysts explain changes in business metrics. Explore six simulated datasets, inspect the underlying rows, then turn the dashboard into an animated presentation.</span><span class="zh">我开发了 DataMotion，帮助分析师解释业务指标的变化。你可以切换六组模拟数据，追溯原始记录，再将看板转成可播放的数据故事。</span></p>
       <div class="kn"><div><b>+5,198</b><span class="en">Revenue change</span><span class="zh">营收变化</span></div><div><b>+6,560.51</b><span class="en">Order volume effect</span><span class="zh">订单量贡献</span></div><div><b>−1,362.51</b><span class="en">Average order value effect</span><span class="zh">客单价贡献</span></div></div>
       <p class="rec"><span class="en">In the simulated retail example, more orders drove growth while customers spent less per order. Check which channels gained orders before changing discounts.</span><span class="zh">在模拟零售案例中，订单量增长抵消了客单价下降的影响。调整折扣前，可以先看哪些渠道带来了新增订单。</span></p>
-      <div class="lk"><a class="pri" href="datamotion/"><span class="en">Explore dashboard ↗</span><span class="zh">体验交互看板 ↗</span></a><a href="datamotion/#story"><span class="en">View data story ↗</span><span class="zh">查看数据故事 ↗</span></a></div>
+      <div class="lk"><a class="pri" href="datamotion/"><span class="en">Explore dashboard ↗</span><span class="zh">体验交互看板 ↗</span></a><a href="datamotion/#story"><span class="en">View data story ↗</span><span class="zh">查看数据故事 ↗</span></a><a href="projects/datamotion.html"><span class="en">Case study ↗</span><span class="zh">产品案例 ↗</span></a></div>
     </div>
     <div class="pci"><a href="datamotion/"><div class="shot"><div class="bar"><i></i><i></i><i></i></div><img decoding="async" src="img/datamotion.png" alt="DataMotion sales dashboard"></div></a><p class="note"><span class="en">The demo calculates metrics in your browser. The local edition also supports Qwen3 for follow-up questions.</span><span class="zh">在线演示在浏览器中计算指标。本地版还支持使用 Qwen3 追问分析结果。</span></p></div>
   </article>
@@ -414,7 +392,7 @@ html.cc,html.cc a,html.cc button{cursor:none}
     </div>
     <div class="pci"><div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" decoding="async" src="img/rfm-retention.png" alt="Monthly cohort retention heatmap"></div></div>
   </article>
-  <article class="pc c2 flip" id="p-eeg">
+<button id="moreWork" aria-expanded="false"><span class="en">More projects ↓</span><span class="zh">更多项目 ↓</span></button>  <article class="pc c2 flip" id="p-eeg">
     <div class="pct">
       <h3><span class="en">Can we detect seizures from raw EEG signals?</span><span class="zh">能否从原始脑电信号中自动识别癫痫？</span></h3>
       <p class="tags">Time Series · Machine Learning · SVM · Bayesian Optimization</p>
@@ -518,7 +496,6 @@ html.cc,html.cc a,html.cc button{cursor:none}
     </div>
   </div>
 </div></section>
-
 <section class="band strip" id="experience"><div class="wrap xp">
   <div><h2><span class="en">Experience</span><span class="zh">经历</span></h2></div>
   <div class="tl">
@@ -540,6 +517,17 @@ html.cc,html.cc a,html.cc button{cursor:none}
   </div>
 </div></section>
 
+<section class="sfabout" id="about"><div class="wrap">
+  <h2 class="sfh"><span class="en">About me</span><span class="zh">关于我</span></h2>
+  <div class="sfrow">
+    <div class="sfimg"><img src="img/profile.jpg" alt="Portrait of Fenglin Wang"></div>
+    <div class="sftxt">
+<p><span class="en">I study Mathematics and Applied Mathematics at Xiamen University Malaysia. During my China Mobile internship I worked with operational data in Hive SQL.</span><span class="zh">我在厦门大学马来西亚分校学习数学与应用数学，曾在中国移动实习，用 Hive SQL 处理运营数据。</span></p><p><span class="en">I like tracing a change in a metric back to individual records and designing experiments to test the next decision.</span><span class="zh">我喜欢把指标变动追溯到具体记录，再设计实验验证下一步决策。</span></p>      <a class="sfbtn2" href="#work"><span class="en">See my projects</span><span class="zh">看我的项目</span></a>
+    </div>
+  </div>
+</div></section>
+<div class="mq" aria-hidden="true"><div class="mqt"><span>SQL / Hive</span><span>Python · pandas</span><span>A/B testing</span><span>Causal uplift</span><span>RFM &amp; retention</span><span>Tableau</span><span>Power BI</span><span>LoRA fine-tuning</span><span>LLM-as-judge</span><span>Gemini API</span><span>Prompt design</span><span>SVM</span><span>Bayesian optimisation</span><span>Time-series features</span><span>SQL / Hive</span><span>Python · pandas</span><span>A/B testing</span><span>Causal uplift</span><span>RFM &amp; retention</span><span>Tableau</span><span>Power BI</span><span>LoRA fine-tuning</span><span>LLM-as-judge</span><span>Gemini API</span><span>Prompt design</span><span>SVM</span><span>Bayesian optimisation</span><span>Time-series features</span></div></div>
+<div class="kin" aria-hidden="true"><div class="kt" id="kt1"><span>DATA</span><em>→</em><span class="o">INSIGHT</span><em>→</em><span>DECISION</span><em>→</em><span class="o">DATA</span><em>→</em><span>INSIGHT</span><em>→</em><span class="o">DECISION</span><em>→</em></div><div class="kt" id="kt2"><span class="o">SQL</span><em>·</em><span>PYTHON</span><em>·</em><span class="o">A/B TESTING</span><em>·</em><span>LLM EVAL</span><em>·</em><span class="o">SQL</span><em>·</em><span>PYTHON</span><em>·</em><span class="o">A/B TESTING</span><em>·</em><span>LLM EVAL</span><em>·</em></div></div>
 <section class="band" id="skills"><div class="wrap">
   <div class="head"><h2><span class="en">Education &amp; skills</span><span class="zh">教育与技能</span></h2></div>
   <div class="edu">
@@ -566,10 +554,10 @@ html.cc,html.cc a,html.cc button{cursor:none}
     <p><span class="en">Looking for a data analyst internship, full-time from January to June 2027. Also open to data-focused product roles.</span><span class="zh">寻找数据分析实习，2027 年 1–6 月可全职，也考虑数据向产品岗位。</span></p>
   </div>
   <div>
-    <div class="mail">fenglinwang10@gmail.com</div>
+    <div class="mail"><a href="mailto:fenglinwang10@gmail.com">fenglinwang10@gmail.com</a></div>
     <div class="cta">
       <button class="btn w" id="cp" style="font:600 16px 'Hanken Grotesk',sans-serif;cursor:pointer"><span class="en">Copy email</span><span class="zh">复制邮箱</span></button>
-    </div>
+<a class="btn" href="https://github.com/fenglinwang10-Camille">GitHub ↗</a><a class="btn en" href="resume/Fenglin-Wang-Resume-EN.pdf">Résumé ↗</a><a class="btn zh" href="resume/Fenglin-Wang-Resume-CN.pdf">简历 ↗</a>    </div>
   </div>
 </div></section>
 
@@ -672,7 +660,7 @@ html.cc,html.cc a,html.cc button{cursor:none}
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
   /* preloader */
   const pre=document.getElementById('pre');
-  if(!root.classList.contains('nopre')){const pct=document.getElementById('pct'),bar=document.getElementById('pbar'),t0=performance.now(),D=1100;
+  if(!root.classList.contains('nopre')){const pct=document.getElementById('pct'),bar=document.getElementById('pbar'),t0=performance.now(),D=420;
     document.body.style.overflow='hidden';
     const st=t=>{const k=Math.min(1,(t-t0)/D),q=1-Math.pow(1-k,2);pct.textContent=Math.round(q*100);bar.style.width=q*100+'%';
       if(k<1)requestAnimationFrame(st);else setTimeout(()=>{pre.classList.add('done');document.body.style.overflow='';try{sessionStorage.setItem('fw-pre','1')}catch(e){}
@@ -700,5 +688,5 @@ html.cc,html.cc a,html.cc button{cursor:none}
   document.getElementById('b-en').addEventListener('click',onS);document.getElementById('b-zh').addEventListener('click',onS);
 }
 </script>
-</body>
+<script src="portfolio.js"></script></body>
 </html>
