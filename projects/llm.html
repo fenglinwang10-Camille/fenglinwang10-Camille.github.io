@@ -193,7 +193,7 @@ footer{color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 40px;text-ali
 @media(max-width:860px){.pc{grid-template-columns:minmax(0,1fr)}.pc.flip .pci{order:0}.kn{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.pc{transition:none}}
 </style>
-</head>
+<link rel="stylesheet" href="lens.css"></head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="../index.html">Fenglin Wang<i>.</i></a>
@@ -201,7 +201,7 @@ footer{color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 40px;text-ali
   <div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-zh" aria-pressed="false">中文</button></div>
 </div></nav>
 <section class="band" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
-  <a class="back" href="../index.html#p-llm"><span class="en">← Back to portfolio</span><span class="zh">← 返回作品集</span></a>
+  <a class="back" href="../index.html#p-llm"><span class="en">← Back to portfolio</span><span class="zh">← 返回作品集</span></a><section class="lens"><div class="eyebrow">LLM · Evaluation</div><h2><span class="en">When does a smaller model earn its deployment cost?</span><span class="zh">更小的模型何时值得部署？</span></h2><div class="lgrid"><div><h3><i>01</i><span class="en">Scenario</span><span class="zh">场景定义</span></h3><p><span class="en">Our team compared a fine-tuned small model with a prompted large model. Response time, label consistency and traffic all affect that decision.</span><span class="zh">团队要在微调小模型与提示大模型之间选型。响应速度、标签一致性与请求规模都会影响选择。</span></p></div><div><h3><i>02</i><span class="en">Scope</span><span class="zh">项目范围</span></h3><p><span class="en">I ran training and evaluation jobs and collected request logs. The comparison covers 250 test cases on this task and serving setup.</span><span class="zh">我负责训练、评测和请求日志。比较使用 250 条测试样例，结论限于这项任务及当时的运行环境。</span></p></div><div><h3><i>03</i><span class="en">Why</span><span class="zh">取舍依据</span></h3><p><span class="en">Model, prompt and serving stack all changed together. The accuracy gap helps choose a configuration but cannot isolate the effect of fine-tuning.</span><span class="zh">两条路线同时改变了模型、提示和服务方式。准确率差距能帮助选方案，却不能单独证明微调的因果作用。</span></p></div><div><h3><i>04</i><span class="en">Experience design</span><span class="zh">体验设计</span></h3><p><span class="en">Check label compliance and failures first, then time to first token, input length and cost. A fast first token still leaves end-to-end latency to verify.</span><span class="zh">先查标签合规和错误样例，再比较首字延迟、输入长度与成本。首字更快也要检查完整响应是否达标。</span></p></div><div><h3><i>05</i><span class="en">Reusable skills</span><span class="zh">能力沉淀</span></h3><p><span class="en">Request-level logs let me pair examples, isolate disagreements and recalculate serving costs across traffic levels.</span><span class="zh">请求级日志让我可以按样例配对，定位两个模型意见不同的请求，并重新计算不同流量下的成本。</span></p></div><div><h3><i>06</i><span class="en">Reflection</span><span class="zh">个人思考</span></h3><p><span class="en">I would treat the estimate of roughly 401k requests per day as scenario-specific and vary utilization and peak concurrency before choosing a deployment.</span><span class="zh">我会把约 40.1 万次日请求的估算当作情景参数，改变利用率和峰值并发后重新计算，再做部署决定。</span></p></div></div></section>
   <article class="case c2 flip">
     <div>
       <span class="tag t2"><span class="en">Team project · AI / LLM</span><span class="zh">团队项目 · AI / 大模型</span></span>

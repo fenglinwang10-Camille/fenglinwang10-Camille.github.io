@@ -193,7 +193,7 @@ footer{color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 40px;text-ali
 @media(max-width:860px){.pc{grid-template-columns:minmax(0,1fr)}.pc.flip .pci{order:0}.kn{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.pc{transition:none}}
 </style>
-</head>
+<link rel="stylesheet" href="lens.css"></head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="../index.html">Fenglin Wang<i>.</i></a>
@@ -201,7 +201,7 @@ footer{color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 40px;text-ali
   <div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-zh" aria-pressed="false">中文</button></div>
 </div></nav>
 <section class="band" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
-  <a class="back" href="../index.html#p-rfm"><span class="en">← Back to portfolio</span><span class="zh">← 返回作品集</span></a>
+  <a class="back" href="../index.html#p-rfm"><span class="en">← Back to portfolio</span><span class="zh">← 返回作品集</span></a><section class="lens"><div class="eyebrow">RFM · Retention</div><h2><span class="en">Who should get a win-back offer first?</span><span class="zh">谁值得优先挽回？</span></h2><div class="lgrid"><div><h3><i>01</i><span class="en">Scenario</span><span class="zh">场景定义</span></h3><p><span class="en">A grocer has a limited coupon budget. A discount to a loyal shopper may simply subsidize an order they already planned.</span><span class="zh">杂货零售商的优惠预算有限。给稳定复购的顾客发券，可能只是补贴一笔本来就会发生的消费。</span></p></div><div><h3><i>02</i><span class="en">Scope</span><span class="zh">项目范围</span></h3><p><span class="en">I aggregated 1.47 million transaction lines into 2,469 households. First-half activity defines each segment. The second half tests the ranking without leaking future spend.</span><span class="zh">我把 147 万行交易汇总到 2,469 个家庭。上半年定义分群，下半年检验排序，避免把未来消费带入标签。</span></p></div><div><h3><i>03</i><span class="en">Why</span><span class="zh">取舍依据</span></h3><p><span class="en">Lifetime spend can hide a recent lapse. I combined recency, frequency and spend, then checked subsequent retention.</span><span class="zh">只看累计金额会错过高价值家庭近期的沉默。我把最近购买时间与频次、消费额一起看，再比较后续留存。</span></p></div><div><h3><i>04</i><span class="en">Experience design</span><span class="zh">体验设计</span></h3><p><span class="en">Move from segment contribution to monthly retention and a proposed action queue. Flag at-risk high-value households after 14 days without a purchase.</span><span class="zh">从分群贡献看板进入月度留存，再把高价值流失风险组转成一条运营规则，连续 14 天未购买时进入待联系名单。</span></p></div><div><h3><i>05</i><span class="en">Reusable skills</span><span class="zh">能力沉淀</span></h3><p><span class="en">I linked SQL and Power BI through consistent household IDs, order gaps and cohort definitions so a proposed trigger can be traced to transactions.</span><span class="zh">我用同一套家庭标识、订单间隔和同期群口径连接 SQL 与 Power BI，使运营规则能追溯到交易。</span></p></div><div><h3><i>06</i><span class="en">Reflection</span><span class="zh">个人思考</span></h3><p><span class="en">Fourteen days is a starting hypothesis. I would compare fixed and personalized triggers by normal shopping cadence, measuring incremental margin.</span><span class="zh">14 天只是待检验的起点。下一步按家庭平时的购物节奏分层，比较固定阈值和个性化阈值下的增量毛利。</span></p></div></div></section>
   <article class="case c2 flip">
     <div>
       <span class="tag t2"><span class="en">Segmentation · Retention</span><span class="zh">用户分层 · 留存</span></span>

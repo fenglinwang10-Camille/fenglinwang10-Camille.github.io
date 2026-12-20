@@ -13,12 +13,20 @@ function filter(cat,expanded=false){
  const tags={datamotion:['ai','da'],rival:['ai'],email:['da'],rfm:['da'],eeg:['ml'],llm:['ml','ai']}
  document.querySelectorAll('#work .pc').forEach(el=>{
  const id=el.id.slice(2)
- el.hidden=cat==='all'?!expanded&&['eeg','llm'].includes(id):!tags[id].includes(cat)
+ el.hidden=cat==='all'?!expanded&&['eeg'].includes(id):!tags[id].includes(cat)
  })
  document.querySelector('#work .more').hidden=cat!=='all'||!expanded
 }
 buttons.forEach(b=>b.onclick=()=>filter(b.dataset.cat))
 more.onclick=()=>filter('all',more.getAttribute('aria-expanded')!=='true')
-function reveal(){filter('all',/^#p-(eeg|llm)$/.test(location.hash))}
+function reveal(){filter('all',/^#p-(eeg|risk|skatrix)$/.test(location.hash))}
 reveal()
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#p-'))reveal()})
+
+const clip=document.querySelector('.flag video')
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+ let hover=false
+ clip.addEventListener('pointerenter',()=>{if(clip.paused){hover=true;clip.play().catch(()=>{})}})
+ clip.addEventListener('pointerdown',()=>hover=false)
+ clip.addEventListener('pointerleave',()=>{if(hover)clip.pause();hover=false})
+}

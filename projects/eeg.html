@@ -193,7 +193,7 @@ footer{color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 40px;text-ali
 @media(max-width:860px){.pc{grid-template-columns:minmax(0,1fr)}.pc.flip .pci{order:0}.kn{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.pc{transition:none}}
 </style>
-</head>
+<link rel="stylesheet" href="lens.css"></head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="../index.html">Fenglin Wang<i>.</i></a>
@@ -201,7 +201,7 @@ footer{color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 40px;text-ali
   <div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-zh" aria-pressed="false">中文</button></div>
 </div></nav>
 <section class="band" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
-  <a class="back" href="../index.html#p-eeg"><span class="en">← Back to portfolio</span><span class="zh">← 返回作品集</span></a>
+  <a class="back" href="../index.html#p-eeg"><span class="en">← Back to portfolio</span><span class="zh">← 返回作品集</span></a><section class="lens"><div class="eyebrow">EEG · Research</div><h2><span class="en">Where does the classifier get confused?</span><span class="zh">模型最容易混淆哪些信号？</span></h2><div class="lgrid"><div><h3><i>01</i><span class="en">Scenario</span><span class="zh">场景定义</span></h3><p><span class="en">My final-year project distinguishes five EEG segment classes. Aggregate accuracy alone cannot tell me whether to tune the model or change its structure.</span><span class="zh">毕业研究要区分五类脑电片段。只看总准确率，很难判断下一步应该调参数还是改变分类结构。</span></p></div><div><h3><i>02</i><span class="en">Scope</span><span class="zh">项目范围</span></h3><p><span class="en">The experiment covers offline classification on the Bonn dataset. These results do not establish diagnostic performance on new patients.</span><span class="zh">实验限于 Bonn 数据集的离线分类。结果只描述这批片段，不能推断临床诊断或新患者表现。</span></p></div><div><h3><i>03</i><span class="en">Why</span><span class="zh">取舍依据</span></h3><p><span class="en">Most confusion was between non-seizure classes. I tested a hierarchy that separates broad groups before routing harder subclasses to a specialist.</span><span class="zh">混淆主要集中在非发作类之间。因此我先做粗分类，再让专门的分类器处理容易混淆的细类。</span></p></div><div><h3><i>04</i><span class="en">Experience design</span><span class="zh">体验设计</span></h3><p><span class="en">The reading path starts with a confusion matrix, then compares overall accuracy with seizure-class recall to expose regressions in individual classes.</span><span class="zh">阅读结果时先看混淆矩阵，再对照整体准确率与发作类召回率，防止平均值掩盖某一类的退步。</span></p></div><div><h3><i>05</i><span class="en">Reusable skills</span><span class="zh">能力沉淀</span></h3><p><span class="en">I separated time and frequency features, Bayesian tuning and nested validation to distinguish model selection from evaluation.</span><span class="zh">我把时频特征、贝叶斯调参和嵌套交叉验证分开，区分选择模型的证据与评估模型的证据。</span></p></div><div><h3><i>06</i><span class="en">Reflection</span><span class="zh">个人思考</span></h3><p><span class="en">A routing error can propagate through the hierarchy. I would report those errors separately and test subject-level splits on data with participant identifiers.</span><span class="zh">分层模型可能放大第一层误判。我会单独报告路由错误，并在有受试者标识的数据上做跨人验证。</span></p></div></div></section>
   <article class="case c1">
     <div>
       <span class="tag t1"><span class="en">Final year project · Time series · Machine learning</span><span class="zh">毕业设计 · 时序分析 · 机器学习</span></span>

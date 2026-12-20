@@ -193,7 +193,7 @@ footer{color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 40px;text-ali
 @media(max-width:860px){.pc{grid-template-columns:minmax(0,1fr)}.pc.flip .pci{order:0}.kn{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.pc{transition:none}}
 </style>
-</head>
+<link rel="stylesheet" href="lens.css"></head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="../index.html">Fenglin Wang<i>.</i></a>
@@ -201,7 +201,7 @@ footer{color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 40px;text-ali
   <div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-zh" aria-pressed="false">中文</button></div>
 </div></nav>
 <section class="band" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
-  <a class="back" href="../index.html#p-email"><span class="en">← Back to portfolio</span><span class="zh">← 返回作品集</span></a>
+  <a class="back" href="../index.html#p-email"><span class="en">← Back to portfolio</span><span class="zh">← 返回作品集</span></a><section class="lens"><div class="eyebrow">Email A/B</div><h2><span class="en">Whose purchase does an email actually change?</span><span class="zh">发给谁，才会多带来一笔订单？</span></h2><div class="lgrid"><div><h3><i>01</i><span class="en">Scenario</span><span class="zh">场景定义</span></h3><p><span class="en">A marketer has one send window and three choices. Send the men’s email, send the women’s email or hold out. People who would buy anyway inflate observed conversion.</span><span class="zh">营销团队只有一轮发送机会，需要在男装邮件、女装邮件和不发送之间选择。原本就会购买的人会抬高表面转化率。</span></p></div><div><h3><i>02</i><span class="en">Scope</span><span class="zh">项目范围</span></h3><p><span class="en">I analysed 64,000 randomized Hillstrom customers for visits, conversion and short-term profit. The experiment does not establish long-run unsubscribe effects.</span><span class="zh">我分析了 Hillstrom 的 64,000 名随机分组客户，跟踪访问、转化和短期利润。长期退订影响超出了这轮实验。</span></p></div><div><h3><i>03</i><span class="en">Why</span><span class="zh">取舍依据</span></h3><p><span class="en">The holdout estimates baseline purchasing. I checked allocation, covariate balance and false positives in A/A runs before interpreting lift.</span><span class="zh">用不发送组估计自然购买水平。先查分组比例、基线平衡和 A/A 误报，再看提升，避免把分流问题当成营销效果。</span></p></div><div><h3><i>04</i><span class="en">Experience design</span><span class="zh">体验设计</span></h3><p><span class="en">The dashboard moves from overall lift to segments and cost. Higher traffic earns a second question. Does incremental gross profit cover delivery?</span><span class="zh">看板先回答整体是否有增量，再拆到人群和成本。即使访问率上升，也要继续看新增毛利能否覆盖发送成本。</span></p></div><div><h3><i>05</i><span class="en">Reusable skills</span><span class="zh">能力沉淀</span></h3><p><span class="en">I developed a repeatable review sequence covering SQL transformations, randomization checks, interval estimates and multiple comparisons.</span><span class="zh">我把 SQL 分层、随机化核查、区间估计和多重比较校正整理为一套实验检查顺序。</span></p></div><div><h3><i>06</i><span class="en">Reflection</span><span class="zh">个人思考</span></h3><p><span class="en">The men’s campaign is a candidate for broad delivery. I would test targeted delivery of the women’s campaign against a broad send using a fresh randomized holdout and net profit.</span><span class="zh">男装邮件可以作为广发候选。女装邮件的定向策略还需要新一轮随机留出，与全量发送直接比较净收益。</span></p></div></div></section>
   <article class="case c1">
     <div>
       <span class="tag t1"><span class="en">A/B testing · Causal inference</span><span class="zh">A/B 实验 · 因果推断</span></span>
