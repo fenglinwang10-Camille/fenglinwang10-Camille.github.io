@@ -1,0 +1,732 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; connect-src https://itunes.apple.com https://api.deepseek.com https://dashscope.aliyuncs.com https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rival Research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8fc;color:#202139;font:15px/1.55 "Segoe UI",Arial,sans-serif;--purple:#6748da;--edge:#e1e3ed}header,.row,nav,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,section{justify-content:space-between}header{padding:15px 4%;background:white;border-bottom:1px solid var(--edge)}.brand{font:bold 24px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:9px}.logo{background:var(--purple);color:white;border-radius:11px;display:grid;place-items:center;width:36px;height:36px;font-size:22px}small,.muted{font-size:13px;color:#686c85}.pill{background:#eeebff;color:#5a41bb;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:650}main{display:grid;grid-template-columns:324px minmax(0,1fr);gap:32px;margin:26px auto;width:min(94%,1380px)}aside,.card{background:white;border:1px solid var(--edge);border-radius:17px;padding:22px;box-shadow:0 4px 12px #26235604}aside{align-self:start}h1,h2,h3,p{margin:0 0 10px}h1{font-size:34px;letter-spacing:-1.4px;line-height:1.18}h2{font-size:20px;letter-spacing:-.45px}h3{font-size:16px}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #d9dbe8;border-radius:10px;background:white;padding:10px 12px}button{cursor:pointer;font-size:14px;font-weight:600}button:hover{border-color:var(--purple);color:var(--purple)}button:disabled{opacity:.52;cursor:wait}.cta,.cta:hover{background:var(--purple);color:white;border-color:transparent}.cta:hover{background:#5035c3}input,textarea,select{width:100%;font-size:14px}textarea{resize:vertical;line-height:1.55}label{display:block;font-size:13px;font-weight:650;margin:14px 0 6px}aside .cta{width:100%;margin:16px 0 8px}nav{margin:20px 0;border-bottom:1px solid #dcdeeb;gap:15px}nav button{border:0;border-radius:0;background:none;padding:10px 3px 14px;color:#6b7087}nav .active{box-shadow:inset 0 -3px var(--purple);color:var(--purple)}.intro{padding:12px 0 0}.eyebrow{text-transform:uppercase;font:bold 11px/1.6 Arial;letter-spacing:1.45px;color:var(--purple);margin-bottom:8px}.hero{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(112deg,#232345,#44378a);color:white;padding:28px;margin-bottom:16px}.hero h2{max-width:78%;font-size:26px;line-height:1.26}.hero p{max-width:75%;color:#e4dfff;margin:0}.hero .eyebrow{color:#c8baff}.hero svg{position:absolute;right:-42px;top:50%;transform:translateY(-50%);width:29%}.stack{display:grid;gap:14px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}blockquote{margin:10px 0 0;background:#f6f6fb;padding:10px 14px;border-radius:8px;font-size:14px;color:#535671}summary{cursor:pointer;font-size:13px;color:var(--purple);font-weight:600}.bar{height:6px;border-radius:8px;background:#edeef6;margin:12px 0}.bar div{background:#846ae8;height:100%;border-radius:inherit}.card p:last-child{margin:0}#content{overflow-wrap:anywhere}.status{white-space:pre-wrap;font-size:13px;color:#5642ae;margin-top:8px}.phone{width:min(100%,345px);margin:auto;background:white;border:7px solid #262639;border-radius:36px;box-shadow:0 22px 35px #34286620;padding:19px;min-height:484px;display:flex;flex-direction:column;gap:13px}.phone .cta{width:100%;margin-top:auto}.scene{padding:24px;background:radial-gradient(ellipse at top left,#dcd4ff,transparent 55%),#edecf6;border-radius:18px}.phone h2{font-size:25px;line-height:1.15}.option{text-align:left;padding:13px;background:#f8f7fd}.chosen{border:2px solid #6748da;background:#f0ecff;color:#5234c2}.steps button{text-align:left;width:100%;margin:7px 0}.steps{align-self:center}.art{background:linear-gradient(135deg,#252257,#7750d8);border-radius:18px;overflow:hidden;height:115px;display:grid;place-items:center}.art svg{width:170px}.link{border:none;color:var(--purple);padding:4px;background:none}footer{text-align:center;padding:6px 8px 32px}#doc{min-height:450px;font:15px/1.65 Consolas,monospace}button:focus-visible,input:focus,select:focus,textarea:focus{outline:2px solid #8f70ff} @media(max-width:920px){main{grid-template-columns:275px minmax(0,1fr);gap:16px}.pair{grid-template-columns:1fr}nav{gap:9px}aside,.card{padding:15px}}@media(max-width:720px){main{display:flex;flex-direction:column}aside{width:100%}h1{font-size:27px}.hero h2,.hero p{max-width:100%}.hero svg{display:none}header .muted{display:none}.scene{padding:12px}nav{gap:8px}nav button{font-size:13px}}
+</style>
+<header><div class="row"><div class="brand"><span class="logo">◈</span>Rival Research</div><span class="muted">/ &nbsp; Product studio</span></div><div class="row"><button id="connection" onclick="openLink()">Connect AI</button><button id="labBtn" class="cta" onclick="toggleLab($('researchLab').hidden)">Research lab</button><button id="switcher" class="cta">Product brief</button><button id="back">← Arena</button><button id="sample">Load example</button></div></header>
+<style>
+#compare{width:min(1160px,94%);margin:25px auto}.compareTable{overflow:auto;background:white;border:1px solid var(--edge);border-radius:16px}.compareTable table{border-collapse:collapse;width:100%;text-align:left}.compareTable td,.compareTable th{padding:15px;border-bottom:1px solid var(--edge);min-width:145px;vertical-align:top}.compareTable tr:last-child td{border:0}.compareTable th{background:#f0edff}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:13px;margin:16px 0}.tiles .card{min-width:0;overflow-wrap:anywhere}.rails{display:flex;height:10px;border-radius:8px;overflow:hidden;margin:10px 0}.tiles h2{margin:0}#compare .hero h1{margin-bottom:12px}#compare .hero p{max-width:100%}#compare .hero button{margin-top:14px}#compare .hero{background:linear-gradient(115deg,#241d52,#6144ce)}.score{font-size:31px;letter-spacing:-1px;font-weight:bold}.cta:disabled{opacity:.5}#compare summary{margin:10px 0}#compare select{width:auto;max-width:100%}#progressBox select{font-size:13px;margin-top:10px}#progressBox .card{min-width:0}#findings{margin-top:12px}#extra{margin:14px 0}#report .tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}#compare input{min-width:0}#compare .row input{flex:1}#compare label{margin:6px 0}#compare .card{padding:18px}
+</style><style>
+body{background:#f4f5fa;color:#1e203a}#compare{width:min(1220px,94%)}#compare .hero{background:radial-gradient(ellipse at 93% 120%,#8769ed,transparent 56%),linear-gradient(125deg,#12152e,#332680);padding:30px 34px}#compare .hero h1{font-size:clamp(28px,3.5vw,44px)}#report .tiles{margin:0}#report .card{padding:21px;min-width:0;overflow-wrap:anywhere}#report .dashboard{gap:16px;margin-top:28px}#report .score{display:inline-block;margin:10px 2px 1px 0;font-size:36px;letter-spacing:-1.7px}.chip{background:#fff0e8;color:#a33e19;border-radius:6px;font-weight:600;font-size:13px;padding:4px 8px;margin-left:12px}.line{margin-top:20px;font-size:14px}.track{border-radius:8px;background:#eeedf4;height:12px;margin:7px 0}.track div{border-radius:8px;height:100%}#report h2{margin-bottom:5px;letter-spacing:-.6px}#report svg{display:block;max-width:100%;max-height:298px;margin:auto}#report .lead{background:#252054;color:white;font-size:18px}#report .cite{font:600 12px monospace;color:#5236b1;background:#f0ebff;border:0;padding:4px 7px;margin:2px}.item{border-top:1px solid #eceef4;padding:12px 0}.item p{margin-bottom:2px}#report .compareTable{margin-top:14px}#report .compareTable td,#report .compareTable th{font-size:14px;vertical-align:middle;padding:11px}#report summary{margin:4px 0}#report .tiles details{margin:12px 0}#aiBar{background:linear-gradient(110deg,#f3eeff,#fff);border:1px solid #d4cafa}#aiBar p{font-size:14px;color:#575276}#proof::backdrop{background:#13143388}#report button:disabled{cursor:default}#report .appendix{padding:15px}.dashboard .stack:empty{display:none}
+@media print{@page{size:A4 landscape;margin:12mm}body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:10pt}header,footer,main,#compare>:not(#report),.tools,#proof{display:none!important}#compare{width:100%;margin:0}#report .card,#report tr,#report .appendix p{break-inside:avoid}#report .compareTable{overflow:visible}#report .compareTable table{table-layout:fixed}#report .compareTable td,#report .compareTable th{font-size:11px;min-width:0;padding:6px}#report .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}#report .stack,#report .dashboard{display:block}#report .card,#report .pair{margin:10px 0}#report .pair{grid-template-columns:1fr 1fr}#report h2{break-after:avoid}#report .appendix{font-size:9pt}#report .card{padding:12px}}
+#world{display:grid;gap:14px;margin:14px 0}#world:empty{display:none}#world>*{min-width:0}#world th,#world td{text-align:left;padding:9px 8px;vertical-align:top}#world td select{display:block;margin-top:6px}
+</style>
+<div id="compare">
+<div class="hero"><div class="eyebrow">Rival Research &nbsp; / &nbsp; App Store research</div>
+<h1>Compare apps by industry</h1>
+<p>Enter 2–5 iPhone app names or numeric App Store IDs. Separate with commas.</p>
+<div class="row" style="margin:20px 0 10px;color:#232345;align-items:stretch">
+<input id="bulk" aria-label="App names" style="flex:1 1 310px;font-size:16px" value="Insta360, DJI Mimo, GoPro Quik">
+<select aria-label="App Store country" id="region"></select>
+<button id="runAll" style="margin:0;background:#ceff85;color:#202139">Single market</button></div>
+<p style="font-size:13px">Uses Apple's public listings. No key needed for comparison. Reviews are read live, straight from Apple. The three-market report uses the same App Store ID across regions.</p></div>
+<div class="row"><button id="globalRun">Compare US · MY · CN →</button><button id="worldDemo">Try three-market demo</button><button onclick="open('case.html','_blank','noopener')">Case study: action cameras ↗</button></div><div class="status" id="autoStatus" role="status"></div><div id="world"></div><div class="tiles" id="progressBox"></div>
+<section><button onclick="manualMode(false)">Manual entry</button><button onclick="manualMode(true)">Try fictional sample</button></section>
+<details id="extra"><summary>Review & edit inputs</summary><section><h2>Competitors <span class="pill" id="count"></span></h2><div class="row"><button onclick="more()">＋ Add product</button></div></section>
+<small id="how"></small><div id="inputs" class="tiles"></div>
+<section><button class="cta" onclick="compareNow()">Compare products ↓</button><small>Rating scale · 1–2 low, 3 neutral, 4–5 high. No rating = excluded from averages.</small></section>
+</details><div id="warning" role="status" class="status"></div><div id="report"></div></div>
+<style>
+#researchLab{max-width:1180px;margin:20px auto;width:94%}#researchLab .card{margin:14px auto}#researchLab label{margin:6px 0}#researchLab details{padding:9px 0}#researchLab select,#researchLab input{width:auto;max-width:100%}#researchLab input[type=number]{width:105px}#researchLab pre{white-space:pre-wrap;font:15px/1.6 "Segoe UI",sans-serif}#researchLab .audit{border-top:1px solid #dddfea;padding:12px 0;overflow-wrap:anywhere}#researchLab .audit p{margin:5px 0}#researchLab summary{font-size:16px}#researchLab table{white-space:nowrap;border-collapse:collapse;width:100%;font-size:14px}#researchLab td,#researchLab th{padding:9px;text-align:left;border-bottom:1px solid #e4e5ed}#researchLab .flag{background:#fff3dd;padding:12px;border-radius:8px}#researchLab .status{font-weight:bold}.sig{padding:6px 0}
+@media print{#researchLab,#labBtn{display:none!important}#report .sig table{font-size:10px}}
+</style>
+<div id="researchLab" hidden>
+<section><h1>Research lab</h1><button onclick="toggleLab(false)">Back to workspace</button></section>
+<div class="row"><button onclick="$('planning').scrollIntoView()">01 · A/B design</button><button onclick="$('testing').scrollIntoView()">02 · AI evaluation</button></div>
+<div class="card" id="planning"><div class="eyebrow">01 / Experiment design</div><h2>Would a student plan improve conversion?</h2><p>Illustrative assumptions. Replace with verified paid-conversion data before launching.</p>
+<div class="row"><label>Baseline % <input type="number" id="baseRate" value="5" step="0.1" min="0.01" oninput="updatePlan()"></label><label>Minimum lift (pp) <input id="minDiff" type="number" value="1" step=".1" min=".01" oninput="updatePlan()"></label><label>Power <select id="pow" onchange="updatePlan()"><option value="80">80%</option><option value="90">90%</option></select></label></div>
+<h2 id="planSize" style="color:#6047b7;margin-top:15px"></h2>
+<details><summary>Read experiment plan & Simpson’s paradox checks</summary><pre id="planText"></pre></details>
+<div class="row"><button class="cta" id="appendPlan" onclick="insertPlan()">Add to current PRD</button><button id="savePlan" onclick="saveFile('Student-plan.md',experiment())">Export plan</button><a href="https://fenglinwang10-camille.github.io/projects/email.html" target="_blank" rel="noopener">Email experiment ↗</a></div></div>
+<div class="card" id="testing"><div class="eyebrow">02 / Model × prompt</div><h2>Quality, speed & cost</h2>
+<p>Use the same manually labeled set for both models. Prompt A asks for overall sentiment. Prompt B checks both praise and complaints and asks for a second evidence check. <a href="https://fenglinwang10-camille.github.io/projects/llm.html" target="_blank" rel="noopener">Related Qwen case study ↗</a></p>
+<div class="row"><button class="cta" onclick="takeSample()">Sample up to 100 reviews</button><button onclick="saveFile('Evaluation.json',JSON.stringify(ds,null,2))">Export checkpoint</button><label>Restore JSON <input type="file" id="restore" accept=".json"></label></div>
+<p class="muted">Deduplicated excerpts sampled across apps. Fixed seed 42. Ratings hidden during labeling. Sample products are for practice only. Export a checkpoint before switching browsers or ports.</p>
+<div id="labStatus" class="status" role="status"></div><div id="labeling"></div>
+<div id="configs" hidden><h3>Compare two models</h3>
+<p>Rates in USD per million tokens. Leave blank if unknown. Verify pricing with your provider. Estimated costs exclude discounts and retries.</p>
+<div id="rates"></div><div class="row"><label>Prompt <select id="styleChoice"><option>A</option><option>B</option></select></label><label>Model <select id="modelSlot"><option value="0">1</option><option value="1">2</option></select></label>
+<button class="cta" id="runBatch" onclick="scoreBatch()">Run next 10</button><button id="runRemaining" onclick="scoreBatch(true)">Finish this configuration</button><button id="pauseEval" onclick="stopEval=true">Pause after batch</button></div><small>Only review excerpts go to the model provider, never your labels. Review for personal data before running. Generation can cost money. No automatic retries.</small></div>
+<div id="benchTable"></div><div id="auditBox"></div></div></div>
+<dialog id="link" style="border:none;border-radius:18px;width:min(460px,92%);padding:24px"></dialog><main><aside><section><h2 style="margin:0">Project brief</h2><button id="clear" class="link">Clear inputs</button></section>
+<div class="row"><button id="bring">Import Arena notes</button><button id="erase" class="link">Erase saved notes</button></div><label for="idea">What are you building?</label><textarea id="idea" rows="3" maxlength="1500"></textarea>
+<label for="voice">Customer feedback</label><small>One comment per line · up to 30</small><textarea id="voice" rows="7" maxlength="6500"></textarea>
+<label for="rivals">Competitor notes</label><small>One per line · Name | observation</small><textarea id="rivals" rows="4" maxlength="3000"></textarea>
+<div id="live" hidden><label for="model">Model</label><select id="model"></select></div>
+<button class="cta" id="go">Next sample step →</button><small id="notice">The example uses fictional interviews and competitors. Connect AI to analyze your own inputs.</small><div id="status" class="status" role="status"></div></aside>
+<div id="output"><div class="intro"><div id="source" class="eyebrow"></div><section><h1 id="name"></h1><button id="download">↓ Export PRD</button></section><p class="muted" id="audience"></p></div>
+<nav id="tabs"></nav><div id="content"></div></div></main><footer><small>Rival Research by <a href="../projects/rival.html" target="_top">Fenglin Wang</a> · Reviews come from Apple’s public feeds and belong to their authors. Reviewer names are never kept. Not affiliated with Apple or the brands compared.</small></footer>
+<script>const rival=async(p,o)=>(await import('./live.js')).handle(p,o)</script>
+<script>
+const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const seed={idea:'Help student creators turn a rough idea into a short video they can share between classes.',voice:['I spent longer planning the shots than filming them.','When I change one scene, I lose the whole draft.','I know my topic but never know what to film first.','My data plan is small. Let me check the shots before rendering.','I want to keep the good shots and redo just one.','I need captions for people watching without sound.'],rivals:['Cutly | Offers instant rendering with limited scene controls.','Framepad | Lets me arrange shots manually but starts with an empty canvas.']}
+const example={name:'SceneSprint',audience:'Student creators making short campus videos',focus:'Let creators approve a shot list before rendering.',why:'Start with three editable shots. Creators can fix a weak scene without losing the rest of the draft.',needs:[
+{title:'Get past the blank page',evidence:[1,3],action:'Suggest an opening shot, a detail and a payoff from one sentence.'},
+{title:'Keep control over individual shots',evidence:[2,4,5],action:'Show a preview and let creators replace one scene at a time.'},
+{title:'Design for silent viewing',evidence:[6],action:'Offer captions after the shot list is approved.'}],
+gaps:[{id:1,gap:'Add an approval step before the expensive render.',test:'Compare re-render requests with and without a shot preview.'},{id:2,gap:'Generate a first draft while preserving manual editing.',test:'Time how long a first-time creator needs to approve a sequence.'}],
+stories:['As a creator, I can enter a concept and see three suggested shots.','As a creator, I can redo one shot without affecting the other two.'],accept:['A valid concept produces three labeled, ordered shot cards.','Replacing one shot preserves the text and order of the other two.','Rendering starts only after explicit approval.'],metric:'Share of first-time creators who approve a shot list within five minutes of entering an idea.',experiment:'Give five student creators the same brief. Compare time to approval with a blank editor and a prefilled draft. Alternate task order.',risk:'Generated scenes may assume equipment students do not own. Offer a phone-only setting.',out:'Full video editing, social publishing and collaboration.',
+screens:[{title:'Choose your story',body:'Pick a direction for your next campus short.',choices:['A day in my life','Dorm room tour','Study with me'],button:'Draft three shots'},{title:'Review your sequence',body:'Choose the shot to feature in your opening.',choices:['01   Wide · Campus at sunrise','02   Detail · Coffee & notes','03   Close-up · A friend waves'],button:'Approve opening'},{title:'Your shot list is ready',body:'Your preferred opening is marked. You can take the plan to your next shoot.',choices:[],button:'Start again'}]}
+const visual='<svg viewBox="0 0 240 216" aria-hidden="true">'+Array.from({length:32},(_,i)=>'<ellipse cx="120" cy="108" rx="103" ry="'+(23+i*.95)+'" transform="rotate('+(i*4+15)+' 120 108)" fill="none" stroke="hsl('+(180+i*3)+' 98% 80%)" stroke-width="1.4"/>').join('')+'</svg>'
+let result=example,brief=seed,tab=0,step=0,picks=[],draft='',live=false,demo=true
+const labels=['User needs','Competitors','PRD','Prototype']
+function makeDoc(r,b){
+return ['# '+r.name,'Source: '+(demo?'Fictional example':'AI draft based on submitted notes')+' · Review before sharing','## Audience',r.audience,'## Brief',b.idea,'## Product decision',r.focus,r.why,'## Needs',...r.needs.map(n=>'- '+n.title+' ['+n.evidence.map(i=>'F'+i).join(', ')+'] — '+n.action),'## Competitor observations',...r.gaps.map(g=>'- '+b.rivals[g.id-1]+'\n  Opportunity: '+g.gap+'\n  Validation: '+g.test),...(!b.rivals.length?['No competitor notes provided.']:[]),'## User stories',...r.stories.map(x=>'- '+x),'## Acceptance criteria',...r.accept.map(x=>'- [ ] '+x),'## Success metric',r.metric,'## Validation plan',r.experiment,'## Risk',r.risk,'## Out of scope',r.out,'## Feedback appendix',...b.voice.map((x,i)=>'F'+(i+1)+' · '+x)].join('\n\n')}
+function load(){
+ result=example;brief=seed;demo=true;tab=step=0;picks=[];draft=makeDoc(result,brief)
+ $('idea').value=seed.idea;$('voice').value=seed.voice.join('\n');$('rivals').value=seed.rivals.join('\n');$('status').textContent='';render()
+}
+function render(){if(!$("content"))$("output").innerHTML=originalOutput;
+ const r=result,c=$('content')
+ $('source').textContent=(demo?'Includes fictional sample data':'AI draft · review required')+'  /  '+brief.voice.length+' comments'
+ $('name').textContent=r.name;$('audience').textContent=r.audience
+ $('tabs').innerHTML=labels.map((v,i)=>'<button class="'+(tab===i?'active':'')+'" onclick="tab='+i+';render()">'+v+'</button>').join('')
+ if(tab===0)c.innerHTML='<div class="hero">'+visual+'<div class="eyebrow">Recommended first release</div><h2>'+esc(r.focus)+'</h2><p>'+esc(r.why)+'</p></div><section><h2>Needs by mention count</h2><small>Comments can overlap</small></section><div class="stack">'+[...r.needs].sort((a,b)=>b.evidence.length-a.evidence.length).map(n=>'<div class="card"><section><h3>'+esc(n.title)+'</h3><span class="pill">'+n.evidence.length+' / '+brief.voice.length+' comments</span></section><div class="bar"><div style="width:'+100*n.evidence.length/brief.voice.length+'%"></div></div><p>'+esc(n.action)+'</p><details><summary>Show supporting comments</summary>'+n.evidence.map(i=>'<blockquote><b>F'+i+'</b> &nbsp; '+esc(brief.voice[i-1])+'</blockquote>').join('')+'</details></div>').join('')+'</div>'
+ if(tab===1)c.innerHTML='<h2>Where could we differentiate?</h2><p class="muted">Based on your notes only. Opportunities are hypotheses to test.</p><div class="pair">'+r.gaps.map(g=>'<div class="card"><div class="eyebrow">Submitted observation</div><h3>'+esc(brief.rivals[g.id-1])+'</h3><hr><b>Opportunity</b><p>'+esc(g.gap)+'</p><b>How to test it</b><p>'+esc(g.test)+'</p></div>').join('')+'</div>'+(!r.gaps.length?'<div class="card">Add competitor notes and generate a new draft to see comparisons.</div>':'')
+ if(tab===2){c.innerHTML='<div class="card"><h2>Product requirements</h2><p class="muted">Edit the draft here. Export saves your edits as Markdown. Changes stay in this tab until you reload or generate again.</p><textarea aria-label="Product requirements" id="doc"></textarea></div>';$('doc').value=draft;$('doc').oninput=e=>draft=e.target.value}
+ if(tab===3){
+ const s=r.screens[step]
+ c.innerHTML='<div class="pair scene"><div class="steps"><div class="eyebrow">Interactive wireframe</div><h2>Try the core flow</h2><p>Click through three screens. This is a simulated experience.</p>'+r.screens.map((x,i)=>'<button class="'+(step===i?'chosen':'')+'" onclick="step='+i+';render()">0'+(i+1)+' &nbsp; '+esc(x.title)+'</button>').join('')+'</div><div class="phone"><section><b>'+esc(r.name)+'</b><small>0'+(step+1)+' / 03</small></section><div class="art">'+visual+'</div><h2>'+esc(s.title)+'</h2><small>'+esc(s.body)+'</small>'+picks.slice(0,step).map(x=>'<span class="pill">'+esc(x)+'</span>').join('')+s.choices.map((x,i)=>'<button class="option '+(picks[step]===x?'chosen':'')+'" onclick="pick('+i+')">'+esc(x)+'</button>').join('')+'<button class="cta" onclick="advance()">'+esc(s.button)+'</button></div></div>'
+ }}
+function pick(i){picks=picks.slice(0,step);picks[step]=result.screens[step].choices[i];render()}
+function advance(){if(step===2){step=0;picks=[]}else{picks[step]??=result.screens[step].choices[0];step++}render()}
+$('sample').onclick=load
+$('clear').onclick=()=>{for(const k of ['idea','voice','rivals'])$(k).value='';$('idea').focus();$('status').textContent='Inputs cleared. Previous results remain until the next draft.'}
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([draft],{type:'text/markdown;charset=utf-8'}));a.download='PRD.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+load()
+
+function refreshLink(){return rival('/status').then(x=>x.json()).then(x=>{
+ live=!!x.models.length;$('live').hidden=!live
+ $('model').innerHTML=x.models.map(m=>'<option>'+esc(m)+'</option>').join('')
+ $('connection').textContent=live?'● '+x.name:'Connect AI'
+ $('go').textContent=live?'Generate product brief →':'Next sample step →'
+ $('notice').textContent=live?'Sends the fields above to '+x.name+'. Remove personal data first. API charges may apply. Export edits before generating again.':'The example uses fictional interviews and competitors. Connect AI to analyze your own inputs.'
+ if(worlds.length&&!working)renderWorld()
+ if($('aiBar')&&snapshot.length)dashboard()
+ if(!$('researchLab').hidden)labView()
+})}
+queueMicrotask(()=>refreshLink())
+async function openLink(){
+ const L=await import('./live.js'),c=L.connection(),d=$('link')
+ d.innerHTML='<section><h2>Connect AI</h2><button onclick="this.closest(\'dialog\').close()">Close</button></section><p class="muted">Charts and statistics work without this. AI research, PRD drafts and model tests need an API key.</p><label for="lp">Provider</label><select id="lp">'+Object.entries(c.providers).map(([k,v])=>'<option value="'+k+'" '+(k===c.provider?'selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select><label for="lk">API key · <a id="lh" target="_blank" rel="noopener">Get a key ↗</a></label><input id="lk" type="password" autocomplete="off" spellcheck="false"><label for="ll">Write AI results in</label><select id="ll"><option value="zh" '+(c.lang==='zh'?'selected':'')+'>中文</option><option value="en" '+(c.lang==='en'?'selected':'')+'>English</option></select><label style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="lr" type="checkbox" style="width:auto" '+(c.kept?'checked':'')+'>Remember the key on this device</label><p class="muted">The key stays in this browser and is sent only to the provider you choose, which bills your account.</p><div class="row"><button class="cta" id="lgo">Connect</button>'+(c.on?'<button id="loff">Disconnect '+esc(c.name)+'</button>':'')+'</div><div class="status" id="lmsg" role="status"></div>'
+ const help=()=>$('lh').href=c.providers[$('lp').value].keys
+ $('lp').onchange=help;help()
+ const done=()=>{d.close();parent.postMessage('linked',location.origin);return refreshLink()}
+ if(c.on)$('loff').onclick=()=>{L.disconnect();done()}
+ $('lgo').onclick=async()=>{
+  const key=$('lk').value.trim();if(!key){$('lmsg').textContent='Paste a key first.';return}
+  $('lgo').disabled=true;$('lmsg').textContent='Checking the key…'
+  try{await L.connect({provider:$('lp').value,key,lang:$('ll').value,keep:$('lr').checked});await done()}catch(e){$('lmsg').textContent=e.message;$('lgo').disabled=false}
+ }
+ d.showModal()
+}
+$('go').onclick=async()=>{
+ if(!live){if(!$('content')){openLink();return}$('status').textContent='Sample only. Connect AI to analyze your own inputs.';tab=(tab+1)%4;render();$('output').scrollIntoView();return}
+ const lines=k=>$(k).value.split('\n').map(s=>s.trim()).filter(Boolean)
+ const b={idea:$('idea').value.trim(),voice:lines('voice'),rivals:lines('rivals')}
+ if(!b.idea||!b.voice.length||b.voice.length>30||b.rivals.length>8){$('status').textContent='Add a project idea, 1–30 comments and up to 8 competitor notes.';return}
+ const fromSample=b.rivals.some(x=>x.includes("Fictional sample"))||b.voice.some(x=>seed.voice.includes(x))||b.rivals.some(x=>seed.rivals.includes(x))
+ $('status').textContent='Analyzing comments and drafting three screens…'
+ const controls=[...document.querySelectorAll('aside input,aside textarea,aside button,aside select,#sample')];controls.forEach(e=>e.disabled=true)
+ try{
+ const resp=await rival('/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({brief:b,model:$('model').value})})
+ const data=await resp.json();if(!resp.ok)throw Error(data.error||'Generation failed.')
+ result=data;brief=b;demo=fromSample;tab=step=0;picks=[];draft=makeDoc(result,b);render();$('status').textContent='Draft ready. Check the evidence before exporting.';$('output').scrollIntoView()
+ }catch(e){$('status').textContent=e.message}finally{controls.forEach(e=>e.disabled=false)}
+}
+let savedNotes=[]
+function bring(){
+ if(!savedNotes.length){$('status').textContent='Vote in Arena and save a reason to import real feedback.';return}
+ $('idea').value='Improve AI Arena based on the reasons people gave for their votes. Separate feedback about responses from feedback about the app.'
+ $('voice').value=savedNotes.map(x=>'['+x.source+' · '+x.model.slice(0,40)+'] '+x.reason).join('\n')
+ $('rivals').value=''
+ $('status').textContent='Imported '+savedNotes.length+' notes. Review the inputs and generate a new draft. The previous output stays visible until then.'
+}
+window.addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin||!Array.isArray(e.data?.notes))return
+ savedNotes=e.data.notes;$('bring').textContent='Import Arena notes ('+savedNotes.length+')';if(e.data.auto){viewCompare(false);bring()}})
+$('bring').onclick=bring
+$('erase').onclick=()=>{if(confirm('Delete saved feedback notes in this browser? Votes stay intact.')){parent.postMessage('erase',location.origin);savedNotes=[];$('bring').textContent='Import Arena notes (0)';$('voice').value='';$('status').textContent='Saved notes cleared. Existing drafts remain until you reload.'}}
+$('back').onclick=()=>parent===window?location.href='index.html':parent.postMessage('close',location.origin)
+
+
+let ai=null,stamp='',scopeText='',version=0,engine='',preview=false
+const colors=['#684bdb','#008575','#dc633b','#3772cf','#ae4383']
+const letter=i=>String.fromCharCode(65+i),pct=(a,b)=>b?Math.round(a*100/b)+'%':'—'
+const short=x=>x.name.split(/[:：]| - /)[0].slice(0,25)
+function cites(ids){return ids.map(id=>'<button class="cite" onclick="evidence(\''+id+'\')">'+id+'</button>').join(' ')}
+function evidence(id){
+ const x=snapshot[id.charCodeAt(0)-65],n=+id.slice(1),d=$('proof')
+ d.innerHTML='<section><b>'+id+' · '+esc(x.name)+'</b><button onclick="this.closest(\'dialog\').close()">Close</button></section><blockquote>'+esc(n?x.list[n-1].text.slice(0,360):x.notes)+'</blockquote><small>'+esc(x.source)+'</small>';d.showModal()
+}
+function radar(){
+ const pt=(j,r)=>[230+Math.sin(j*2*Math.PI/topics.length)*r,151-Math.cos(j*2*Math.PI/topics.length)*r]
+ const poly=rs=>rs.map((r,j)=>pt(j,r).join(',')).join(' ')
+ const series=snapshot.map(x=>topics.map(([k,re])=>x.low.length?x.low.filter(v=>re.test(v.text)).length/x.low.length:0))
+ const max=Math.max(.2,Math.ceil(Math.max(...series.flat())*5)/5)
+ return '<svg viewBox="0 0 460 314" role="img" aria-label="Topic shares in low-rated reviews">'+[1,.75,.5,.25].map(k=>'<polygon points="'+poly(topics.map(()=>108*k))+'" fill="#7863dd06" stroke="#dee1ec"/>').join('')+topics.map(([k],j)=>{let [x,y]=pt(j,132);return '<line x1="230" y1="151" x2="'+pt(j,108)[0]+'" y2="'+pt(j,108)[1]+'" stroke="#dddfea"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="#555876" font-size="13">'+k+'</text>'}).join('')+series.map((a,i)=>!snapshot[i].low.length?'':'<polygon points="'+poly(a.map(v=>108*v/max))+'" fill="'+colors[i]+'" fill-opacity=".09" stroke="'+colors[i]+'" stroke-width="2.3"/>'+a.map((v,j)=>{let [x,y]=pt(j,108*v/max);return '<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+colors[i]+'"><title>'+esc(snapshot[i].name)+' · '+topics[j][0]+' '+pct(v,1)+'</title></circle>'}).join('')).join('')+'</svg><small>Outer ring '+pct(max,1)+' · Higher means more mentions. Apps without low ratings omitted.</small>'
+}
+// Date range of a sample. Busy apps cover days, quiet ones cover years, so the reader has to see it.
+function span(list){
+ const d=list.map(v=>v.text.match(/^\d{4}-\d\d-\d\d(?= · )/)?.[0]).filter(Boolean).sort()
+ return d.length?d[0]+' to '+d.at(-1)+' · ':''
+}
+function bars(values){
+ let n=values.reduce((a,b)=>a+b,0)
+ return '<div class="rails">'+values.map((v,j)=>'<div style="background:'+['#158674','#d4d8e5','#ec7449','#7863dd'][j]+';width:'+100*v/(n||1)+'%"></div>').join('')+'</div>'
+}
+function matrix(title,rows){return '<div class="card"><h2>'+title+'</h2><div class="compareTable"><table><thead><tr><th>Dimension</th>'+snapshot.map((x,i)=>'<th style="color:'+colors[i]+'">'+esc(short(x))+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([k,fn])=>'<tr><td><b>'+esc(k)+'</b></td>'+snapshot.map((x,i)=>'<td>'+fn(x,i)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>'}
+function finding(f){return f?'<p>'+esc(f.text)+'</p>'+(f.quote?'<blockquote>'+esc(f.quote)+'</blockquote>':'')+cites(f.refs):'<small>Insufficient evidence</small>'}
+function deepPanel(){
+ if(!ai)return ''
+ let s=ai.sentiment
+ return '<section><h2>Research findings</h2><span class="pill">'+esc(engine)+'</span></section>'+(ai.removed!=null?'<small>Every reference and pain-point quote was checked against the reviews. Unsupported items removed: '+ai.removed+'. Review the wording before you use it.</small>':'')+'<div class="card lead">'+finding(ai.summary)+'</div><div class="pair"><div class="card"><h2>Review sentiment</h2><small>Positive / mixed or neutral / negative / unclassified</small>'+snapshot.map((x,i)=>{
+ const v=['positive','mixed','negative'].map(k=>s[k].filter(t=>t[0]===letter(i)).length)
+ v.push(Math.min(24,x.list.length)-v.reduce((a,b)=>a+b,0))
+ return '<section class="line"><b>'+esc(short(x))+'</b><small>'+v.join(' / ')+'</small></section>'+bars(v)+'<details><summary>Check labels</summary>'+['positive','mixed','negative'].map(k=>'<p>'+k+' '+cites(s[k].filter(t=>t[0]===letter(i)))+'</p>').join('')+'</details>'
+ }).join('')+'</div><div class="card"><h2>What frustrated users?</h2>'+ (ai.pains.map(f=>'<div class="item">'+finding(f)+'</div>').join('')||'No supported theme.')+'</div></div>'+
+ matrix('Feature evidence',ai.features.map(f=>[f.label,(x,i)=>{const ids=f.refs.filter(id=>id[0]===letter(i));return ids.length?'Mentioned '+cites(ids):'<small>Not evidenced</small>'}]))+
+ '<small>Only affirmative mentions in the supplied excerpts are marked. A missing reference does not establish that a feature is absent.</small><h2>Competitive landscape · SWOT</h2><div class="pair">'+Object.entries(ai.swot).map(([k,v],i)=>'<div class="card" style="border-top:3px solid '+colors[i]+'"><div class="eyebrow">'+esc(k)+'</div>'+finding(v)+'</div>').join('')+'</div><h2>Opportunities to validate</h2>'+ai.ideas.map((v,i)=>'<div class="card"><b>0'+(i+1)+' &nbsp; '+esc(v.text)+'</b><p>'+esc(v.test)+'</p>'+cites(v.refs)+'</div>').join('')+
+ '<details class="appendix"><summary>Evidence index · review excerpts</summary>'+snapshot.map((x,i)=>'<h3>'+esc(x.name)+'</h3>'+[x.notes,...x.list.slice(0,24).map(v=>v.text)].map((t,j)=>'<p><b>'+letter(i)+j+'</b> '+esc(j?t.slice(0,360):t)+'</p>').join('')).join('')+'</details>'
+}
+const p100=x=>(100*x).toFixed(1)+'%'
+function wilson(k,n){
+ if(!n)return null
+ const z=1.95996398454,p=k/n,t=z*z/n,m=(p+t/2)/(1+t),w=z*Math.sqrt((p*(1-p)+t/4)/n)/(1+t)
+ return [Math.max(0,m-w),Math.min(1,m+w)]
+}
+const lf=[0]
+function lc(n,k){while(lf.length<=n)lf.push(lf.at(-1)+Math.log(lf.length));return lf[n]-lf[k]-lf[n-k]}
+function fisher(k,n,j,m){
+ const a=k+j,log=x=>lc(n,x)+lc(m,a-x)-lc(n+m,a),crit=log(k)
+ let p=0
+ for(let x=Math.max(0,a-m);x<=Math.min(a,n);x++){let l=log(x);if(l<=crit+1e-9)p+=Math.exp(l)}
+ return Math.min(1,p)
+}
+function statsData(){
+ const series=[['Low rating',x=>[x.low.length,x.n]],...topics.map(([k,re])=>[k,x=>[x.low.filter(r=>re.test(r.text)).length,x.low.length]])]
+ const tests=[],rows=series.map(([title,fn],r)=>{
+ const data=snapshot.map(x=>fn(x))
+ data.forEach(([k,n],i)=>data.slice(i+1).forEach(([j,m],d)=>{if(n&&m)tests.push({title,r,i,b:i+d+1,diff:k/n-j/m,p:fisher(k,n,j,m)})}))
+ return {title,data}
+ })
+ const sorted=[...tests].sort((a,b)=>a.p-b.p)
+ let last=0;sorted.forEach((x,i)=>{last=Math.min(1,Math.max(last,x.p*(sorted.length-i)));x.adj=last})
+ return {rows,tests}
+}
+function statistics(){
+ const {rows,tests}=statsData(),fp=x=>x<.0001?'&lt;0.0001':x.toFixed(4)
+ const table=matrix('How precise are these estimates?',rows.map(({title,data})=>[title,(_,i)=>{
+ const [k,n]=data[i];if(!n)return 'No denominator'
+ return '<b>'+p100(k/n)+'</b> · '+k+'/'+n+'<br><small>'+wilson(k,n).map(p100).join(' – ')+'</small>'}]))
+ return '<div class="stack">'+table+'<small>95% Wilson intervals. Low rating uses all rated reviews. Each keyword theme uses only 1–2 star reviews. Wider intervals mean less precision. No match does not imply zero risk.</small><div class="card"><section><h2>Pairwise evidence</h2><span class="pill">'+tests.filter(t=>t.adj<.05).length+' / '+tests.length+' pass correction</span></section><p>Two-sided Fisher exact tests · Holm adjustment across all available pairs and dimensions · α = 0.05. Differences are first minus second, in percentage points.</p><p class="muted">Exploratory only. Intervals assume independent observations. Recent written reviews are self-selected. Repeated reviewers, release timing and market mix can bias results. A significant difference cannot establish causality or population preference.</p>'+
+ snapshot.map((x,i)=>snapshot.slice(i+1).map((y,j)=>{
+ const list=tests.filter(t=>t.i===i&&t.b===i+j+1)
+ return '<details class="sig" '+(snapshot.length===2||list.some(t=>t.adj<.05)?'open':'')+'><summary>'+esc(short(x))+' vs '+esc(short(y))+' · '+list.filter(t=>t.adj<.05).length+' supported</summary>'+(list.length?'<div class="compareTable"><table><tr><th>Metric</th><th>Δ pp</th><th>Raw p</th><th>Holm p</th><th>In sample</th></tr>'+list.map(t=>'<tr><td>'+t.title+'</td><td>'+(100*t.diff).toFixed(1)+'</td><td>'+fp(t.p)+'</td><td>'+fp(t.adj)+'</td><td>'+(t.adj<.05?'<b style="color:#087256">Supported</b>':'Inconclusive')+'</td></tr>').join('')+'</table></div>':'No eligible comparison.')+'</details>'}).join('')).join('')+'</div></div>'
+}
+const mailURL='https://fenglinwang10-camille.github.io/projects/email.html'
+const llmURL='https://fenglinwang10-camille.github.io/projects/llm.html'
+function sampleSize(p,d,power){
+ let q=p+d,m=(p+q)/2,z=power===90?1.281551565545:.841621233573
+ return Math.ceil(((1.95996398454*Math.sqrt(2*m*(1-m))+z*Math.sqrt(p*(1-p)+q*(1-q)))/d)**2)
+}
+function experiment(){
+ const p=+$('baseRate').value/100,d=+$('minDiff').value/100,power=+$('pow').value
+ if(!(p>0&&d>0&&p+d<1))return ''
+ const n=sampleSize(p,d,power)
+ return `## Experiment · Student subscription (proposed)
+
+Hypothesis: adding a student offer increases 14-day paid conversion among eligible students. Treat review mentions as discovery evidence only. Validate student eligibility and willingness to pay before launch.
+
+Eligibility and assignment
+Include verified students without an active paid subscription at their first eligible paywall visit. Randomize by account, 1:1 within region × platform × new/returning user strata. Freeze eligibility, strata and assignment before rendering. Deduplicate across devices. A sees standard pricing. B sees the same page plus a verified student plan at a proposed 20% discount. Freeze price and terms before launch.
+
+Primary metric
+Unique assigned accounts with a first settled payment within 14 days / all assigned eligible accounts (intention to treat). Count each account once, including users who never click. Log assignment, exposure, payment, cancellation and refund against the account ID.
+
+Power calculation · planning assumptions, not observed rates
+Baseline ${p100(p)}, detectable difference ${(d*100).toFixed(2)} pp, target ${p100(p+d)}. Two-sided alpha 0.05, ${power}% power. Normal approximation for independent proportions with equal allocation. Let q = p + d and m = (p + q) / 2.
+n = ceil((1.96 sqrt(2m(1-m)) + zPower sqrt(p(1-p)+q(1-q)))² / d²), zPower = ${power===90?'1.28155':'0.84162'}.
+Minimum ${n.toLocaleString('en-US')} eligible accounts per arm, ${(n*2).toLocaleString('en-US')} total. Recalculate from historical funnel data before launch. Validate power for stratified analysis and guardrails separately.
+
+Timing and data quality
+Recruit for at least two full weeks and until both arms meet the target. Wait for all 14-day outcomes and 30-day guardrails. Do not stop early for favorable results. Check sample-ratio mismatch overall and by stratum, event completeness and baseline balance. Investigate anomalies before interpreting lift.
+
+Simpson’s paradox check
+Predefine one common set of historical eligible-traffic weights w_s. Report both arms’ conversion and sample sizes in each stratum, raw aggregate lift and standardized lift Σ w_s (p_Bs − p_As). Use a stratified 95% confidence interval for the latter. If signs reverse, check segment mix, sparse cells, assignment and treatment heterogeneity before deciding. Do not claim a universal win.
+
+Decision and guardrails
+Advance only if the standardized lift’s 95% lower bound exceeds zero, the point estimate reaches the planned business threshold, and 30-day net revenue per assigned account, refund rate and cancellation rate meet pre-registered noninferiority limits. Agree numerical guardrail limits with finance before launch. Otherwise hold or iterate. A conversion gain alone may hide discount cannibalization.
+
+Related methods: [Email randomized experiment](${mailURL}). This is a new proposal, not an executed student-plan test.`
+}
+function updatePlan(){
+ const t=experiment();$('planText').textContent=t||'Use positive values with a combined rate below 100%.'
+ $('planSize').textContent=t?t.match(/Minimum ([^.]*)\./)[1]:'Check assumptions'
+ $('appendPlan').disabled=$('savePlan').disabled=!t
+}
+function saveFile(name,body){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function insertPlan(){
+ const t=experiment();if(!t)return
+ if(demo&&$('content')&&!confirm('The current document is a fictional example. Append this plan to that example? Choose Cancel to save the plan separately.'))return
+ if(!$('content')){if(!confirm('The new PRD is not generated yet. Create a standalone student-plan draft now?'))return
+ $('output').innerHTML=originalOutput;draft='# Student plan · experiment draft';result={...example,name:'Student plan',audience:'Experiment proposal'};demo=true}
+ draft=draft.replace(/\n\n<!-- student-experiment -->[\s\S]*?<!-- end-experiment -->/,'')+'\n\n<!-- student-experiment -->\n'+t+'\n<!-- end-experiment -->'
+ viewCompare(false);tab=2;render();$('doc').scrollTop=$('doc').scrollHeight
+}
+
+
+function dashboard(){
+ chooseAxis(snapshot.map(x=>[x.name,x.notes.slice(0,360)]))
+ const total=snapshot.reduce((n,x)=>n+x.list.length,0),fiction=snapshot.some(x=>x.source.includes('sample'))
+ const sorted=snapshot.filter(x=>x.n).sort((a,b)=>b.low.length/b.n-a.low.length/a.n)
+ const top=sorted[0]
+ const one=top&&sorted.length>1&&top.low.length/top.n>sorted[1].low.length/sorted[1].n
+ const legend=snapshot.map((x,i)=>'<span style="color:'+colors[i]+'">● '+esc(short(x))+'</span>').join(' &nbsp; ')
+ $('report').innerHTML='<div class="stack dashboard"><section><div><div class="eyebrow">'+(fiction?'Fictional sample · ':'')+esc(stamp)+'</div><h1>Competitive overview</h1></div><div class="row tools"><button onclick="reportDownload()">JSON ↓</button><button class="cta" onclick="printBrief()">Print / Save PDF</button></div></section><small>'+esc(scopeText)+' · '+total+' written reviews · '+snapshot.length+' products · Sample ratings only</small>'+axisPanel()+
+ '<div class="tiles">'+snapshot.map((x,i)=>'<div class="card" style="border-top:3px solid '+colors[i]+'"><section><b>'+esc(short(x))+'</b><small>'+x.n+' rated</small></section><span class="score">'+x.avg+'</span> / 5 <span class="chip">'+pct(x.low.length,x.n)+' low</span>'+bars([x.high.length,x.n-x.low.length-x.high.length,x.low.length])+'<small>'+x.high.length+' high · '+(x.n-x.high.length-x.low.length)+' neutral · '+x.low.length+' low</small><br><small>'+span(x.list).slice(0,-3)+'</small><details><summary>Reviews ('+x.list.length+')</summary>'+x.list.map((v,j)=>'<blockquote><b>'+letter(i)+(j+1)+' · '+(v.rating||'—')+' ★</b> '+esc(v.text)+'</blockquote>').join('')+'</details><small>'+esc(x.source)+'</small> '+(x.url?'<a href="'+x.url+'" target="_blank" rel="noopener">Store ↗</a>':'')+'</div>').join('')+'</div>'+
+ '<div class="pair"><div class="card"><h2>Low-rating share</h2><small>1–2 stars / all rated reviews in this sample</small>'+sorted.map(x=>'<section class="line"><b>'+esc(short(x))+'</b><b>'+pct(x.low.length,x.n)+'</b></section><div class="track"><div style="width:'+pct(x.low.length,x.n)+';background:'+colors[snapshot.indexOf(x)]+'"></div></div><small>'+x.low.length+' of '+x.n+' rated reviews</small>').join('')+(one?'<blockquote>'+esc(short(top))+' has the highest share of low ratings in this sample. Inspect the comments before attributing a cause.</blockquote>':'')+'</div><div class="card"><h2>Complaint profile</h2><small>'+legend+'</small>'+radar()+'</div></div>'+
+ statistics()+'<div class="row tools"><button class="cta" onclick="toggleLab(true)">Design an A/B test</button><button onclick="toggleLab(true);document.getElementById(&quot;testing&quot;).scrollIntoView()">Evaluate AI models</button></div><div class="card tools" id="aiBar"><h2>AI research</h2><p>Analyze up to 24 recent reviews per app (360 characters each) and listing excerpts. One request on the account you connected.</p><div class="row"><select aria-label="Analysis model" id="researchModel">'+$('model').innerHTML+'</select><button class="cta" id="analyzeAI" onclick="research()">Run AI analysis</button><button onclick="handoff()">Review inputs for PRD →</button></div><div class="status" id="news" role="status"></div></div>'+
+ '<div class="stack" id="deep">'+deepPanel()+'</div>'+
+ matrix('Low-rating themes',topics.map(([k,re])=>[k,x=>{const z=x.low.filter(v=>re.test(v.text));return !x.low.length?'—':z.length?'<details><summary>'+z.length+' / '+x.low.length+' · '+pct(z.length,x.low.length)+'</summary>'+z.map(v=>'<blockquote>'+esc(v.text)+'</blockquote>').join('')+'</details>':'0 / '+x.low.length}]))+
+ '<small>Keyword matches in 1–2 star reviews only. Themes can overlap or go undetected. Zero means no keyword match.</small>'+
+ '<div class="card"><h2>Product sources</h2>'+snapshot.map(x=>'<details><summary>'+esc(x.name)+'</summary><p>'+esc(x.notes||'No listing available')+(x.url?' …':'')+'</p><small>Listing excerpt only. Download price excludes subscriptions and purchases.</small></details>').join('')+'</div><small>App Store imports include up to 200 recent written reviews per product, each capped at 460 characters. AI interpretations require verification against cited excerpts.</small><dialog id="proof" style="border:none;border-radius:18px;max-width:min(580px,92%)"></dialog></div>'
+ if(!live){$('news').innerHTML='<button class="cta" onclick="openLink()">Connect AI to run this</button>';$('researchModel').hidden=true;$('analyzeAI').disabled=true}
+}
+function printBrief(){
+ const details=[...document.querySelectorAll('#report details')]
+ const shown=details.filter(d=>d.open)
+ for(const d of details)d.open=d.classList.contains('sig')||d.classList.contains('appendix')||d.closest('.card')?.querySelector('h2')?.textContent==='Product sources'
+ window.addEventListener('afterprint',()=>details.forEach(d=>d.open=shown.includes(d)),{once:true})
+ window.print()
+}
+async function research(){
+ const model=$('researchModel').value,now=version,button=$('analyzeAI'),msg=$('news')
+ if(!model)return
+ const apps=snapshot.map(x=>({name:x.name,listing:x.notes.slice(0,1200),reviews:x.list.slice(0,24).map(v=>v.text.slice(0,360))}))
+ button.disabled=true;msg.textContent='Reading '+apps.reduce((s,x)=>s+x.reviews.length,0)+' reviews and checking references…'
+ try{
+ const res=await rival('/insights',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,apps})})
+ const payload=await res.json();if(now!==version)return
+ if(!res.ok)throw Error(payload.error||'Analysis unavailable')
+ ai=payload;engine=model+' · AI draft';$('deep').innerHTML=deepPanel();msg.textContent='Select a reference such as A1 to inspect the original review.';$('deep').scrollIntoView()
+ }catch(err){msg.textContent=err.message}finally{button.disabled=false}
+}
+
+
+function demoFindings(){
+ return {summary:{text:'The sample suggests that billing clarity and uninterrupted practice deserve separate tests. These fictional reviews illustrate the method only.',refs:['A2','C1','C3']},sentiment:{positive:['A1','A4','B1','B2','C2'],mixed:[],negative:['A2','A3','B3','B4','C1','C3','C4']},features:[{label:'Speaking practice',refs:['A0','B3']},{label:'Conversation coaching',refs:['B0','B1']},{label:'Vocabulary games',refs:['C0','C1']}],pains:[{text:'Pricing or cancellation is a source of friction.',refs:['A2','C3']},{text:'Interruptions break the flow of practice.',refs:['B3','C1']}],swot:{Strengths:{text:'Short lessons and natural conversations attract praise.',refs:['A1','B1']},Weaknesses:{text:'Slow feedback and crashes interfere with practice.',refs:['A3','B3']},Opportunities:{text:'Test a single, clear subscription control screen.',refs:['C3']},Threats:{text:'Repeated ads may drive learners away from practice.',refs:['C1']}},ideas:[{text:'Offer an uninterrupted practice session.',test:'Compare lesson completion rates against sessions with mid-lesson promotions.',refs:['C1','B4']}]}
+}
+
+const localServer=true
+const sampleData=[['LinguaNest','Daily speaking drills • free trial','5 | Short lessons are easy to finish.\n2 | The subscription price is too high.\n2 | Speech feedback is slow.\n4 | I enjoy my daily streak.'],['SpeakArc','Conversation coach • monthly plan','4 | Conversations sound natural.\n5 | Clear explanations.\n1 | App crashes during speaking practice.\n3 | Too many reminders.'],['VocabSky','Vocabulary games • free with ads','2 | Ads interrupt every game.\n5 | Useful vocabulary cards.\n2 | I cannot cancel the subscription.\n1 | Slow loading between games.']]
+let products=[],snapshot=[]
+const blank=()=>({name:'',notes:'',reviews:'',source:'Manual'})
+$('region').innerHTML='US MY GB SG CN CA AU JP KR IN DE FR ID TH PH TW HK VN ES IT BR MX NL NZ'.split(' ').map(x=>'<option>'+x+'</option>').join('')
+$('how').textContent=localServer?'Enter any product manually, or search for an iPhone app by name and select the correct publisher. Searches contact Apple.':''
+function viewCompare(flag){$('researchLab').hidden=true;
+ $('compare').hidden=!flag;document.querySelector('main').style.display=flag?'none':''
+ $('switcher').textContent=flag?'Product brief':'Compare';$('sample').hidden=flag;window.scrollTo(0,0)
+}
+$('switcher').onclick=()=>viewCompare($('compare').hidden)
+function resetCompare(sample){
+ products=sample?sampleData.map(([name,notes,reviews])=>({name,notes,reviews,source:'Fictional sample'})):[blank(),blank()]
+ drawInputs();if(sample)compareNow()
+}
+function invalidate(){ai=null;preview=false;version++;scopeText="";$('report').innerHTML='';$('warning').textContent=''}
+function more(){if(products.length<5){products.push(blank());drawInputs()}else $('warning').textContent='Up to five products per comparison.'}
+function drawInputs(){
+ invalidate();$('count').textContent=products.length+' / 5'
+ $('inputs').innerHTML=products.map((x,i)=>'<div class="card"><section><span class="eyebrow">Product 0'+(i+1)+'</span>'+(products.length>2?'<button class="link" onclick="products.splice('+i+',1);drawInputs()">Remove</button>':'')+'</section><div class="row"><input aria-label="Product name" placeholder="App or product name" maxlength="100" value="'+esc(x.name)+'" oninput="editProduct('+i+',0,this.value)">'+(localServer?'<button onclick="lookup('+i+')">Search</button>':'')+'</div><div id="hits'+i+'"></div><label>Features & pricing notes</label><textarea rows="2" maxlength="1200" oninput="editProduct('+i+',1,this.value)">'+esc(x.notes)+'</textarea><label>Reviews · one per line</label><textarea rows="4" maxlength="24000" placeholder="2 | The app loads slowly." oninput="editProduct('+i+',2,this.value)">'+esc(x.reviews)+'</textarea><small id="src'+i+'">'+esc(x.source)+'</small></div>').join('')
+}
+function editProduct(i,j,v){
+ const x=products[i];x[['name','notes','reviews'][j]]=v
+ if(!j){$('hits'+i).innerHTML='';x.matches=[];delete x.url}
+ if(!x.source.includes('sample'))x.source='Manual / edited'
+ $('src'+i).textContent=x.source;invalidate()
+}
+async function lookup(i,j){
+ const x=products[i],box=$('hits'+i),name=x.name.trim(),region=$('region').value
+ if(!name){box.textContent='Enter a name first.';return}
+ let match=j===undefined?null:x.matches[j]
+ box.textContent='Requesting Apple data…'
+ try{
+ const r=await rival('/apple',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(match?{region:x.country,id:match.id}:{region,name})})
+ const data=await r.json()
+ if(products[i]!==x||x.name.trim()!==name)return
+ if(!r.ok)throw Error(data.error)
+ if(!match){x.matches=data;x.country=region;box.innerHTML=data.map((m,k)=>'<button style="width:100%;text-align:left;margin-top:6px" onclick="lookup('+i+','+k+')">'+esc(m.name)+'<br><small>'+esc(m.dev)+' · '+region+'</small></button>').join('')||'No match. Try another country or enter notes.'}
+ else{products[i]={name:match.name,notes:match.notes,reviews:data.join('\n'),source:'Apple '+x.country+' · '+match.id+' · '+data.length+' recent reviews',url:'https://apps.apple.com/'+x.country.toLowerCase()+'/app/id'+match.id};drawInputs()}
+ }catch{box.textContent='Could not load Apple data. Paste notes or reviews instead.'}
+}
+function parseReviews(t){return t.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).map(s=>{let m=s.match(/^([1-5])\s*\|\s*(.+)$/);return {rating:m?+m[1]:0,text:m?m[2]:s}})}
+function compareNow(){
+ invalidate()
+ if(products.length<2||products.some(x=>!x.name.trim()||!(x.notes.trim()||x.reviews.trim()))||new Set(products.map(x=>x.name.trim().toLowerCase())).size!==products.length){$('warning').textContent='Use distinct product names and provide notes or reviews for each. Search results must be selected.';return}
+ snapshot=products.map(x=>{const list=parseReviews(x.reviews),rated=list.filter(y=>y.rating),low=rated.filter(y=>y.rating<3),high=rated.filter(y=>y.rating>3);return {...x,list,low,high,n:rated.length,avg:rated.length?(rated.reduce((s,y)=>s+y.rating,0)/rated.length).toFixed(2):'—'}})
+ stamp=new Date().toLocaleString('en-US')
+ scopeText=snapshot.some(x=>x.source.includes('sample'))?'Example data':'Manual input'
+ if(snapshot.length===3&&snapshot.every((x,i)=>x.source==='Fictional sample'&&x.name===sampleData[i][0]&&x.reviews===sampleData[i][2]&&x.notes===sampleData[i][1])){ai=demoFindings();engine='Illustration · prewritten';preview=true}
+ dashboard()
+}
+function reportDownload(){const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({profile:axisMeta(),stamp,scopeText,products:snapshot,analysis:ai,engine:ai?engine:null},null,2)],{type:'application/json'}));link.download='comparison.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
+const originalOutput=$("output").innerHTML;function handoff(){
+ let lines=[]
+ for(let i=0;i<30;i++)for(const x of snapshot)if(x.list[i]&&lines.length<30){let v=x.list[i];lines.push(('['+x.name.slice(0,40)+' · '+(v.rating||'unrated')+'] '+v.text).slice(0,210))}
+ $('idea').value='Compare '+snapshot.map(x=>x.name).join(', ')+'. Propose a differentiated MVP based on this sample, separating observed issues from hypotheses.'
+ if(ai&&!preview)$('idea').value+=(' Hypotheses to verify with the submitted feedback: '+ai.ideas.map(y=>y.text+' '+y.test).join(' ')).slice(0,800)
+ $('voice').value=lines.join('\n');$('rivals').value=snapshot.map(x=>(x.name+' | '+x.source+' | '+x.avg+'/5 from '+x.n+' rated reviews. '+x.notes.replace(/\s+/g,' ')).slice(0,590)).join('\n')
+ viewCompare(false);$('status').textContent=(lines.length?'Review the imported evidence. ':'Add real feedback first. ')+(live?'Generate a draft to replace the previous output.':'Connect AI to draft from it.')
+ $('output').innerHTML='<div class="card"><h2>Review your comparison</h2><p>'+lines.length+' review excerpts from '+snapshot.length+' products. Check the source labels and remove private information.</p><p>'+(live?'Click Generate product brief to request a draft.':'Connect AI to generate one. Load example to explore the fictional PRD and prototype.')+'</p></div>'
+}
+const bulk=$('bulk'),market=$('region'),run=$('runAll'),feedBox=$('progressBox')
+let batch=[]
+function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
+function matchName(q,rows){
+ const n=norm(q)
+ for(const test of [m=>m.exact,m=>norm(m.name)===n,m=>norm(m.name.split(/[:：–—|]|\s-\s/)[0])===n,m=>n.length>=4&&norm(m.name).startsWith(n+' ')]){
+ const hits=rows.filter(test);if(hits.length)return hits.length===1?hits[0]:null}
+ return null
+}
+async function appleFetch(body){
+ const r=await rival('/apple',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ const v=await r.json();if(!r.ok)throw Error(v.error||'Request failed');return v
+}
+function paint(){
+ feedBox.innerHTML=batch.map((x,i)=>'<div class="card"><section><b>'+esc(x.q)+'</b><span class="pill">'+esc(x.state)+'</span></section>'+(x.m?'<small>'+esc(x.m.name)+' · '+esc(x.m.dev)+' · '+x.region+' · <a href="https://apps.apple.com/'+x.region.toLowerCase()+'/app/id'+x.m.id+'" target="_blank" rel="noopener">App Store ↗</a></small>':'')+(x.pending?'':(x.options?.length?'<div><select aria-label="Change match" onchange="if(this.value)loadOne('+i+',Number(this.value)-1)"><option value="">'+(x.m?'Change app…':'Select the publisher…')+'</option>'+x.options.map((m,k)=>'<option value="'+(k+1)+'">'+esc(m.name+' · '+m.dev)+'</option>').join('')+'</select></div>':'')+(!x.data?.reviews?'<button class="link" onclick="loadOne('+i+')">Retry</button>':''))+'</div>').join('')
+}
+function finish(){
+ paint()
+ const busy=batch.some(x=>x.pending)
+ run.disabled=busy;market.disabled=busy;bulk.disabled=busy
+ if(busy)return
+ const valid=batch.filter(x=>x.data&&x.data.reviews)
+ const ids=valid.map(x=>x.m.id)
+ const status=$('autoStatus')
+ if(new Set(ids).size!==ids.length){status.textContent='Two names refer to the same app. Pick a different match or change one name.';return}
+ if(valid.length<2){status.textContent='Need at least two apps with reviews. Check the publisher, change storefront or retry.';return}
+ products=valid.map(x=>({...x.data}))
+ drawInputs();compareNow()
+ status.textContent=(valid.length===batch.length?'Complete':'Partial results')+' · '+valid.length+' of '+batch.length+' apps · '+valid.reduce((n,x)=>n+x.count,0)+' reviews · '+valid[0].region+' · '+new Date().toLocaleString('en-US')
+ scopeText=(valid.length===batch.length?'Complete':'Partial results')+' · '+valid.length+' of '+batch.length+' apps · '+valid[0].region
+ dashboard()
+ $('report').scrollIntoView({behavior:'smooth'})
+}
+async function loadOne(i,chosen){
+ const x=batch[i];if(x.pending)return
+ x.pending=true;x.data=null;products=[];drawInputs();invalidate();$('autoStatus').textContent='Looking up apps and collecting reviews…'
+ run.disabled=market.disabled=bulk.disabled=true
+ try{
+ if(chosen!=null)x.m=x.options[chosen]
+ if(!x.m){
+ x.state='Searching…';paint()
+ x.options=await appleFetch({name:x.q,region:x.region})
+ x.m=matchName(x.q,x.options)
+ if(!x.m){x.state=x.options.length?'Confirm match':'No results';return}
+ }
+ x.state='Getting reviews…';paint()
+ const lines=await appleFetch({id:x.m.id,region:x.region})
+ x.count=lines.length;x.state=x.count?x.count+' reviews'+(lines.partial?' · fewer than asked':''):'No written reviews returned'
+ x.data={name:x.m.name,notes:x.m.notes,reviews:lines.join('\n'),source:'App Store '+x.region+' · '+x.m.dev+' · ID '+x.m.id+(lines.partial?' · Apple returned fewer than the 200 asked for':''),url:'https://apps.apple.com/'+x.region.toLowerCase()+'/app/id'+x.m.id}
+ }catch(e){x.state=e.message}finally{x.pending=false;finish()}
+}
+function startBatch(){if(working)return;clearWorld();
+ const qs=bulk.value.split(/[,，;；\n]/).map(s=>s.trim()).filter(Boolean)
+ if(qs.length<2||qs.length>5||qs.some(s=>!norm(s)||s.length>100)||new Set(qs.map(norm)).size!==qs.length){$('autoStatus').textContent='Enter 2–5 different names, separated by commas.';return}
+ if(batch.some(x=>x.pending))return
+ batch=qs.map(q=>({q,region:market.value,state:'Queued'}))
+ products=[];drawInputs();$('extra').open=false
+ batch.forEach((x,i)=>loadOne(i))
+}
+run.onclick=startBatch
+$('how').textContent='Optional manual editor. Add products and paste one review per line.'
+function manualMode(sample){if(working)return;clearWorld();if(batch.some(x=>x.pending))return;batch=[];paint();$('autoStatus').textContent='';$('extra').open=!sample;resetCompare(sample)}
+let ds={rows:[],runs:[],rates:{}},cursor=0,exam=-1,chunk=0,evaluating=false,stopEval=false
+const classes=['positive','mixed','negative'],cacheKey='rival-benchmark-v1'
+function labStatus(t){$('labStatus').textContent=t}
+function persist(){try{localStorage.setItem(cacheKey,JSON.stringify(ds))}catch{labStatus('Storage unavailable. Export a checkpoint now.')}}
+function restoreSet(d){
+ if(!Array.isArray(d.rows)||d.rows.length>100||!d.rows.every(r=>typeof r.text==='string'&&typeof r.app==='string'&&(!r.gold||classes.includes(r.gold)))||!Array.isArray(d.runs)||!d.runs.every(r=>typeof r.model==='string'&&['A','B'].includes(r.style)&&Array.isArray(r.batches)&&Array.isArray(r.pred)&&r.pred.length<=d.rows.length&&r.pred.every(t=>classes.includes(t.label)&&typeof t.quote==='string'&&typeof t.claim==='string')))throw Error()
+ ds=d;ds.rates=ds.rates||{};cursor=chunk=0;exam=-1
+}
+try{const v=localStorage.getItem(cacheKey);if(v)restoreSet(JSON.parse(v))}catch{}
+$('restore').onchange=async e=>{const file=e.target.files[0];if(!file||evaluating)return;try{if(ds.rows.length&&!confirm('Replace this evaluation with the selected checkpoint?'))return;restoreSet(JSON.parse(await file.text()));persist();labView();labStatus('Checkpoint restored.')}catch{labStatus('Invalid evaluation checkpoint.')}finally{e.target.value=''}}
+function toggleLab(open){
+ const panel=$('researchLab')
+ if(open&&!panel.hidden)return
+ if(open){
+ panel.dataset.workspace=$('compare').hidden?'brief':'compare'
+ $('compare').hidden=true;document.querySelector('main').style.display='none';panel.hidden=false
+ updatePlan();labView()
+ }else{panel.hidden=true;viewCompare(panel.dataset.workspace!=='brief')}
+ window.scrollTo(0,0)
+}
+function takeSample(){
+ if(evaluating)return
+ if(!snapshot.length||!$('report').innerHTML){labStatus('Run a comparison first.');return}
+ const seen=new Set(),rows=[]
+ let seed=42
+ const groups=snapshot.map(x=>{
+ const a=x.list.map(v=>v.text.replace(/^\d{4}-\d\d-\d\d · /,'').trim()).filter(Boolean)
+ for(let i=a.length-1;i>0;i--){seed=seed*16807%2147483647;let j=seed%(i+1);[a[i],a[j]]=[a[j],a[i]]}
+ return a
+ })
+ while(rows.length<100&&groups.some(g=>g.length))for(let i=0;i<groups.length&&rows.length<100;i++){
+ let text=groups[i].pop();if(!text)continue;text=text.slice(0,460)
+ let k=text.toLowerCase().replace(/\s+/g,' ');if(seen.has(k))continue;seen.add(k)
+ rows.push({text,app:snapshot[i].name,source:snapshot[i].source,gold:''})
+ }
+ if(!rows.length){labStatus('No reviews to label.');return}
+ if(ds.rows.length&&!confirm('Replace the current set and all runs? Export a checkpoint first to keep them.'))return
+ ds={rows,runs:[],rates:{},seed:42,created:new Date().toISOString(),practice:snapshot.some(x=>x.source.includes('sample'))}
+ cursor=chunk=0;exam=-1;persist();labView();labStatus('Sample ready. Label each excerpt by its overall sentiment.')
+}
+function labelOne(y){
+ if(!ds.runs.length&&!evaluating){ds.rows[cursor].gold=y;let i=ds.rows.findIndex((r,j)=>!r.gold&&j>cursor);if(i<0)i=ds.rows.findIndex(r=>!r.gold);if(i>=0)cursor=i;labelPanel()}
+}
+function labelPanel(){
+ const x=ds.rows[cursor],n=ds.rows.filter(r=>r.gold).length
+ $('configs').hidden=!x||n!==ds.rows.length
+ $('labeling').innerHTML=x?'<div class="audit"><b>'+(ds.practice?'Fictional practice · ':'')+n+' / '+ds.rows.length+' labeled</b> · Review '+(cursor+1)+'<blockquote>'+esc(x.text)+'</blockquote><div class="row">'+classes.map(v=>'<button '+(ds.runs.length||evaluating?'disabled':'')+' class="'+(v===x.gold?'cta':'')+'" onclick="labelOne(\''+v+'\')">'+v+'</button>').join('')+'<button onclick="cursor=(cursor+ds.rows.length-1)%ds.rows.length;labelPanel()">Previous</button><button onclick="cursor=(cursor+1)%ds.rows.length;labelPanel()">Next</button></div><small>Mixed includes neutral or unclear. Labels lock when the first results arrive. Do not tune prompts on this evaluation set.</small></div>':''
+ persist()
+}
+function labView(){
+ labelPanel()
+ $('rates').innerHTML=[0,1].map(i=>'<div class="row"><label>Model '+(i+1)+' <select id="bm'+i+'" onchange="restorePrices('+i+')">'+$('model').innerHTML+'</select></label>'+['Input','Output'].map((v,j)=>'<label>'+v+' <input type="number" min="0" step="0.01" placeholder="USD / M" id="rate'+i+j+'" onchange="priceChanged('+i+')"></label>').join('')+'</div>').join('')
+ if($('bm1').options.length>1)$('bm1').selectedIndex=1
+ restorePrices(0);restorePrices(1)
+ $('runBatch').disabled=$('runRemaining').disabled=!live||evaluating
+ if(!live)labStatus('You can label reviews now. Connect AI to run the evaluation.')
+ renderRuns()
+}
+function restorePrices(i){let v=ds.rates[$('bm'+i).value]||['',''];[0,1].forEach(j=>$('rate'+i+j).value=v[j]??'')}
+function priceChanged(i){let m=$('bm'+i).value;if(m){ds.rates[m]=[0,1].map(j=>$('rate'+i+j).value);persist();renderRuns()}}
+function metric(run){
+ const ps=run.pred,n=ps.length,ratio=(k,total)=>total?p100(k/total):'—',truth=ds.rows.slice(0,n).map(r=>r.gold)
+ let right=ps.filter((v,i)=>v.label===truth[i]).length
+ let f=classes.map(c=>{let denom=truth.filter(v=>v===c).length+ps.filter(v=>v.label===c).length;return denom?2*ps.filter((v,i)=>v.label===c&&truth[i]===c).length/denom:0})
+ let bs=run.batches,ts=bs.map(x=>x.ms).sort((a,b)=>a-b),med=ts.length?(ts[Math.floor((ts.length-1)/2)]+ts[Math.floor(ts.length/2)])/2:'—'
+ let sum=k=>bs.every(x=>Number.isFinite(x[k]))?bs.reduce((s,x)=>s+x[k],0):null
+ let ip=sum('inp'),op=sum('out'),rates=ds.rates[run.model]
+ let cost=ip!=null&&op!=null&&rates&&rates.length===2&&rates.every(x=>x!==''&&Number.isFinite(+x)&&+x>=0)?'$'+((rates[0]*ip+rates[1]*op)/1e6).toFixed(6):'—'
+ const audit=(key,value)=>{const set=ps.filter(x=>x[key]);return ratio(set.filter(x=>x[key]===value).length,set.length)+' ('+set.length+')'}
+ return [n+'/'+ds.rows.length,ratio(right,n),n?p100(f.reduce((a,b)=>a+b,0)/3):'—',ratio(ps.filter((x,i)=>x.quote.trim()&&ds.rows[i].text.includes(x.quote)).length,n),audit('supports','yes'),audit('invented','yes'),med,ip??'—',op??'—',cost]
+}
+function renderRuns(){
+ const headings=['Model × Prompt','N','Accuracy','Macro-F1','Exact quote','Citation correct','Hallucination','P50 ms / batch','Input','Output*','Est. USD']
+ $('benchTable').innerHTML=!ds.runs.length?'':'<div class="audit"><h3>Quality, speed & cost</h3><div style="overflow:auto"><table><tr>'+headings.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+ds.runs.map((r,i)=>'<tr><td><button onclick="exam='+i+';chunk=0;auditPanel()">'+esc(r.model)+' · '+r.style+'</button></td>'+metric(r).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div><small>Select a model to audit. Parentheses show audited counts. Compare only complete runs on identical samples. Macro-F1 averages 3 fixed classes, zero if undefined. Output* = total minus input, including reasoning. P50 covers successful batches of up to 10. Prices are estimates, not invoices.</small></div>'
+ auditPanel()
+}
+function auditPanel(){
+ const r=ds.runs[exam]
+ if(!r){$('auditBox').innerHTML='';return}
+ $('auditBox').innerHTML='<h3>Manual evidence audit · '+esc(r.model)+' / '+r.style+'</h3><small>Mark citation correct if the verbatim quote supports the claim. Mark hallucination if the claim adds an unsupported fact. Judge these independently.</small>'+r.pred.slice(chunk,chunk+5).map((p,j)=>{
+ let i=chunk+j
+ return '<div class="audit"><b>#'+(i+1)+' · Human '+esc(ds.rows[i].gold)+' / AI '+esc(p.label)+'</b><blockquote>'+esc(ds.rows[i].text)+'</blockquote><p>Quote · '+esc(p.quote)+'</p><p>Claim · '+esc(p.claim)+'</p>'+['supports','invented'].map((k,n)=>'<label>'+(n?'Hallucination?':'Citation correct?')+' <select onchange="ds.runs[exam].pred['+i+'].'+k+'=this.value;persist();renderRuns()">'+['','yes','no'].map(y=>'<option value="'+y+'" '+(p[k]===y?'selected':'')+'>'+(y||'Unreviewed')+'</option>').join('')+'</select></label>').join('')+'</div>'}).join('')+'<button onclick="chunk=Math.max(0,chunk-5);auditPanel()">Previous</button> <button onclick="if(chunk+5<ds.runs[exam].pred.length)chunk+=5;auditPanel()">Next</button>'
+}
+async function scoreBatch(all=false){
+ if(evaluating||!live||!ds.rows.length||ds.rows.some(x=>!x.gold))return
+ const model=$('bm'+$('modelSlot').value).value,style=$('styleChoice').value
+ if(!model)return
+ let r=ds.runs.find(x=>x.model===model&&x.style===style)||{model,style,pred:[],batches:[]}
+ let remain=ds.rows.length-r.pred.length
+ if(!remain){labStatus('Run already complete. Choose another model or prompt.');return}
+ if(!confirm('Send '+(all?remain:Math.min(remain,10))+' review excerpts to your AI provider in '+(all?Math.ceil(remain/10):1)+' request(s) using '+model+' / '+style+'? Charges may apply.'))return
+ evaluating=true;stopEval=false;labelPanel()
+ try{
+ do{
+ let rows=ds.rows.slice(r.pred.length,r.pred.length+10).map(x=>x.text)
+ labStatus('Processing '+model+' · '+style+' · '+(r.pred.length+1)+'–'+(r.pred.length+rows.length))
+ let res=await rival('/benchmark',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,style,rows})})
+ let {pred,error,...meta}=await res.json();if(!res.ok)throw Error(error||'Batch failed.')
+ if(!ds.runs.includes(r))ds.runs.push(r)
+ r.pred.push(...pred);r.batches.push({...meta,n:rows.length,time:new Date().toISOString()});persist();renderRuns()
+ }while(all&&!stopEval&&r.pred.length<ds.rows.length)
+ labStatus('Saved '+r.pred.length+' of '+ds.rows.length+' for '+model+' / '+style+'.')
+ }catch(e){labStatus(e.message)}finally{evaluating=false;labelPanel()}
+}
+
+function worldRadar(snapshot,topics){
+ const pt=(j,r)=>[230+Math.sin(j*2*Math.PI/topics.length)*r,151-Math.cos(j*2*Math.PI/topics.length)*r]
+ const poly=rs=>rs.map((r,j)=>pt(j,r).join(',')).join(' ')
+ const series=snapshot.map(x=>topics.map(([k,re])=>x.low.length?x.low.filter(v=>re.test(v.text)).length/x.low.length:0))
+ const max=1
+ return '<svg viewBox="0 0 460 314" role="img" aria-label="Topic shares in low-rated reviews">'+[1,.75,.5,.25].map(k=>'<polygon points="'+poly(topics.map(()=>108*k))+'" fill="#7863dd06" stroke="#dee1ec"/>').join('')+topics.map(([k],j)=>{let [x,y]=pt(j,132);return '<line x1="230" y1="151" x2="'+pt(j,108)[0]+'" y2="'+pt(j,108)[1]+'" stroke="#dddfea"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="#555876" font-size="13">'+k+'</text>'}).join('')+series.map((a,i)=>!snapshot[i].low.length?'':'<polygon points="'+poly(a.map(v=>108*v/max))+'" fill="'+colors[i]+'" fill-opacity=".09" stroke="'+colors[i]+'" stroke-width="2.3"/>'+a.map((v,j)=>{let [x,y]=pt(j,108*v/max);return '<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+colors[i]+'"><title>'+esc(snapshot[i].name)+' · '+topics[j][0]+' '+pct(v,1)+'</title></circle>'}).join('')).join('')+'</svg><small>Outer ring '+pct(max,1)+' · Higher means more mentions. Apps without low ratings omitted.</small>'
+}
+const zones={US:'United States',MY:'Malaysia',CN:'China mainland'}
+let worlds=[],working=false,worldExample=false,axisApp=0
+const signals=[
+['Price',/pric|expensive|subscription|paywall|refund|cancel|付费|价格|订阅|退款|太贵|收费|mahal|harga|langgan|bayaran/i],
+['Reliability',/crash|bug|broken|error|glitch|freez|not work|n.?t work|闪退|报错|崩溃|故障|卡死|黑屏|打不开|用不了|ralat|terhenti/i],
+['Speed',/\bslow|loading|\blag|卡顿|慢|加载|lambat|perlahan/i],
+['Usability',/confus|difficult|hard to|复杂|难用|不方便|susah|mengelirukan|sukar/i],
+['Interruptions',/\bads?\b|reminder|notification|广告|通知|打扰|iklan|notifikasi/i],
+['Access',/login|log in|sign in|account|password|登录|登陆|账号|账户|密码|akaun|log masuk|kata laluan/i]]
+const priceAxis=signals[0],speedAxis=signals[2],easeAxis=signals[3]
+const exportAxis=['Export',/export|download|save as|导出|下载|ekspor|eksport|muat turun/i]
+const syncAxis=['Sync',/sync|cloud|offline|同步|云端|离线|segerak|luar talian/i]
+const qualityAxis=['Image quality',/resolution|blurr|pixel|4k|quality|画质|模糊|清晰|分辨率|kabur|kualiti/i]
+const editAxis=['Editing',/trim|edit|timeline|cutting|剪辑|编辑|时间线|sunting|potong/i]
+const aiAxis=['AI tools',/\bai\b|generat|智能|生成|自动抠图|jana automatik/i]
+const sets={
+general:['General apps',null,signals],
+language:['Language learning',/duolingo|linguanest|speakar[c]|vocabsky|babbel|elsa speak|^speak$|busuu|memrise|language learning|learn languages|多邻国|百词斩|学英语|belajar bahasa/i,[
+['Pronunciation',/pronunc|accent|speech recognition|发音|口音|语音识别|sebutan|loghat/i],
+['Lessons',/lesson|course|grammar|vocab|课程|语法|词汇|pelajaran|kursus/i],
+['Conversation',/convers|dialog|speaking|口语|对话|会话|perbualan|bercakap/i],
+['Personalization',/personaliz|personalis|adaptive|difficulty|level|个性|难度|水平|tahap|kesukaran/i],
+['Progress',/progress|streak|remember|retention|进度|连续|记不住|学习效果|kemajuan|ingat/i],priceAxis]],
+assistant:['AI assistants',/chatgpt|claude|gemini|deepseek|perplexity|copilot|grok\b|qwen|豆包|通义千问|元宝|kimi\b|ai assistant|ai chatbot/i,[
+['Accuracy',/inaccur|wrong|hallucinat|incorrect|made up|错误|不准|瞎编|幻觉|salah|tidak tepat/i],
+['Reasoning',/reasoning|logic|math|calculat|推理|逻辑|数学|计算|penalaran|logik|matematik/i],speedAxis,
+['Context',/context|memory|forget|forgot|remember|上下文|记忆|忘记|konteks|lupa|ingatan/i],
+['Usage limits',/limit|quota|cap reached|限制|额度|次数|上限|kuota|had penggunaan/i],priceAxis]],
+video:['Video creation',/capcut|runway|kling|inshot|filmora|sora\b|videoleap|video editor|video generator|剪映|可灵|视频剪辑|pembuat video/i,[
+qualityAxis,['Consistency',/inconsisten|flicker|distort|artifact|变形|闪烁|不一致|不连贯|berkelip|tidak konsisten/i],speedAxis,
+['Creative control',/prompt|keyframe|camera motion|control|提示词|关键帧|运镜|控制|kawalan|arahan/i],editAxis,priceAxis]],
+camera:['Action cameras',/insta360|gopro|dji mimo|dji fly|action camera|影石|大疆/i,[
+['Connection',/connect|pairing|wi.?fi|bluetooth|连接|连不上|断开|配对|蓝牙|断连|sambung/i],
+['Transfer',/transfer|import|上传|传输|导入|pemindahan|pindah/i],
+['Activation',/activat|firmware|激活|固件/i],signals[1],editAxis,aiAxis,exportAxis,priceAxis]],
+office:['Productivity',/notion|todoist|ticktick|microsoft (word|excel|powerpoint|365)|onenote|google (docs|sheets|slides|keep)|evernote|trello|obsidian|wps office|滴答清单|印象笔记|office suite|task manager/i,[
+['Features',/feature|format|formula|template|missing|功能|格式|公式|模板|ciri|templat/i],syncAxis,
+['Collaboration',/share|collab|team|permission|协作|共享|权限|分享|kongsi|pasukan/i],easeAxis,signals[1],priceAxis]],
+design:['Design & photo',/canva|picsart|adobe express|photoshop|lightroom|figma|美图秀秀|醒图|photo editor|graphic design|图像编辑/i,[
+['Templates',/template|layout|font|模板|字体|排版|templat|susun atur/i],editAxis,aiAxis,qualityAxis,exportAxis,priceAxis]]
+}
+let modeAxis='auto',activeAxis='general',scopeAxis='',topics=signals,axisVersion=0
+function chooseAxis(items){
+ const key=JSON.stringify(items)
+ if(scopeAxis!==key){scopeAxis=key;modeAxis='auto';delete sets.custom;axisVersion++}
+ const votes={}
+ for(const [name,desc] of items){
+  const matches=t=>Object.entries(sets).filter(([k,v])=>v[1]?.test(t)).map(([k])=>k)
+  let hit=matches(name);if(!hit.length)hit=matches(desc)
+  if(hit.length===1)votes[hit[0]]=(votes[hit[0]]||0)+1
+ }
+ const winner=Object.keys(votes).find(k=>votes[k]>items.length/2)
+ activeAxis=modeAxis==='auto'?(winner||'general'):modeAxis
+ topics=sets[activeAxis][2]
+}
+function axisMeta(){return {mode:modeAxis,industry:sets[activeAxis][0],dimensions:topics.map(([label,re])=>({label,pattern:re.source,flags:re.flags}))}}
+function axisPanel(){
+ const label=sets[activeAxis][0]
+ return '<div class="card"><div class="eyebrow">INDUSTRY · '+(modeAxis==='auto'?'AUTO':modeAxis==='custom'?'AI':'MANUAL')+'</div><section><h2>'+esc(label)+'</h2><select aria-label="Industry" onchange="modeAxis=this.value;axisVersion++;redrawAxis()">'+[['auto',['Auto detect']],...Object.entries(sets)].map(([k,v])=>'<option value="'+k+'" '+(k===modeAxis?'selected':'')+'>'+esc(v[0])+'</option>').join('')+'</select></section><p>'+topics.map(t=>'<span class="pill">'+esc(t[0])+'</span>').join(' ')+'</p><small>'+(modeAxis==='auto'?(activeAxis==='general'?'No majority match. Choose an industry or use common topics.':'Matched by app name or listing. Change the industry to override.'):'One common set of topics for this comparison.')+' Counts use keyword matches in 1–2 star reviews.</small><details><summary>Review matching rules</summary>'+topics.map(([l,r])=>'<p style="overflow-wrap:anywhere"><b>'+esc(l)+'</b> · '+esc(r.source)+'</p>').join('')+'</details>'+(live?'<details><summary>Generate another industry with AI</summary><p>One request shares app names and listing excerpts only. Usage charges may apply.</p><select id="axisModel">'+$('model').innerHTML+'</select><button onclick="generateAxis(this)">Generate 6 dimensions</button><p role="status" id="axisMessage"></p></details>':'<small>Optional custom dimensions need a connected AI model.</small>')+'</div>'
+}
+function redrawAxis(){if(worlds.length)renderWorld();else dashboard()}
+async function generateAxis(btn){
+ const ticket=++axisVersion,ver=version
+ btn.disabled=true;$('axisMessage').textContent='Generating dimensions…'
+ try{
+ const response=await rival('/dimensions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:$('axisModel').value,apps:JSON.parse(scopeAxis)})})
+ const v=await response.json()
+ if(ticket!==axisVersion||ver!==version||working)return
+ if(!response.ok)throw Error(v.error||'No result')
+ const dims=v.axes.map(({label,words})=>[label,new RegExp(words.map(w=>w.replace(/[.*+?^$()|[\]\\]/g,'\\$&')).join('|'),'i')])
+ sets.custom=[v.industry,null,dims];modeAxis='custom';redrawAxis()
+ }catch(e){if(ticket===axisVersion&&$('axisMessage'))$('axisMessage').textContent=e.message+' · Existing dimensions retained.'}finally{btn.disabled=false}
+}
+
+function lockWorld(v){
+ working=v
+ for(const el of [run,market,bulk,$('globalRun'),$('worldDemo')])el.disabled=v||(!localServer&&el!==$('worldDemo'))
+ $('extra').hidden=v||!!worlds.length
+}
+function clearWorld(){axisVersion++;worlds=[];$('world').innerHTML='';$('extra').hidden=false;worldExample=false}
+function recordZone(r,lines){
+ const rows=parseReviews(lines.join('\n')).filter(y=>y.rating),low=rows.filter(y=>y.rating<=2)
+ return {r,rows,low,n:rows.length,state:rows.length?'Ready':'No written reviews'}
+}
+async function collectWorld(x){
+ x.cells=[]
+ for(const r of Object.keys(zones)){
+  $('autoStatus').textContent='Checking '+x.q+' · '+zones[r]+'…'
+  try{
+   const found=(await appleFetch({region:r,name:String(x.m.id)})).find(t=>t.id===x.m.id)
+   if(!found){x.cells.push({r,state:'Listing not found'});continue}
+   const lines=await appleFetch({id:x.m.id,region:r,limit:100})
+   x.cells.push({...recordZone(r,lines),listing:found.name,partial:lines.partial})
+  }catch(e){x.cells.push({r,state:'Request failed · '+e.message})}
+ }
+}
+async function worldRun(){
+ if(working||batch.some(x=>x.pending))return
+ const qs=bulk.value.split(/[,，;；\n]/).map(q=>q.trim()).filter(Boolean)
+ if(qs.length<2||qs.length>5||qs.some(q=>!norm(q)||q.length>100)||new Set(qs.map(norm)).size!==qs.length){$('autoStatus').textContent='Enter 2–5 distinct app names or IDs.';return}
+ beginWorld(qs.map(q=>({q,cells:[],options:[]})),false)
+ try{
+ for(const x of worlds){
+ let errors=0
+ for(const region of Object.keys(zones)){
+  $('autoStatus').textContent='Matching '+x.q+' · '+region+'…'
+  try{
+   const a=await appleFetch({region,name:x.q})
+   for(const m of a)if(!x.options.some(t=>t.id===m.id))x.options.push(m)
+   x.m=matchName(x.q,a)
+   if(x.m)break
+  }catch{errors++}
+ }
+ if(!x.m)x.note=x.options.length?'Choose a listing':errors?'Search incomplete · retry':'No match · try an App Store ID'
+ else if(worlds.some(y=>y!==x&&y.m?.id===x.m.id)){x.m=null;x.note='Duplicate ID · choose another app'}
+ else await collectWorld(x)
+ }
+ }finally{endWorld()}
+}
+function beginWorld(arr,demo){snapshot=[];
+ clearWorld();batch=[];paint();invalidate();products=[];drawInputs();worlds=arr;axisApp=0;worldExample=demo;lockWorld(true)
+}
+async function changeWorld(i,k){
+ if(working||k<0)return
+ const x=worlds[i],m=x.options[k]
+ if(worlds.some(y=>y!==x&&y.m?.id===m.id)){renderWorld();$('autoStatus').textContent='Duplicate App Store ID. Choose another app.';return}
+ lockWorld(true);x.m=m;$('world').innerHTML=''
+ try{await collectWorld(x)}finally{endWorld()}
+}
+function endWorld(){
+ lockWorld(false)
+ const c=worlds.flatMap(x=>x.cells)
+ $('autoStatus').textContent=worldExample?'Fictional demo · no live data':c.filter(x=>x.n).length+' / '+worlds.length*3+' samples available · '+new Date().toLocaleString('en-US')
+ renderWorld()
+}
+function cellWorld(c,m){
+ if(!c?.n)return '<small>— '+esc(c?.state||'No match')+'</small>'
+ const k=c.low.length,n=c.n
+ return '<details><summary><strong style="font-size:21px">'+pct(k,n)+'</strong> · '+k+'/'+n+(c.partial?' <small>short sample</small>':'')+'</summary><small>'+(c.partial?'Apple returned fewer than the 100 asked for. ':'')+span(c.rows)+'95% Wilson interval '+wilson(k,n).map(p=>pct(p,1)).join(' – ')+'</small>'+(worldExample?'':'<p><a target="_blank" rel="noopener" href="https://apps.apple.com/'+c.r.toLowerCase()+'/app/id'+m.id+'">'+esc(c.listing)+' ↗</a></p>')+'<div style="max-height:220px;overflow:auto">'+c.rows.map(y=>'<p>'+y.rating+' ★ '+esc(y.text)+'</p>').join('')+'</div></details>'
+}
+function renderWorld(){
+ chooseAxis(worlds.map(x=>[x.m?.name||x.q,(x.m?.notes||'').slice(0,360)]))
+ const x=worlds[axisApp],data=x.cells.filter(c=>c.low?.length).map(c=>({...c,name:zones[c.r]}))
+ const heading=Object.values(zones).map(z=>'<th>'+z+'</th>').join('')
+ const grid=worlds.map((v,i)=>'<tr><td><b>'+esc(v.q)+'</b><br><small>'+esc(v.m?v.m.name+' · '+v.m.dev+(worldExample?'':' · '+v.m.id):v.note)+'</small>'+(v.options.length?'<select style="max-width:200px" onchange="changeWorld('+i+',this.selectedIndex-1)"><option>Choose / retry…</option>'+v.options.map(t=>'<option>'+esc(t.name+' · '+t.dev)+'</option>').join('')+'</select>':'')+'</td>'+Object.keys(zones).map((r,j)=>'<td>'+cellWorld(v.cells[j],v.m)+'</td>').join('')+'</tr>').join('')
+ $('world').innerHTML=(worldExample?demoMenu():'')+'<div class="card"><div class="eyebrow">'+(worldExample?'FICTIONAL DATA':'APP STORE')+' / US · MY · CN</div><h2>Low-rating share by market</h2><p>1–2 stars / written reviews. Open a percentage for reviews and a 95% interval. Missing data is excluded.</p><div style="overflow:auto"><table style="min-width:720px;width:100%"><thead><tr><th>App / publisher</th>'+heading+'</tr></thead><tbody>'+grid+'</tbody></table></div><small>Up to 100 recent reviews per listing. Dates may differ. These samples do not represent all users. Regional editions with different IDs are excluded.</small></div>'+axisPanel()+'<div class="card"><h2>What comes up in low ratings?</h2><select onchange="axisApp=this.selectedIndex;renderWorld()">'+worlds.map((v,i)=>'<option '+(axisApp===i?'selected':'')+'>'+esc(v.q)+'</option>').join('')+'</select><div class="pair"><div>'+(data.length?worldRadar(data,topics)+data.map((v,i)=>'<b style="color:'+colors[i]+'"> ● '+v.name+' ('+v.low.length+')</b> ').join(''):'No low-rated reviews available.')+'</div><div style="overflow:auto"><table><tr><th>Topic</th>'+heading+'</tr>'+topics.map(([t,re])=>'<tr><td>'+t+'</td>'+Object.keys(zones).map((r,j)=>{const low=x.cells[j]?.low||[],hits=low.filter(y=>re.test(y.text));return '<td>'+(!low.length?'—':!hits.length?'0/'+low.length:'<details><summary>'+hits.length+'/'+low.length+'</summary>'+hits.map(y=>'<p>'+esc(y.text)+'</p>').join('')+'</details>')+'</td>'}).join('')+'</tr>').join('')+'</table><p>English, Chinese and Malay keyword matches in low-rated reviews. Topics can overlap. Language coverage varies. Higher means more mentions, not better performance.</p></div></div><button onclick="saveFile(&quot;market-samples.json&quot;,JSON.stringify({profile:axisMeta(),fictional:worldExample,markets:zones,apps:worlds},null,2))">Export samples</button></div>'
+}
+const demoIndustries={
+ office:['Productivity','task manager',['Sync error','Gagal segerak','同步闪退'],['Sharing is difficult','Susah kongsi','无法共享'],['Missing templates','Tiada templat','模板太少']],
+ language:['Language learning','language learning',['Speech recognition failed','Sebutan salah','发音识别不准'],['Grammar lessons are confusing','Pelajaran susah','语法课程太难'],['Lost my streak','Kemajuan hilang','进度丢失']],
+ assistant:['AI assistants','AI assistant',['Wrong answer','Jawapan salah','回答错误'],['Forgot the context','Lupa konteks','忘记上下文'],['Quota exhausted','Kuota habis','次数限制']],
+ video:['Video creation','video editor',['Blurry clips','Video kabur','画质模糊'],['Flicker in every shot','Video berkelip','画面闪烁'],['Prompt ignored','Abaikan arahan','忽略提示词']],
+ camera:['Action cameras','action camera',['Bluetooth pairing failed','Gagal sambung','蓝牙连接失败'],['Cannot transfer','Gagal pindah','传输失败'],['Export failed','Gagal eksport','导出失败']],
+ design:['Design & photo','photo editor',['Broken templates','Templat rosak','模板太少'],['Download failed','Gagal muat turun','下载失败'],['Poor resolution','Imej kabur','分辨率低']]
+}
+function worldDemo(k='office'){
+ if(working||batch.some(x=>x.pending))return
+ const [title,notes,...samples]=demoIndustries[k]
+ const tags=['Orbit','Finch','Mint']
+ beginWorld(tags.map((tag,i)=>{let q=tag+' · '+title;return {q,options:[],m:{name:q,dev:'Fictional',notes},cells:Object.keys(zones).map((r,j)=>{
+ const issues=[samples[i][j],samples[j][j],samples[(i+1)%3][j],samples[(j+1)%3][j]].slice(0,2+(i+j)%3)
+ const lines=issues.map((t,n)=>(1+n%2)+' | '+t+' · '+(n+1))
+ if(i===j)lines.push(['2 | Too expensive','2 | Terlalu mahal','2 | 订阅太贵'][j])
+ return recordZone(r,[...lines,'5 | Great','4 | Useful','5 | Nice'])
+ })}}),true)
+ endWorld()
+}
+function demoMenu(){
+ return '<label>Fictional example <select onchange="worldDemo(this.value)">'+Object.entries(demoIndustries).map(([k,v])=>'<option value="'+k+'" '+(worlds[0].m.notes===v[1]?'selected':'')+'>'+v[0]+'</option>').join('')+'</select></label>'
+}
+$('globalRun').onclick=worldRun
+$('worldDemo').onclick=()=>worldDemo()
+
+
+viewCompare(true);resetCompare(false)
+
+
+
+</script></html>

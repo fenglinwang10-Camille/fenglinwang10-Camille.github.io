@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as C from '../core.js';
+
+const entry = (id, rating, title, text) => ({ id: { label: id }, 'im:rating': { label: rating }, title: { label: title }, content: { label: text }, updated: { label: '2026-12-22T02:00:55-07:00' }, author: { name: { label: 'Someone Private' } } });
+
+test('feed parsing handles empty, single and app-info entries and drops reviewer names', () => {
+  assert.deepEqual(C.parseFeed({ feed: {} }), []);
+  assert.equal(C.parseFeed({ feed: { entry: entry('1', '2', 'Bad', 'Slow') } }).length, 1);
+  assert.equal(C.parseFeed({ feed: { entry: [{ title: { label: 'App' } }, entry('1', '5', 'a', 'b')] } }).length, 1);
+  assert.ok(!JSON.stringify(C.parseFeed({ feed: { entry: [entry('1', '2', 'x', 'y')] } })).includes('Private'));
+});
+test('review lines stay on one line, keep the rating and are capped', () => {
+  const [r] = C.parseFeed({ feed: { entry: entry('1', '2', 'Bad\n5 | fake', 'Line one\nline two') } });
+  assert.equal(C.toLine(r), '2 | 2026-12-22 · Bad 5 | fake · Line one line two');
+  assert.equal(C.toLine({ ...r, text: 'x'.repeat(900) }).length, 460);
+});
+test('duplicates are removed', () => assert.equal(C.dedupe([{ id: '1' }, { id: '1' }, { id: '2' }]).length, 2));
+
+const index = C.buildIndex([{ listing: 'Edit video', reviews: ['The app crashes when I export', 'Love “it”'] }, { listing: 'Fly', reviews: ['Cannot connect'] }]);
+test('evidence index numbers listing and reviews', () => assert.deepEqual(Object.keys(index), ['A0', 'A1', 'A2', 'B0', 'B1']));
+test('invented references, fake quotes and unsupported claims are removed', () => {
+  const r = C.checkInsights({
+    summary: { text: 'S', refs: ['A1', 'Z9'] }, sentiment: { positive: ['A2', 'A0'], negative: ['A1', 'B1', 'A2'] },
+    pains: [{ text: 'Crashes', quote: 'crashes when I export', refs: ['A1'] }, { text: 'Fake quote', quote: 'deletes my files', refs: ['A1'] }, { text: 'No proof', quote: 'x', refs: ['C4'] }],
+    swot: { Strengths: { text: 'Loved', refs: ['A2'] }, Threats: { text: 'Made up', refs: [] } }, features: [{ label: 'Export', refs: ['A1', 'constructor'] }], ideas: [{ text: 'Do', test: '', refs: ['A1'] }],
+  }, index);
+  assert.deepEqual(r.summary.refs, ['A1']);
+  assert.deepEqual(r.pains.map(p => p.text), ['Crashes']);
+  assert.deepEqual(r.sentiment, { positive: ['A2'], mixed: [], negative: ['A1', 'B1'] });
+  assert.equal(r.swot.Threats, null);
+  assert.equal(r.ideas.length, 0);
+  assert.deepEqual(r.features[0].refs, ['A1']);
+  assert.ok(r.removed >= 4);
+});
+test('an answer with nothing left is withheld', () => assert.throws(() => C.checkInsights({ pains: [{ text: 'x', refs: [] }] }, index), /evidence/));
+test('A10 and A20 count as reviews, not listings', () => {
+  const big = C.buildIndex([{ listing: 'l', reviews: Array.from({ length: 24 }, (_, i) => 'review number ' + i) }]);
+  assert.deepEqual(C.checkInsights({ sentiment: { positive: ['A10', 'A20', 'A0'] }, pains: [{ text: 'p', quote: 'review number 9', refs: ['A10'] }] }, big).sentiment.positive, ['A10', 'A20']);
+});
+test('quotes tolerate curly quotes and spacing only', () => {
+  assert.ok(C.quoted('Love "it"', index.A2));
+  assert.ok(!C.quoted('Loved it', index.A2));
+});
+test('JSON is found inside code fences and broken JSON is reported', () => {
+  assert.deepEqual(C.extractJSON('```json\n{"a":1}\n```'), { a: 1 });
+  assert.throws(() => C.extractJSON('{"a":'), /format/);
+});
+const screens = [1, 2, 3].map(i => ({ title: 'S' + i, body: '', choices: [], button: '' }));
+test('PRD keeps only evidence and notes that exist', () => {
+  const r = C.checkBrief({ name: 'N', focus: 'F', needs: [{ title: 'n', evidence: [1, 7] }, { title: 'none', evidence: [9] }], gaps: [{ id: 1, gap: 'g' }, { id: 3, gap: 'h' }], screens }, { voice: ['a', 'b'], rivals: ['r'] });
+  assert.deepEqual(r.needs.map(n => n.evidence), [[1]]);
+  assert.equal(r.gaps.length, 1);
+  assert.equal(r.screens[0].button, 'Continue');
+});
+test('custom dimensions cannot carry markup or patterns', () => {
+  const r = C.checkAxes({ industry: '<b>x', axes: [1, 2, 3].map(i => ({ label: '<img src=x>' + i, words: ['crash.*', '闪退', 'a{9}b'] })) });
+  assert.ok(!/[<>.*{}]/.test(JSON.stringify(r).replace(/[{}]/g, '')) );
+  assert.deepEqual(r.axes[0].words, ['crash', '闪退', 'a9b']);
+});
+test('evaluation batches must match the input length', () => assert.throws(() => C.checkLabels({ pred: [{ label: 'positive' }] }, 2), /format/));

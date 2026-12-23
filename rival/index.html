@@ -1,0 +1,217 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; connect-src https://itunes.apple.com https://api.deepseek.com https://dashscope.aliyuncs.com https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'"><link rel="icon" href="icon.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rival Research</title><meta name="description" content="Compare apps with live App Store reviews, statistics and AI analysis that cites every review.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101112;color:#fafafa;font:15px Arial,sans-serif;--lime:#ccfa66;--edge:#333538}header,nav,section,.row,footer{display:flex;align-items:center;gap:12px}header,section,footer{justify-content:space-between}header{padding:14px 5%;border-bottom:1px solid var(--edge)}b.logo{font-size:22px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}i{background:var(--lime);height:24px;width:30px;clip-path:polygon(0 100%,45% 0,67% 0,22% 100%,33% 100%,75% 9%,100% 100%,77% 100%,70% 63%,55% 100%)}main,footer{width:min(1100px,92%);margin:auto}button,select{font:600 14px Arial;color:inherit;border:1px solid var(--edge);background:#202124;padding:12px 17px;border-radius:10px;cursor:pointer}button:hover,select:hover{border-color:var(--lime);color:var(--lime)}nav button{background:none;color:#a4a6ae;border-color:transparent}nav .on{background:#282a2c;color:white}small,footer,p{color:#abadb4;line-height:1.55}small,footer{font-size:13px}.tag{font:12px monospace;text-transform:uppercase;letter-spacing:1.4px;color:var(--lime)}h1{font-size:clamp(32px,4vw,50px);margin:7px 0;letter-spacing:-.055em}section{margin:28px 0 18px}.prompt{background:#1a1b1e;border:1px solid var(--edge);border-radius:14px;padding:17px 20px;line-height:1.5;margin-bottom:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}article{border:1px solid var(--edge);border-radius:18px;overflow:hidden;background:#191a1c;min-width:0}article .row{padding:12px 16px;font-weight:bold}article small{margin-left:auto;font-weight:400}svg{display:block;width:100%}strong{color:var(--lime)}.pick{width:calc(100% - 28px);margin:14px}.hot,.hot:hover{background:var(--lime);color:#141714}.winner{border-color:var(--lime)}.copy{padding:6% 8%;background:#22252b;min-height:240px;font:21px/1.5 Georgia}.copy h2{margin-top:0;font:600 25px Arial}.center{justify-content:center;margin:16px 0;flex-wrap:wrap}footer{border-top:1px solid var(--edge);padding:16px 0;margin-top:26px;flex-wrap:wrap}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:16px 8px;border-bottom:1px solid var(--edge)}th{color:#adb1bb;font-size:13px}dialog{color:white;background:#191a1c;max-width:min(92%,850px);border:1px solid var(--edge);border-radius:16px}dialog::backdrop{background:#000c}dialog button{margin-top:12px}.zoom{display:block;padding:0;border:0;border-radius:0;width:100%;cursor:zoom-in}.zoom:hover{color:white}button:focus-visible{outline:3px solid #91b7ff}
+@media(max-width:700px){header,section{flex-wrap:wrap}header small{display:none}nav{gap:0;flex-wrap:wrap}nav button,button,select{font-size:13px;padding:10px}.grid{grid-template-columns:1fr}.copy{min-height:0;font-size:18px}section{margin-top:18px}.prompt{padding:12px}td,th{padding:12px 4px;font-size:12px}}
+label{display:block;margin:18px 0;color:#ccd0d9}input,textarea{display:block;resize:vertical;background:#101112;width:100%;border:1px solid #41434a;border-radius:9px;color:white;font:16px/1.55 Arial;margin-top:9px;padding:12px}textarea{min-height:105px}button:disabled{opacity:.45;cursor:not-allowed}main{overflow-wrap:anywhere}section>div:first-child{margin-right:auto}th,td{text-align:left}hr{border:0;border-top:1px solid var(--edge)}@media(max-width:700px){nav{gap:0;flex-wrap:wrap}nav button{padding:8px}section{flex-wrap:wrap}}  .answers article{display:flex;flex-direction:column}.answers .reading{flex:1;padding:24px clamp(18px,3vw,32px);background:#202329;line-height:1.62;color:#e4e7ee;font-size:16px}.reading p{margin:0 0 14px;color:inherit}.reading b,.reading h3{color:white}.reading h3{margin:20px 0 10px;line-height:1.22;font-size:19px;letter-spacing:-.02em}.reading h3.level1{font-size:26px}.reading .label{margin:20px 0 5px;font-size:12px;text-transform:uppercase;letter-spacing:1.3px}.reading .label b{color:var(--lime)}.reading :first-child{margin-top:0}.reading hr{margin:20px 0}.reading pre,.reading code{background:#121417;border-radius:6px;padding:3px}.reading pre{white-space:pre-wrap;padding:12px}.reading ul,.reading ol{padding-left:22px}.reading li{margin-bottom:6px}.answers .row{flex-wrap:wrap}@media(max-width:700px){.reading h3.level1{font-size:22px}} </style><header><b class="logo"><i></i>AI Arena</b><nav><button onclick="show(0)">Battle</button><button onclick="show(1)">Leaderboard</button><button onclick="show(2)">History</button><button onclick="show(3)">Prompt Lab</button><button onclick="studio()" style="color:#ccfa66">Compare apps ↗</button></nav><small>● &nbsp; No AI connected</small></header>
+<main></main><footer><span>AI Arena &nbsp; / &nbsp; Fenglin Wang</span><span>Samples use fictional models · <span id="scope">Local data</span></span></footer>
+<dialog><div id="art"></div><button onclick="this.parentNode.close()">Close</button></dialog>
+<script>const rival=async(p,o)=>(await import('./live.js')).handle(p,o)</script>
+<script>
+const main=document.querySelector('main'), names=['Orbit','Prism','Echo'],tasks=[
+['Poster design','Design a landscape poster for ECHO, an electronic music festival in Kuala Lumpur on 18 July 2027. Make the name unmistakable.',0,1],
+['Ad copy','Write an ad for noise-cancelling headphones aimed at university students. Use a short headline and one sentence.',1,2,'Mute the library whispers.|From the first lecture to the last bus, keep your playlist in focus.','Make room for focus.|Put on your headphones, quiet the café and finish that last paragraph.'],
+['Product thinking','A language app loses learners after day one. Propose one experiment and define success.',2,0,'Let learners pick tomorrow’s challenge.|After the first lesson, offer a choice of two topics. Randomize new learners and compare day-two lesson completion. Monitor first-session drop-off.','Make the next lesson feel achievable.|Test a two-minute recap against the regular second lesson. Measure next-day starts and check that weekly practice time holds steady.'],
+['UX writing','Write a friendly error message for a failed video upload. The draft is saved. Include a clear next action.',0,1,'Upload paused|Your draft is safe. Check your connection, then tap Retry.','Your video is still here|We couldn’t upload it this time. Try again now or come back to Drafts later.'],
+['Data analysis','A store’s conversion rate dipped after a redesign. What would you check before rolling it back?',1,2,'Check the measurement first|Compare orders in the payment system with purchase events. Then split the funnel by device and browser to locate a broken step.','Check who arrived|Compare traffic sources and new versus returning visitors. Reweight the new rates using last week’s traffic mix to estimate the effect of the shift.'],
+['Launch strategy','How would you test demand for an AI lecture summarizer before building it?',2,0,'Run a small pilot|Invite students to submit permitted lecture notes. Deliver a manually reviewed summary and measure how many request another within a week.','Offer a preview|Show a sample summary beside a lecture transcript. Invite students to join a pilot and measure sign-ups among those who view the example.']]
+let votes=[],idx=0,flip=Math.random()<.5,result=null
+try{votes=JSON.parse(localStorage.getItem('arena-v1')||'[]')}catch{}
+function poster(k){
+let lines='',seed=87
+if(!k)for(let j=0;j<8;j++){
+let d='M0 400'
+for(let x=0;x<=640;x+=4){seed=seed*16807%2147483647;d+=' L'+x+' '+(250+j*18+Math.sin(x/68+j*.6)*25+Math.sin(x/19+j)*6-Math.abs(320-x)*.18+seed/2147483647*6)}
+lines+='<path fill="'+['#fa7851','#e54a38','#bf2d36','#912443','#631e3b','#401737','#26152f','#151222'][j]+'" d="'+d+' L640 400Z"/>'}
+else for(let j=0;j<115;j++)lines+='<ellipse cx="327" cy="215" rx="288" ry="'+(54+j*.75)+'" transform="rotate('+(-43+j*.65)+' 327 215)" stroke="hsl('+(170+j*.57)+' 98% 74%)" stroke-width="1.3" fill="none"/>'
+return '<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg'+k+'" x2="0" y2="1"><stop stop-color="'+(k?'#090435':'#f54e32')+'"/><stop offset="1" stop-color="'+(k?'#173aff':'#ffce75')+'"/></linearGradient></defs><rect width="640" height="400" fill="url(#bg'+k+')"/>'+(k?'':'<circle cx="320" cy="211" r="124" fill="#ffe99a"/>')+lines+'<g fill="'+(k?'white':'#fff4cb')+'" text-anchor="middle" font-family="Arial" font-weight="bold"><text x="320" y="34" font-size="14" letter-spacing="5">ELECTRONIC MUSIC FESTIVAL</text><text x="313" y="'+(k?250:171)+'" font-size="168" textLength="550" lengthAdjust="spacingAndGlyphs" letter-spacing="-10" font-weight="1000" '+(k?'font-style="italic"':'fill="#271627"')+'>ECHO</text><text x="320" y="375" font-size="16" letter-spacing="4">18 JUL 2027  /  KUALA LUMPUR</text></g></svg>'}
+
+tasks.unshift(['Headphone ad','Create a commercial ad for wireless headphones aimed at university students. Make the product the focal point.',2,1])
+function phones(k){
+let c=k?'#1647cb':'#e4fc7a',ink=k?'#e9f8ff':'#141812',a=k?'#ffffff':'#57595e',b=k?'#8899b2':'#07080b'
+return `<svg viewBox="0 0 640 400"><defs><linearGradient id="m${k}" x2=".88" y2=".43"><stop stop-color="${b}"/><stop offset=".29" stop-color="${a}"/><stop offset=".7" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient><radialGradient id="s${k}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs><rect width="640" height="400" fill="${c}"/>
+${Array.from({length:18},(_,n)=>`<ellipse cx="475" cy="200" rx="${100+n*13}" ry="${80+n*8}" fill="none" stroke="${ink}" opacity=".2" transform="rotate(-50 475 200)"/>`).join('')}
+<g fill="${ink}" font-family="Arial" font-weight="bold"><text x="34" y="46" font-size="18" letter-spacing="5">SONA / 01</text><text x="30" y="155" font-size="67" letter-spacing="-4">${k?'Study':'Tune in.'}</text><text x="30" y="218" font-size="67" letter-spacing="-4">${k?'in stereo.':'Zone out.'}</text><text x="34" y="258" font-size="17">${k?'Library days. Late-night playlists.':'From class to campus.'}</text><rect x="34" y="325" width="174" height="40" rx="20"/><text x="121" y="350" text-anchor="middle" font-size="14" fill="${c}">Student offer  ↗</text></g>
+<g transform="translate(465 197) rotate(${k?22:-22})"><path d="M-115 55V-30 A115 115 0 0 1 115 -30V55" fill="none" stroke="${b}" stroke-width="34"/><path d="M-115 55V-30 A115 115 0 0 1 115 -30V55" fill="none" stroke="url(#m${k})" stroke-width="24"/>${[-1,1].map(x=>`<g transform="scale(${x} 1) translate(89 73) rotate(14)"><rect x="-47" y="-81" width="74" height="164" rx="36" fill="url(#m${k})"/><ellipse cx="17" rx="53" ry="84" fill="url(#m${k})"/><ellipse cx="24" rx="45" ry="78" fill="url(#s${k})"/><path d="M16 10L24 -11L32 10" stroke="${a}" fill="none" stroke-width="4"/></g>`).join('')}</g></svg>`}
+function choose(n){idx=n;result=null;flip=Math.random()<.5;show(0)}
+function vote(n){if(result)return;board=0;let t=tasks[idx];result={idx,a:t[2+Number(flip)],b:t[3-Number(flip)],n};votes.push(result);try{localStorage.setItem('arena-v1',JSON.stringify(votes))}catch{document.querySelector('#scope').textContent='Session only'}show(0)}
+function radar(a,b){
+let points=v=>[160+','+(108-v[0]*.73),(160+v[1]*.73)+',108','160,'+(108+v[2]*.73),(160-v[3]*.73)+',108'].join(' ')
+return '<div class="prompt" style="text-align:center"><b>Capability profile</b><br><small>Illustrative scores only · Higher is better · No live measurements</small><div style="max-width:440px;margin:auto"><svg viewBox="0 0 320 218">'+[25,50,75,100].map(n=>'<polygon fill="none" stroke="#53555d" points="'+points([n,n,n,n])+'"/>').join('')+[a,b].map((x,i)=>'<polygon stroke-width="2" fill-opacity=".2" stroke="'+(i?'#84b4ff':'#ccfa66')+'" fill="'+(i?'#84b4ff':'#ccfa66')+'" points="'+points([[95,58,74,66],[66,96,54,83],[76,71,95,49]][x])+'"/>').join('')+'<g fill="white" font-size="11" text-anchor="middle"><text x="160" y="21">Accuracy</text><text x="273" y="112">Creativity</text><text x="160" y="201">Speed</text><text x="43" y="112">Cost efficiency</text></g></svg></div><strong>'+names[a]+'</strong> &nbsp; <b style="color:#84b4ff">'+names[b]+'</b></div>'}
+function base(page){
+document.querySelectorAll('nav button').forEach((el,i)=>el.className=i===page?'on':'')
+let title=['Blind battle','Leaderboard','Vote history','Prompt Lab'][page],t=tasks[idx]
+let head='<section><div><span class="tag">AI Arena / '+['Compare','Local results','Local results','Experiment'][page]+'</span><h1>'+title+'</h1></div>'+(page===0?'<select aria-label="Task" onchange="choose(+this.value)">'+tasks.map((r,i)=>'<option value="'+i+'" '+(i===idx?'selected':'')+'>'+r[0]+'</option>').join('')+'</select>':'<button onclick="show(0)">Back to battle</button>')+'</section>'
+if(page===0){
+main.innerHTML=head+'<div class="prompt">'+t[1]+'</div><div class="grid">'+[0,1].map(i=>{
+let k=i^Number(flip),letter=i?'B':'A',win=result&&result.n===i
+return '<article class="'+(win?'winner':'')+'"><div class="row">'+letter+' &nbsp; '+(result?names[t[2+k]]:'Hidden model')+'<small>'+(win?'Your pick':idx<2?'Click to enlarge':'Text sample')+'</small></div>'+(idx<2?'<button class="zoom" aria-label="Enlarge '+letter+'" onclick="document.querySelector(dialogSelector+\' div\').innerHTML=this.innerHTML; document.querySelector(dialogSelector).showModal()">'+(idx?poster(k):phones(k))+'</button>':'<div class="copy"><h2>'+t[4+k].split('|')[0]+'</h2>'+t[4+k].split('|')[1]+'</div>')+(!result?'<button class="pick" onclick="vote('+i+')">Vote for '+letter+'</button>':'')+'</article>'}).join('')+'</div><div class="row center">'+(result?'<strong>'+(result.n===2?'Tie recorded':names[result.n?result.b:result.a]+' wins your vote')+'</strong><button class="hot" onclick="choose((idx+1)%tasks.length)">Next battle →</button>':'<button onclick="vote(2)">It’s a tie</button><button onclick="choose((idx+1)%tasks.length)">Skip →</button>')+'</div>'+(result?radar(result.a,result.b):'')
+}else if(page===3){main.innerHTML=head+'<p>Compare two prompts for the same fictional model. These paired responses are prewritten. Select a task to explore how constraints change the output.</p><select aria-label="Experiment" onchange="lab(+this.value)"><option value="0">Headphone ad</option><option value="1">Upload error</option></select><div id="lab" style="margin-top:20px"></div>';lab(0)}
+else{
+let scores=names.map((name,i)=>({name,r:1000,w:0,d:0,p:0}))
+for(let v of votes){let a=scores[v.a],b=scores[v.b],delta=24*((v.n===2?.5:1-v.n)-1/(1+10**((b.r-a.r)/400)));a.r+=delta;b.r-=delta;a.p++;b.p++;if(v.n===2){a.d++;b.d++}else (v.n?b:a).w++}
+main.innerHTML=head+'<p>'+votes.length+' local votes · Fictional models. Elo starts at 1,000 with K = 24. Repeat votes count.</p>'+(votes.length?'<table>'+(page===1?'<tr><th>Model</th><th>Played</th><th>Wins</th><th>Ties</th><th>Elo</th></tr>'+scores.sort((x,y)=>y.r-x.r).map(x=>'<tr><td>'+x.name+'</td><td>'+x.p+'</td><td>'+x.w+'</td><td>'+x.d+'</td><td><strong>'+Math.round(x.r)+'</strong></td></tr>').join(''):'<tr><th>Task</th><th>A</th><th>B</th><th>Pick</th></tr>'+votes.slice().reverse().map(v=>'<tr><td>'+tasks[v.idx][0]+'</td><td>'+names[v.a]+'</td><td>'+names[v.b]+'</td><td>'+['A','B','Tie'][v.n]+'</td></tr>').join(''))+'</table><p><button onclick="votes.pop();try{localStorage.setItem(\'arena-v1\',JSON.stringify(votes))}catch{}result=null;show('+page+')">Undo last vote</button></p>':'<div class="prompt">Vote in a battle to see your results here.</div>')}
+}
+const dialogSelector='dialog'
+function lab(n){let r=n?['Write an upload error.','Upload failed. Please try again.',tasks[4][1],'Upload failed. Your draft is safe. Tap Retry when you’re back online.','The second prompt adds reassurance and a recovery action.']:['Write a headphone ad.','Hear every detail. Discover rich, immersive sound.',tasks[2][1],'Your study bubble. Turn a noisy dorm into a quiet corner with one tap.','The audience constraint shifts the copy from a generic feature to a campus use case.'];document.querySelector('#lab').innerHTML='<div class="grid">'+[0,2].map(i=>'<article><div style="padding:22px"><strong>'+(i?'Specific':'Broad')+' prompt</strong><p>'+r[i]+'</p></div><div class="copy">'+r[i+1]+'</div></article>').join('')+'</div><p>'+r[4]+'</p>'}
+const $=s=>document.querySelector(s), safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let catalog=[],ready=false,round=null,working=false,active=0,liveRecords=[],localRounds=[]
+try{localRounds=JSON.parse(localStorage.getItem('arena-imports')||'[]')}catch{}
+const online=true
+async function api(path,data){
+ const r=await rival('/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
+ const body=await r.json();if(!r.ok)throw Error(body.error||'Unable to process the request.');return body
+}
+async function refresh(){
+ if(!online)return
+ try{const s=await api('status');catalog=s.models;ready=s.ready;liveRecords=s.records
+ $('header small').textContent=ready?'●   '+s.name+' connected':'●   No AI connected'
+ if(active===1)renderRank()
+ }catch{}
+}
+const newButton='<button class="hot" onclick="show(4)">＋ New battle</button>'
+function show(page){
+ if(working)return
+ active=page
+ if(page<4)base(page)
+ else{
+ document.querySelectorAll('nav button').forEach(el=>el.className='')
+ if(round)renderRound()
+ else composer()
+ }
+ if(page===0&&result)annotate(result,'Sample')
+ if(page===0)$('section select').insertAdjacentHTML('afterend',newButton)
+ if(page===1){main.innerHTML='<section><div><span class="tag">Rankings / Elo</span><h1>Leaderboard</h1></div>'+newButton+'</section><div class="row center"><button onclick="board=0;renderRank()">Samples</button><button onclick="board=1;renderRank()">Imported</button><button onclick="board=2;renderRank()">Live text</button></div><div id="board"></div>';renderRank()}
+ if(page===2){main.insertAdjacentHTML('beforeend','<h2>Imported & live votes</h2><p>Sample undo only affects the demo. Live votes are saved in this browser.</p>'+[...localRounds,...liveRecords].sort((a,b)=>b.time-a.time).map(r=>'<div class="prompt">'+safe(r.items.map(e=>e.model).join(' vs '))+' · <strong>'+safe(r.pick===2?'Tie':r.items[r.pick].model+' won')+'</strong> · '+r.kind+' · '+new Date(r.time).toLocaleString('en-US')+'</div>').join(''))}
+ if(page===3)$('section').insertAdjacentHTML('afterend','<button class="hot" onclick="round=null;show(4);composer(2)">Test two custom prompts ↗</button>')
+ if(round&&page!==4)main.insertAdjacentHTML('afterbegin','<button style="margin-top:12px" onclick="show(4)">Return to current round →</button>')
+}
+let board=0
+function renderRank(){
+ const box=$('#board');if(!box)return
+ document.querySelectorAll('main .center button').forEach((el,i)=>el.className=board===i?'hot':'')
+ let rows=board===0?votes.map(v=>({items:[{model:names[v.a]},{model:names[v.b]}],pick:v.n})):board===1?localRounds:liveRecords.filter(r=>r.kind===(board===2?'text':'image'))
+ let map=new Map()
+ for(const r of rows){
+ let [a,b]=r.items.map(({model})=>{if(!map.has(model))map.set(model,{model,p:0,w:0,d:0,r:1000});return map.get(model)})
+ const delta=24*((r.pick===2?.5:1-r.pick)-1/(1+10**((b.r-a.r)/400)))
+ a.r+=delta;b.r-=delta;a.p++;b.p++;if(r.pick===2){a.d++;b.d++}else (r.pick?b:a).w++
+ }
+ box.innerHTML='<p>'+rows.length+' votes · Elo starts at 1,000 · K = 24 · '+(board<2?'This browser only':'Saved in this browser')+'</p>'+(rows.length?'<table><tr><th>Model</th><th>Played</th><th>Wins</th><th>Ties</th><th>Elo</th></tr>'+[...map.values()].sort((a,b)=>b.r-a.r).map(x=>'<tr><td>'+safe(x.model)+'</td><td>'+x.p+'</td><td>'+x.w+'</td><td>'+x.d+'</td><td><strong>'+Math.round(x.r)+'</strong></td></tr>').join('')+'</table>':'<div class="prompt">No votes in this category yet.</div>')
+}
+function composer(mode=ready?1:0){
+ const attempt=crypto.randomUUID()
+
+ const menu=i=>'<label>Model '+(i+1)+'<select style="display:block;margin-top:8px;max-width:100%" id="gem'+i+'">'+catalog.map((m,j)=>'<option '+(i===j?'selected':'')+'>'+safe(m)+'</option>').join('')+'</select></label>'
+ const lab=mode===2,manual=mode===0
+ main.innerHTML='<section><div><span class="tag">Create / '+['Import','Live','Lab'][mode]+'</span><h1>'+['Bring two answers','One prompt, two models','One model, two prompts'][mode]+'</h1></div><button onclick="show(0)">View samples</button></section><div class="row center">'+['Paste answers','Live battle','Prompt Lab'].map((s,i)=>'<button class="'+(mode===i?'hot':'')+'" onclick="composer('+i+')">'+s+'</button>').join('')+'</div><form><div class="prompt">'+(manual?'Paste two text responses. We shuffle the order and hide both names before voting.':'<input type="hidden" id="kind" value="text"><div class="grid">'+menu(0)+(lab?'':menu(1))+'</div><small>Text only. Runs on the AI account you connected, which may bill you. Do not submit private data.</small>')+'<label>'+(lab?'Prompt 1':'Prompt')+'<textarea id="p" required maxlength="2000" placeholder="Create a headphone ad for university students."></textarea></label>'+(lab?'<label>Prompt 2<textarea id="q" required maxlength="2000" placeholder="Write a six-word headline about focusing in a noisy dorm."></textarea></label>':'')+(manual?'<div class="grid">'+[0,1].map(i=>'<label>Model '+(i+1)+'<input required maxlength="50" id="m'+i+'" placeholder="Model name"><textarea required maxlength="12000" id="a'+i+'" placeholder="Paste the response here"></textarea></label>').join('')+'</div>':'<p>A new comparison sends two requests to the AI account you connected and may incur charges. '+(lab?'Prompt tests stay out of the leaderboard.':'Only model names, usage, timing and votes are logged locally.')+'</p>'+(!ready?'<div class="prompt">No AI connected. Open <b>Compare apps</b> and choose <b>Connect AI</b>. You can still paste answers or try samples.</div>':''))+'<button class="hot" '+(!manual&&!ready?'disabled':'')+'>'+(manual?'Shuffle & compare':'Run two requests')+'</button><p role="status"></p></div></form>'
+ $('form').onsubmit=async e=>{
+ e.preventDefault();if(working)return
+ const val=id=>$(id).value.trim(),prompt=val('#p'),status=$('[role=status]')
+ if(!prompt||lab&&!val('#q')){status.textContent='Enter the required prompts.';return}
+ try{
+ if(manual){
+ const items=[0,1].map(i=>({model:val('#m'+i),text:val('#a'+i)}))
+ if(items.some(x=>!x.model||!x.text)||items[0].model.toLowerCase()===items[1].model.toLowerCase())throw Error('Enter two different model names and both answers.')
+ if(Math.random()<.5)items.reverse()
+ round={prompt,kind:'imported',outputs:items.map(x=>x.text),items:items.map(x=>({model:x.model}))}
+ }else{
+ const kind=val('#kind'),second=lab?val('#q'):undefined
+ working=true;status.textContent='Checking responses…'
+ document.querySelectorAll('button,select,textarea').forEach(x=>x.disabled=true)
+ round={prompt,kind,second,...await api('battle',{attempt,prompt,kind,second,firstModel:val('#gem0'),secondModel:lab?undefined:val('#gem1')})}
+ }
+ }catch(e){status.style.whiteSpace='pre-line';status.style.color='#ffcca0';status.textContent=e.message; const runBtn=$('form button');if(runBtn)runBtn.textContent='Retry comparison'}finally{working=false;document.querySelectorAll('button,select,textarea').forEach(x=>x.disabled=false)}
+ if(round)renderRound()
+ }
+}
+function readable(text){
+ const inline=t=>safe(t).replace(/\x60([^\x60]+)\x60|\*\*(.+?)\*\*|\*([^*]+)\*/g,(_,code,bold,em)=>code?'<code>'+code+'</code>':bold?'<b>'+bold+'</b>':'<em>'+em+'</em>')
+ let code=null,list='',out=[]
+ function close(){if(list)out.push('</'+list+'>');list=''}
+ for(const raw of text.split(/\r?\n/)){
+ const t=raw.trim()
+ if(/^\x60{3}/.test(t)){close();if(code){out.push('<pre>'+safe(code.join('\n'))+'</pre>');code=null}else code=[];continue}
+ if(code){code.push(raw);continue}
+ const item=t.match(/^([-+*]|\d+\.)\s+(.+)$/)
+ if(item){const tag=/^\d/.test(item[1])?'ol':'ul';if(list!==tag){close();list=tag;out.push('<'+tag+'>')}out.push('<li>'+inline(item[2])+'</li>');continue}
+ close()
+ if(!t)continue
+ const h=t.match(/^(#{1,6})\s+(.+)/)
+ if(h)out.push('<h3 class="level'+h[1].length+'">'+inline(h[2])+'</h3>')
+ else if(/^(-{3,}|\*{3,}|_{3,})$/.test(t))out.push('<hr>')
+ else if(/^\*\*[^*]{1,55}[:：]\*\*$/.test(t))out.push('<div class="label">'+inline(t)+'</div>')
+ else out.push('<p>'+inline(t)+'</p>')
+ }
+ close();if(code)out.push('<pre>'+safe(code.join('\n'))+'</pre>')
+ return out.join('')
+}
+
+function renderRound(){
+ const r=round,done=r.pick!==undefined
+ main.innerHTML='<section><div><span class="tag">'+r.kind+' / '+(r.second?'Prompt Lab':'Battle')+'</span><h1>'+(done?'Results':'Choose a favorite')+'</h1></div><button onclick="round=null;composer()">New round</button></section><div class="prompt">'+(r.second?'Prompt 1 · ':'')+safe(r.prompt)+(r.second?'<hr>Prompt 2 · '+safe(r.second):'')+'</div><div class="grid answers">'+r.outputs.map((o,i)=>{
+ const m=done?r.items[i]:null
+ return '<article class="'+(r.pick===i?'winner':'')+'"><div class="row">'+(i?'B':'A')+' · '+(done?safe(m.model)+(r.second?' / Prompt '+(m.variant+1):''):'Hidden')+(r.pick===i?' <strong>Winner</strong>':'')+'</div>'+(r.kind==='image'?'<img alt="Generated ad" width="100%" src="data:image/png;base64,'+o+'">':'<div class="reading">'+readable(o)+'</div>')+(done?(m.ms?'<p style="padding:0 16px">'+(m.ms/1000).toFixed(2)+' s total'+(m.tokens!=null?' · '+m.tokens+' tokens':'')+'</p>':''):'<button class="pick" onclick="cast('+i+')">Vote for '+(i?'B':'A')+'</button>')+'</article>'}).join('')+'</div><div class="row center">'+(done?(r.pick===2?'Tie · ':'')+(r.second?'Prompt comparison complete':'<button onclick="show(1)">See leaderboard →</button>'):'<button onclick="cast(2)">It’s a tie</button>')+'</div><p role="status"></p>'
+ if(done)annotate(r,r.kind==='imported'?'Imported':r.second?'Lab':'Live')
+}
+async function cast(pick){
+ if(working||round.pick!==undefined)return
+ working=true
+ try{
+ let r=round
+ if(r.kind==='imported'){
+ const entry={kind:r.kind,items:r.items,pick,time:Date.now()}
+ localRounds.push(entry);board=1
+ try{localStorage.setItem('arena-imports',JSON.stringify(localRounds))}catch{}
+ Object.assign(r,entry)
+ }else{Object.assign(r,await api('vote',{id:r.id,pick}));board=r.kind==='text'?2:3;await refresh()}
+ renderRound()
+ }catch(e){$('[role=status]').textContent=e.message}finally{working=false}
+}
+;
+let feedback=[]
+try{feedback=JSON.parse(localStorage.getItem('arena-reasons-v1')||'[]')}catch{}
+function annotate(r,source){
+ if(!r||document.getElementById('reasonBox'))return
+ r.noteId??=crypto.randomUUID()
+ let old=feedback.find(v=>v.id===r.noteId)
+ const div=document.createElement('div');div.id='reasonBox';div.className='prompt'
+ div.innerHTML='<strong>What made the difference?</strong><textarea id="reason" maxlength="150" placeholder="For example, the call to action was clearer."></textarea><div class="row" style="flex-wrap:wrap"><button id="saveNote">Save feedback</button><button class="hot" id="toStudio">Analyze feedback →</button><small id="saved"></small></div><small>Optional · Saved in this browser only. Review notes before sending them to a model.</small>'
+ const anchor=main.querySelector('.row.center')
+ if(anchor)anchor.after(div);else main.append(div)
+ const field=div.querySelector('textarea')
+ field.value=old?.reason||''
+ function save(){
+ let reason=field.value.trim().replace(/\s+/g,' ')
+ if(!reason){$('#saved').textContent='Add a reason first.';return false}
+ let choice=source==='Sample'?r.n:r.pick
+ let model=choice===2?'Tie':source==='Sample'?names[choice?r.b:r.a]:r.items[choice].model
+ feedback=feedback.filter(v=>v.id!==r.noteId)
+ feedback.push({id:r.noteId,source,model,reason})
+ try{localStorage.setItem('arena-reasons-v1',JSON.stringify(feedback));$('#saved').textContent='Saved'}catch{$('#saved').textContent='Saved for this session'}
+ return true
+ }
+ $('#saveNote').onclick=save
+ $('#toStudio').onclick=()=>{if(save())studio(true)}
+}
+function studio(importNotes=false){
+ let box=document.getElementById('studio')
+ if(!box){
+ box=document.createElement('iframe');box.id='studio';box.title='Briefly product studio'
+ box.style='position:fixed;inset:0;width:100%;height:100%;border:none;z-index:90;background:white'
+ box.src='studio.html'
+ box.onload=()=>box.contentWindow.postMessage({notes:feedback.slice(-30),auto:importNotes},location.origin)
+ document.body.append(box)
+ document.body.style.overflow='hidden'
+ }else{
+ box.hidden=false;document.body.style.overflow='hidden'
+ box.contentWindow.postMessage({notes:feedback.slice(-30),auto:importNotes},location.origin)
+ }}
+window.addEventListener('message',e=>{let f=document.getElementById('studio');if(!f||f.contentWindow!==e.source)return
+ if(e.data==='close'){f.hidden=true;document.body.style.overflow='';refresh().then(()=>show(active))}
+ if(e.data==='linked')refresh()
+ if(e.data==='erase'){feedback=[];try{localStorage.removeItem('arena-reasons-v1')}catch{}}
+})
+
+
+show(0);refresh();setTimeout(()=>studio(),0);if(online)setInterval(()=>{if(active===1)refresh()},5000)
+</script></html>
