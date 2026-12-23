@@ -34,14 +34,30 @@ const arr = v => Array.isArray(v) ? v : [];
 const flat = s => String(s).normalize('NFKC').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
 export const quoted = (quote, text) => flat(quote).length >= 4 && flat(text).includes(flat(quote));
 
-// apps: [{name, listing, reviews:[text]}]. A0 is the listing of the first app, A1 its first review.
+// The reviews the model reads, up to 100 per app. The newest 60 keep the natural mix of ratings and are the only ones
+// counted for sentiment. The other 40 are the next 1-2 star reviews, so rare complaints are read too, or simply the next
+// reviews where there are too few of those.
+export const MIX = 60, READ = 100;
+export function pickReviews(list) {
+  const all = list.map((r, i) => ({ n: i + 1, rating: r.rating, text: r.text })), mix = all.slice(0, MIX), rest = all.slice(MIX);
+  const low = rest.filter(r => r.rating && r.rating < 3).slice(0, READ - MIX);
+  const next = rest.filter(r => !low.includes(r)).slice(0, READ - MIX - low.length);
+  return { mix: mix.length, low: low.length, next: next.length, reviews: [...mix, ...[...low, ...next].sort((a, b) => a.n - b.n)] };
+}
+// Long samples get shorter excerpts, so that five apps still fit the free limits of the providers.
+export function excerptLength(texts, budget = 100000) {
+  let max = 360;
+  while (max > 120 && texts.reduce((s, t) => s + Math.min(t.length, max), 0) > budget) max -= 20;
+  return max;
+}
+// apps: [{name, listing, reviews:[{n, text}]}]. A0 is the listing of the first app, A1 its newest review.
 export function buildIndex(apps) {
   const index = {};
-  apps.forEach((a, i) => [a.listing, ...a.reviews].forEach((t, j) => { if (t) index[String.fromCharCode(65 + i) + j] = t; }));
+  apps.forEach((a, i) => [{ n: 0, text: a.listing }, ...a.reviews].forEach(r => { if (r.text) index[String.fromCharCode(65 + i) + r.n] = r.text; }));
   return index;
 }
 // Removes references that do not exist, drops claims left without one, and drops quotes that are not word for word.
-export function checkInsights(raw, index) {
+export function checkInsights(raw, index, mix = Infinity) {
   let removed = 0;
   const isReview = r => !r.endsWith('0') || r.length > 2;
   const refs = (v, reviewsOnly) => [...new Set(arr(v).map(x => String(x).trim().toUpperCase()))].filter(r => Object.hasOwn(index, r) && (!reviewsOnly || isReview(r))).slice(0, 12);
@@ -52,7 +68,7 @@ export function checkInsights(raw, index) {
     return o;
   };
   const sentiment = {}, used = new Set();
-  for (const k of ['positive', 'mixed', 'negative']) sentiment[k] = [...new Set(arr(raw?.sentiment?.[k]).map(x => String(x).trim().toUpperCase()))].filter(r => Object.hasOwn(index, r) && isReview(r) && !used.has(r) && used.add(r));
+  for (const k of ['positive', 'mixed', 'negative']) sentiment[k] = [...new Set(arr(raw?.sentiment?.[k]).map(x => String(x).trim().toUpperCase()))].filter(r => Object.hasOwn(index, r) && isReview(r) && +r.slice(1) <= mix && !used.has(r) && used.add(r));
   const pains = arr(raw?.pains).slice(0, 6).flatMap(x => {
     const c = claim(x); if (!c) return [];
     const q = str(x.quote, 200);

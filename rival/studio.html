@@ -55,7 +55,7 @@ body{background:#f4f5fa;color:#1e203a}#compare{width:min(1220px,94%)}#compare .h
 <button class="cta" id="go">Next sample step →</button><small id="notice">The example uses fictional interviews and competitors. Connect AI to analyze your own inputs.</small><div id="status" class="status" role="status"></div></aside>
 <div id="output"><div class="intro"><div id="source" class="eyebrow"></div><section><h1 id="name"></h1><button id="download">↓ Export PRD</button></section><p class="muted" id="audience"></p></div>
 <nav id="tabs"></nav><div id="content"></div></div></main><footer><small>Rival Research by <a href="../projects/rival.html" target="_top">Fenglin Wang</a> · Reviews come from Apple’s public feeds and belong to their authors. Reviewer names are never kept. Not affiliated with Apple or the brands compared.</small></footer>
-<script>const rival=async(p,o)=>(await import('./live.js')).handle(p,o)</script>
+<script>const rival=async(p,o)=>(await import('./live.js?v=3')).handle(p,o)</script>
 <script>
 const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const seed={idea:'Help student creators turn a rough idea into a short video they can share between classes.',voice:['I spent longer planning the shots than filming them.','When I change one scene, I lose the whole draft.','I know my topic but never know what to film first.','My data plan is small. Let me check the shots before rendering.','I want to keep the good shots and redo just one.','I need captions for people watching without sound.'],rivals:['Cutly | Offers instant rendering with limited scene controls.','Framepad | Lets me arrange shots manually but starts with an empty canvas.']}
@@ -106,7 +106,7 @@ function refreshLink(){return rival('/status').then(x=>x.json()).then(x=>{
 })}
 queueMicrotask(()=>refreshLink())
 async function openLink(){
- const L=await import('./live.js'),c=L.connection(),d=$('link')
+ const L=await import('./live.js?v=3'),c=L.connection(),d=$('link')
  d.innerHTML='<section><h2>Connect AI</h2><button onclick="this.closest(\'dialog\').close()">Close</button></section><p class="muted">Charts and statistics work without this. AI research, PRD drafts and model tests need an API key.</p><label for="lp">Provider</label><select id="lp">'+Object.entries(c.providers).map(([k,v])=>'<option value="'+k+'" '+(k===c.provider?'selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select><label for="lk">API key · <a id="lh" target="_blank" rel="noopener">Get a key ↗</a></label><input id="lk" type="password" autocomplete="off" spellcheck="false"><label for="ll">Write AI results in</label><select id="ll"><option value="zh" '+(c.lang==='zh'?'selected':'')+'>中文</option><option value="en" '+(c.lang==='en'?'selected':'')+'>English</option></select><label style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="lr" type="checkbox" style="width:auto" '+(c.kept?'checked':'')+'>Remember the key on this device</label><p class="muted">The key stays in this browser and is sent only to the provider you choose, which bills your account.</p><div class="row"><button class="cta" id="lgo">Connect</button>'+(c.on?'<button id="loff">Disconnect '+esc(c.name)+'</button>':'')+'</div><div class="status" id="lmsg" role="status"></div>'
  const help=()=>$('lh').href=c.providers[$('lp').value].keys
  $('lp').onchange=help;help()
@@ -169,23 +169,32 @@ function span(list){
  const d=list.map(v=>v.text.match(/^\d{4}-\d\d-\d\d(?= · )/)?.[0]).filter(Boolean).sort()
  return d.length?d[0]+' to '+d.at(-1)+' · ':''
 }
+function since(list){
+ const from=span(list).slice(0,4)
+ return from&&new Date().getFullYear()-from>2?' <small>since '+from+'</small>':''
+}
 function bars(values){
  let n=values.reduce((a,b)=>a+b,0)
  return '<div class="rails">'+values.map((v,j)=>'<div style="background:'+['#158674','#d4d8e5','#ec7449','#7863dd'][j]+';width:'+100*v/(n||1)+'%"></div>').join('')+'</div>'
 }
 function matrix(title,rows){return '<div class="card"><h2>'+title+'</h2><div class="compareTable"><table><thead><tr><th>Dimension</th>'+snapshot.map((x,i)=>'<th style="color:'+colors[i]+'">'+esc(short(x))+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([k,fn])=>'<tr><td><b>'+esc(k)+'</b></td>'+snapshot.map((x,i)=>'<td>'+fn(x,i)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>'}
 function finding(f){return f?'<p>'+esc(f.text)+'</p>'+(f.quote?'<blockquote>'+esc(f.quote)+'</blockquote>':'')+cites(f.refs):'<small>Insufficient evidence</small>'}
+// Numbers of the listing (0) and reviews that a finding cites. Sentiment labels are left out: they can be opened above.
+function citedIn(a,l){
+ const all=[a.summary,...a.pains,...Object.values(a.swot),...a.features,...a.ideas].flatMap(f=>f?.refs||[])
+ return [...new Set(['0',...all.filter(r=>r[0]===l).map(r=>r.slice(1))])].map(Number).sort((a,b)=>a-b)
+}
 function deepPanel(){
  if(!ai)return ''
  let s=ai.sentiment
- return '<section><h2>Research findings</h2><span class="pill">'+esc(engine)+'</span></section>'+(ai.removed!=null?'<small>Every reference and pain-point quote was checked against the reviews. Unsupported items removed: '+ai.removed+'. Review the wording before you use it.</small>':'')+'<div class="card lead">'+finding(ai.summary)+'</div><div class="pair"><div class="card"><h2>Review sentiment</h2><small>Positive / mixed or neutral / negative / unclassified</small>'+snapshot.map((x,i)=>{
+ return '<section><h2>Research findings</h2><span class="pill">'+esc(engine)+'</span></section>'+(ai.removed!=null?'<small>Every reference and pain-point quote was checked against the reviews. Unsupported items removed: '+ai.removed+'. Review the wording before you use it.</small>'+(ai.sample?'<small>Reviews read: '+snapshot.map((x,i)=>{const z=ai.sample[i];return esc(short(x))+' '+(z.mix+z.low+z.next)+' (newest '+z.mix+(z.low?', '+z.low+' older low-rated':'')+(z.next?', next '+z.next:'')+')'}).join(' · ')+'. Up to '+ai.excerpt+' characters each.</small>':''):'')+'<div class="card lead">'+finding(ai.summary)+'</div><div class="pair"><div class="card"><h2>Review sentiment</h2><small>Positive / mixed or neutral / negative / unclassified'+(ai.sample?'. Counts only the newest '+Math.max(...ai.sample.map(z=>z.mix))+' reviews per app, so extra low-rated reviews do not tilt it.':'')+'</small>'+snapshot.map((x,i)=>{
  const v=['positive','mixed','negative'].map(k=>s[k].filter(t=>t[0]===letter(i)).length)
- v.push(Math.min(24,x.list.length)-v.reduce((a,b)=>a+b,0))
+ v.push((ai.sample?ai.sample[i].mix:x.list.length)-v.reduce((a,b)=>a+b,0))
  return '<section class="line"><b>'+esc(short(x))+'</b><small>'+v.join(' / ')+'</small></section>'+bars(v)+'<details><summary>Check labels</summary>'+['positive','mixed','negative'].map(k=>'<p>'+k+' '+cites(s[k].filter(t=>t[0]===letter(i)))+'</p>').join('')+'</details>'
  }).join('')+'</div><div class="card"><h2>What frustrated users?</h2>'+ (ai.pains.map(f=>'<div class="item">'+finding(f)+'</div>').join('')||'No supported theme.')+'</div></div>'+
  matrix('Feature evidence',ai.features.map(f=>[f.label,(x,i)=>{const ids=f.refs.filter(id=>id[0]===letter(i));return ids.length?'Mentioned '+cites(ids):'<small>Not evidenced</small>'}]))+
  '<small>Only affirmative mentions in the supplied excerpts are marked. A missing reference does not establish that a feature is absent.</small><h2>Competitive landscape · SWOT</h2><div class="pair">'+Object.entries(ai.swot).map(([k,v],i)=>'<div class="card" style="border-top:3px solid '+colors[i]+'"><div class="eyebrow">'+esc(k)+'</div>'+finding(v)+'</div>').join('')+'</div><h2>Opportunities to validate</h2>'+ai.ideas.map((v,i)=>'<div class="card"><b>0'+(i+1)+' &nbsp; '+esc(v.text)+'</b><p>'+esc(v.test)+'</p>'+cites(v.refs)+'</div>').join('')+
- '<details class="appendix"><summary>Evidence index · review excerpts</summary>'+snapshot.map((x,i)=>'<h3>'+esc(x.name)+'</h3>'+[x.notes,...x.list.slice(0,24).map(v=>v.text)].map((t,j)=>'<p><b>'+letter(i)+j+'</b> '+esc(j?t.slice(0,360):t)+'</p>').join('')).join('')+'</details>'
+ '<details class="appendix"><summary>Evidence index · cited excerpts</summary>'+snapshot.map((x,i)=>'<h3>'+esc(x.name)+'</h3>'+citedIn(ai,letter(i)).map(j=>'<p><b>'+letter(i)+j+'</b> '+esc(j?x.list[j-1].text.slice(0,360):x.notes)+'</p>').join('')).join('')+'</details>'
 }
 const p100=x=>(100*x).toFixed(1)+'%'
 function wilson(k,n){
@@ -284,11 +293,11 @@ function dashboard(){
  $('report').innerHTML='<div class="stack dashboard"><section><div><div class="eyebrow">'+(fiction?'Fictional sample · ':'')+esc(stamp)+'</div><h1>Competitive overview</h1></div><div class="row tools"><button onclick="reportDownload()">JSON ↓</button><button class="cta" onclick="printBrief()">Print / Save PDF</button></div></section><small>'+esc(scopeText)+' · '+total+' written reviews · '+snapshot.length+' products · Sample ratings only</small>'+axisPanel()+
  '<div class="tiles">'+snapshot.map((x,i)=>'<div class="card" style="border-top:3px solid '+colors[i]+'"><section><b>'+esc(short(x))+'</b><small>'+x.n+' rated</small></section><span class="score">'+x.avg+'</span> / 5 <span class="chip">'+pct(x.low.length,x.n)+' low</span>'+bars([x.high.length,x.n-x.low.length-x.high.length,x.low.length])+'<small>'+x.high.length+' high · '+(x.n-x.high.length-x.low.length)+' neutral · '+x.low.length+' low</small><br><small>'+span(x.list).slice(0,-3)+'</small><details><summary>Reviews ('+x.list.length+')</summary>'+x.list.map((v,j)=>'<blockquote><b>'+letter(i)+(j+1)+' · '+(v.rating||'—')+' ★</b> '+esc(v.text)+'</blockquote>').join('')+'</details><small>'+esc(x.source)+'</small> '+(x.url?'<a href="'+x.url+'" target="_blank" rel="noopener">Store ↗</a>':'')+'</div>').join('')+'</div>'+
  '<div class="pair"><div class="card"><h2>Low-rating share</h2><small>1–2 stars / all rated reviews in this sample</small>'+sorted.map(x=>'<section class="line"><b>'+esc(short(x))+'</b><b>'+pct(x.low.length,x.n)+'</b></section><div class="track"><div style="width:'+pct(x.low.length,x.n)+';background:'+colors[snapshot.indexOf(x)]+'"></div></div><small>'+x.low.length+' of '+x.n+' rated reviews</small>').join('')+(one?'<blockquote>'+esc(short(top))+' has the highest share of low ratings in this sample. Inspect the comments before attributing a cause.</blockquote>':'')+'</div><div class="card"><h2>Complaint profile</h2><small>'+legend+'</small>'+radar()+'</div></div>'+
- statistics()+'<div class="row tools"><button class="cta" onclick="toggleLab(true)">Design an A/B test</button><button onclick="toggleLab(true);document.getElementById(&quot;testing&quot;).scrollIntoView()">Evaluate AI models</button></div><div class="card tools" id="aiBar"><h2>AI research</h2><p>Analyze up to 24 recent reviews per app (360 characters each) and listing excerpts. One request on the account you connected.</p><div class="row"><select aria-label="Analysis model" id="researchModel">'+$('model').innerHTML+'</select><button class="cta" id="analyzeAI" onclick="research()">Run AI analysis</button><button onclick="handoff()">Review inputs for PRD →</button></div><div class="status" id="news" role="status"></div></div>'+
+ statistics()+'<div class="row tools"><button class="cta" onclick="toggleLab(true)">Design an A/B test</button><button onclick="toggleLab(true);document.getElementById(&quot;testing&quot;).scrollIntoView()">Evaluate AI models</button></div><div class="card tools" id="aiBar"><h2>AI research</h2><p>Reads up to 100 reviews per app and the store listing: the newest 60, which set the sentiment split, plus up to 40 older 1–2 star reviews to find complaints. One request on the account you connected.</p><div class="row"><select aria-label="Analysis model" id="researchModel">'+$('model').innerHTML+'</select><button class="cta" id="analyzeAI" onclick="research()">Run AI analysis</button><button onclick="handoff()">Review inputs for PRD →</button></div><div class="status" id="news" role="status"></div></div>'+
  '<div class="stack" id="deep">'+deepPanel()+'</div>'+
  matrix('Low-rating themes',topics.map(([k,re])=>[k,x=>{const z=x.low.filter(v=>re.test(v.text));return !x.low.length?'—':z.length?'<details><summary>'+z.length+' / '+x.low.length+' · '+pct(z.length,x.low.length)+'</summary>'+z.map(v=>'<blockquote>'+esc(v.text)+'</blockquote>').join('')+'</details>':'0 / '+x.low.length}]))+
  '<small>Keyword matches in 1–2 star reviews only. Themes can overlap or go undetected. Zero means no keyword match.</small>'+
- '<div class="card"><h2>Product sources</h2>'+snapshot.map(x=>'<details><summary>'+esc(x.name)+'</summary><p>'+esc(x.notes||'No listing available')+(x.url?' …':'')+'</p><small>Listing excerpt only. Download price excludes subscriptions and purchases.</small></details>').join('')+'</div><small>App Store imports include up to 200 recent written reviews per product, each capped at 460 characters. AI interpretations require verification against cited excerpts.</small><dialog id="proof" style="border:none;border-radius:18px;max-width:min(580px,92%)"></dialog></div>'
+ '<div class="card"><h2>Product sources</h2>'+snapshot.map(x=>'<details><summary>'+esc(x.name)+'</summary><p>'+esc(x.notes||'No listing available')+(x.url?' …':'')+'</p><small>Listing excerpt only. Download price excludes subscriptions and purchases.</small></details>').join('')+'</div><small>App Store imports include up to 500 recent written reviews per product, each capped at 460 characters. AI interpretations require verification against cited excerpts.</small><dialog id="proof" style="border:none;border-radius:18px;max-width:min(580px,92%)"></dialog></div>'
  if(!live){$('news').innerHTML='<button class="cta" onclick="openLink()">Connect AI to run this</button>';$('researchModel').hidden=true;$('analyzeAI').disabled=true}
 }
 function printBrief(){
@@ -301,8 +310,8 @@ function printBrief(){
 async function research(){
  const model=$('researchModel').value,now=version,button=$('analyzeAI'),msg=$('news')
  if(!model)return
- const apps=snapshot.map(x=>({name:x.name,listing:x.notes.slice(0,1200),reviews:x.list.slice(0,24).map(v=>v.text.slice(0,360))}))
- button.disabled=true;msg.textContent='Reading '+apps.reduce((s,x)=>s+x.reviews.length,0)+' reviews and checking references…'
+ const apps=snapshot.map(x=>({name:x.name,listing:x.notes.slice(0,1200),reviews:x.list.map(v=>({rating:v.rating,text:v.text}))}))
+ button.disabled=true;msg.textContent='Reading '+apps.reduce((s,x)=>s+Math.min(100,x.reviews.length),0)+' reviews and checking references. This can take a few minutes…'
  try{
  const res=await rival('/insights',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,apps})})
  const payload=await res.json();if(now!==version)return
@@ -335,7 +344,7 @@ function invalidate(){ai=null;preview=false;version++;scopeText="";$('report').i
 function more(){if(products.length<5){products.push(blank());drawInputs()}else $('warning').textContent='Up to five products per comparison.'}
 function drawInputs(){
  invalidate();$('count').textContent=products.length+' / 5'
- $('inputs').innerHTML=products.map((x,i)=>'<div class="card"><section><span class="eyebrow">Product 0'+(i+1)+'</span>'+(products.length>2?'<button class="link" onclick="products.splice('+i+',1);drawInputs()">Remove</button>':'')+'</section><div class="row"><input aria-label="Product name" placeholder="App or product name" maxlength="100" value="'+esc(x.name)+'" oninput="editProduct('+i+',0,this.value)">'+(localServer?'<button onclick="lookup('+i+')">Search</button>':'')+'</div><div id="hits'+i+'"></div><label>Features & pricing notes</label><textarea rows="2" maxlength="1200" oninput="editProduct('+i+',1,this.value)">'+esc(x.notes)+'</textarea><label>Reviews · one per line</label><textarea rows="4" maxlength="24000" placeholder="2 | The app loads slowly." oninput="editProduct('+i+',2,this.value)">'+esc(x.reviews)+'</textarea><small id="src'+i+'">'+esc(x.source)+'</small></div>').join('')
+ $('inputs').innerHTML=products.map((x,i)=>'<div class="card"><section><span class="eyebrow">Product 0'+(i+1)+'</span>'+(products.length>2?'<button class="link" onclick="products.splice('+i+',1);drawInputs()">Remove</button>':'')+'</section><div class="row"><input aria-label="Product name" placeholder="App or product name" maxlength="100" value="'+esc(x.name)+'" oninput="editProduct('+i+',0,this.value)">'+(localServer?'<button onclick="lookup('+i+')">Search</button>':'')+'</div><div id="hits'+i+'"></div><label>Features & pricing notes</label><textarea rows="2" maxlength="1200" oninput="editProduct('+i+',1,this.value)">'+esc(x.notes)+'</textarea><label>Reviews · one per line</label><textarea rows="4" maxlength="250000" placeholder="2 | The app loads slowly." oninput="editProduct('+i+',2,this.value)">'+esc(x.reviews)+'</textarea><small id="src'+i+'">'+esc(x.source)+'</small></div>').join('')
 }
 function editProduct(i,j,v){
  const x=products[i];x[['name','notes','reviews'][j]]=v
@@ -422,10 +431,10 @@ async function loadOne(i,chosen){
  x.m=matchName(x.q,x.options)
  if(!x.m){x.state=x.options.length?'Confirm match':'No results';return}
  }
- x.state='Getting reviews…';paint()
+ x.state='Getting up to 500 reviews…';paint()
  const lines=await appleFetch({id:x.m.id,region:x.region})
  x.count=lines.length;x.state=x.count?x.count+' reviews'+(lines.partial?' · fewer than asked':''):'No written reviews returned'
- x.data={name:x.m.name,notes:x.m.notes,reviews:lines.join('\n'),source:'App Store '+x.region+' · '+x.m.dev+' · ID '+x.m.id+(lines.partial?' · Apple returned fewer than the 200 asked for':''),url:'https://apps.apple.com/'+x.region.toLowerCase()+'/app/id'+x.m.id}
+ x.data={name:x.m.name,notes:x.m.notes,reviews:lines.join('\n'),source:'App Store '+x.region+' · '+x.m.dev+' · ID '+x.m.id+(lines.partial?' · Apple returned fewer than the 500 asked for':''),url:'https://apps.apple.com/'+x.region.toLowerCase()+'/app/id'+x.m.id}
  }catch(e){x.state=e.message}finally{x.pending=false;finish()}
 }
 function startBatch(){if(working)return;clearWorld();
@@ -642,7 +651,7 @@ async function collectWorld(x){
   try{
    const found=(await appleFetch({region:r,name:String(x.m.id)})).find(t=>t.id===x.m.id)
    if(!found){x.cells.push({r,state:'Listing not found'});continue}
-   const lines=await appleFetch({id:x.m.id,region:r,limit:100})
+   const lines=await appleFetch({id:x.m.id,region:r})
    x.cells.push({...recordZone(r,lines),listing:found.name,partial:lines.partial})
   }catch(e){x.cells.push({r,state:'Request failed · '+e.message})}
  }
@@ -689,14 +698,14 @@ function endWorld(){
 function cellWorld(c,m){
  if(!c?.n)return '<small>— '+esc(c?.state||'No match')+'</small>'
  const k=c.low.length,n=c.n
- return '<details><summary><strong style="font-size:21px">'+pct(k,n)+'</strong> · '+k+'/'+n+(c.partial?' <small>short sample</small>':'')+'</summary><small>'+(c.partial?'Apple returned fewer than the 100 asked for. ':'')+span(c.rows)+'95% Wilson interval '+wilson(k,n).map(p=>pct(p,1)).join(' – ')+'</small>'+(worldExample?'':'<p><a target="_blank" rel="noopener" href="https://apps.apple.com/'+c.r.toLowerCase()+'/app/id'+m.id+'">'+esc(c.listing)+' ↗</a></p>')+'<div style="max-height:220px;overflow:auto">'+c.rows.map(y=>'<p>'+y.rating+' ★ '+esc(y.text)+'</p>').join('')+'</div></details>'
+ return '<details><summary><strong style="font-size:21px">'+pct(k,n)+'</strong> · '+k+'/'+n+(c.partial?' <small>short sample</small>':'')+(c.rows.length?since(c.rows):'')+'</summary><small>'+(c.partial?'Apple returned fewer than the 500 asked for. ':'')+span(c.rows)+'95% Wilson interval '+wilson(k,n).map(p=>pct(p,1)).join(' – ')+'</small>'+(worldExample?'':'<p><a target="_blank" rel="noopener" href="https://apps.apple.com/'+c.r.toLowerCase()+'/app/id'+m.id+'">'+esc(c.listing)+' ↗</a></p>')+'<div style="max-height:220px;overflow:auto">'+c.rows.map(y=>'<p>'+y.rating+' ★ '+esc(y.text)+'</p>').join('')+'</div></details>'
 }
 function renderWorld(){
  chooseAxis(worlds.map(x=>[x.m?.name||x.q,(x.m?.notes||'').slice(0,360)]))
  const x=worlds[axisApp],data=x.cells.filter(c=>c.low?.length).map(c=>({...c,name:zones[c.r]}))
  const heading=Object.values(zones).map(z=>'<th>'+z+'</th>').join('')
  const grid=worlds.map((v,i)=>'<tr><td><b>'+esc(v.q)+'</b><br><small>'+esc(v.m?v.m.name+' · '+v.m.dev+(worldExample?'':' · '+v.m.id):v.note)+'</small>'+(v.options.length?'<select style="max-width:200px" onchange="changeWorld('+i+',this.selectedIndex-1)"><option>Choose / retry…</option>'+v.options.map(t=>'<option>'+esc(t.name+' · '+t.dev)+'</option>').join('')+'</select>':'')+'</td>'+Object.keys(zones).map((r,j)=>'<td>'+cellWorld(v.cells[j],v.m)+'</td>').join('')+'</tr>').join('')
- $('world').innerHTML=(worldExample?demoMenu():'')+'<div class="card"><div class="eyebrow">'+(worldExample?'FICTIONAL DATA':'APP STORE')+' / US · MY · CN</div><h2>Low-rating share by market</h2><p>1–2 stars / written reviews. Open a percentage for reviews and a 95% interval. Missing data is excluded.</p><div style="overflow:auto"><table style="min-width:720px;width:100%"><thead><tr><th>App / publisher</th>'+heading+'</tr></thead><tbody>'+grid+'</tbody></table></div><small>Up to 100 recent reviews per listing. Dates may differ. These samples do not represent all users. Regional editions with different IDs are excluded.</small></div>'+axisPanel()+'<div class="card"><h2>What comes up in low ratings?</h2><select onchange="axisApp=this.selectedIndex;renderWorld()">'+worlds.map((v,i)=>'<option '+(axisApp===i?'selected':'')+'>'+esc(v.q)+'</option>').join('')+'</select><div class="pair"><div>'+(data.length?worldRadar(data,topics)+data.map((v,i)=>'<b style="color:'+colors[i]+'"> ● '+v.name+' ('+v.low.length+')</b> ').join(''):'No low-rated reviews available.')+'</div><div style="overflow:auto"><table><tr><th>Topic</th>'+heading+'</tr>'+topics.map(([t,re])=>'<tr><td>'+t+'</td>'+Object.keys(zones).map((r,j)=>{const low=x.cells[j]?.low||[],hits=low.filter(y=>re.test(y.text));return '<td>'+(!low.length?'—':!hits.length?'0/'+low.length:'<details><summary>'+hits.length+'/'+low.length+'</summary>'+hits.map(y=>'<p>'+esc(y.text)+'</p>').join('')+'</details>')+'</td>'}).join('')+'</tr>').join('')+'</table><p>English, Chinese and Malay keyword matches in low-rated reviews. Topics can overlap. Language coverage varies. Higher means more mentions, not better performance.</p></div></div><button onclick="saveFile(&quot;market-samples.json&quot;,JSON.stringify({profile:axisMeta(),fictional:worldExample,markets:zones,apps:worlds},null,2))">Export samples</button></div>'
+ $('world').innerHTML=(worldExample?demoMenu():'')+'<div class="card"><div class="eyebrow">'+(worldExample?'FICTIONAL DATA':'APP STORE')+' / US · MY · CN</div><h2>Low-rating share by market</h2><p>1–2 stars / written reviews. Open a percentage for reviews and a 95% interval. Missing data is excluded.</p><div style="overflow:auto"><table style="min-width:720px;width:100%"><thead><tr><th>App / publisher</th>'+heading+'</tr></thead><tbody>'+grid+'</tbody></table></div><small>Up to 500 recent reviews per listing, the most Apple provides. Quiet markets reach back years, so a start year is shown for samples older than two years. These samples do not represent all users. Regional editions with different IDs are excluded.</small></div>'+axisPanel()+'<div class="card"><h2>What comes up in low ratings?</h2><select onchange="axisApp=this.selectedIndex;renderWorld()">'+worlds.map((v,i)=>'<option '+(axisApp===i?'selected':'')+'>'+esc(v.q)+'</option>').join('')+'</select><div class="pair"><div>'+(data.length?worldRadar(data,topics)+data.map((v,i)=>'<b style="color:'+colors[i]+'"> ● '+v.name+' ('+v.low.length+')</b> ').join(''):'No low-rated reviews available.')+'</div><div style="overflow:auto"><table><tr><th>Topic</th>'+heading+'</tr>'+topics.map(([t,re])=>'<tr><td>'+t+'</td>'+Object.keys(zones).map((r,j)=>{const low=x.cells[j]?.low||[],hits=low.filter(y=>re.test(y.text));return '<td>'+(!low.length?'—':!hits.length?'0/'+low.length:'<details><summary>'+hits.length+'/'+low.length+'</summary>'+hits.map(y=>'<p>'+esc(y.text)+'</p>').join('')+'</details>')+'</td>'}).join('')+'</tr>').join('')+'</table><p>English, Chinese and Malay keyword matches in low-rated reviews. Topics can overlap. Language coverage varies. Higher means more mentions, not better performance.</p></div></div><button onclick="saveFile(&quot;market-samples.json&quot;,JSON.stringify({profile:axisMeta(),fictional:worldExample,markets:zones,apps:worlds},null,2))">Export samples</button></div>'
 }
 const demoIndustries={
  office:['Productivity','task manager',['Sync error','Gagal segerak','同步闪退'],['Sharing is difficult','Susah kongsi','无法共享'],['Missing templates','Tiada templat','模板太少']],

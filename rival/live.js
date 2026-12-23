@@ -1,6 +1,6 @@
 // Takes the place of the old Windows backend (Rival-Industry.cmd). Same routes, but everything runs in the visitor's browser.
-import * as C from './core.js';
-import * as N from './net.js';
+import * as C from './core.js?v=3';
+import * as N from './net.js?v=3';
 
 const read = (k, d, s = localStorage) => { try { return JSON.parse(s.getItem('rival-' + k)) ?? d; } catch { return d; } };
 const write = (k, v, s = localStorage) => { try { v == null ? s.removeItem('rival-' + k) : s.setItem('rival-' + k, JSON.stringify(v)); } catch { /* storage blocked: still works until reload */ memory[k] = v; } };
@@ -9,7 +9,7 @@ const link = () => memory.link ?? read('link', null, sessionStorage) ?? read('li
 
 const SAY = {
   key: 'The API key was rejected. Check it and connect again.', denied: 'This key cannot use that model.', balance: 'The model account has no balance left.',
-  rate: 'Rate limit or quota reached. Wait a minute and retry, or choose another model.', timeout: 'No answer within 3 minutes. Try a faster model.', network: 'Could not reach the model provider. Check your network.',
+  rate: 'Rate limit or quota reached. Wait a minute and retry, or choose another model.', timeout: 'No answer within 5 minutes. Try a faster model.', network: 'Could not reach the model provider. Check your network.',
   gone: 'This model is not available to your account. Choose another one from the list.', overload: 'This model is overloaded right now. Wait a minute or choose another one.',
   server: 'The model provider failed. Try again later.', request: 'That model rejected the request. Choose another one.', format: 'The model returned an incomplete answer. Retry or choose another model.',
   evidence: 'The answer was not supported by the reviews, so it was withheld. Retry or choose another model.', connect: 'Connect an AI model first.',
@@ -34,18 +34,20 @@ const rounds = new Map();
 const ROUTES = {
   async status() { const l = link(); return { models: l ? N.orderModels(l.provider, l.models) : [], ready: !!l, name: l && N.PROVIDERS[l.provider].name, records: read('votes', []) }; },
 
-  async apple({ region, name, id, limit = 200 }) {
+  async apple({ region, name, id, limit = 500 }) {
     const m = String(region).toLowerCase();
     try { return id ? await N.reviewLines(id, m, limit) : await N.findApps(name, m); }
     catch (e) { throw Error(e.message === 'busy' ? 'Apple is limiting requests. Wait a minute.' : 'App Store unreachable. Retry.'); }
   },
 
   async insights({ model, apps }) {
-    const index = C.buildIndex(apps), a = await ask(model, `You are a product analyst comparing competing apps for a product manager who is planning a rival product. ${GUARD}
+    const picks = apps.map(x => C.pickReviews(x.reviews)), max = C.excerptLength(picks.flatMap(p => p.reviews.map(r => r.text)));
+    const read = apps.map((x, i) => ({ name: x.name, listing: x.listing, reviews: picks[i].reviews.map(r => ({ n: r.n, text: r.text.slice(0, max) })) }));
+    const index = C.buildIndex(read), a = await ask(model, `You are a product analyst comparing competing apps for a product manager who is planning a rival product. ${GUARD}
 Shape: {"summary":{"text":"","refs":["A1"]},"sentiment":{"positive":["A1"],"mixed":["A2"],"negative":["B1"]},"features":[{"label":"","refs":["A0","B3"]}],"pains":[{"text":"","quote":"","refs":["A2"]}],"swot":{"Strengths":{"text":"","refs":[]},"Weaknesses":{"text":"","refs":[]},"Opportunities":{"text":"","refs":[]},"Threats":{"text":"","refs":[]}},"ideas":[{"text":"","test":"","refs":[]}]}
-The input lists evidence by reference. The number 0 is the store listing of that app and other numbers are reviews. Classify every review exactly once under sentiment. Give 3 to 6 features that are affirmatively mentioned, 3 to 5 pains, a SWOT of the compared apps as a group, and 2 to 4 ideas, each with a concrete test and its metric. Every item needs refs that directly support it. Each pain needs a quote of 6 to 100 characters copied exactly from one of its refs in the original language. Never state market size, revenue or any number that is not in the input. Write in ${lang()}, except for quotes.`,
-      { apps: apps.map((x, i) => ({ app: x.name, evidence: Object.fromEntries([x.listing, ...x.reviews].map((t, j) => [String.fromCharCode(65 + i) + j, t])) })) });
-    return C.checkInsights(C.extractJSON(a.text), index);
+The input lists evidence by reference. The number 0 is the store listing of that app and other numbers are reviews. Classify the reviews numbered 1 to ${C.MIX} of each app under sentiment, each exactly once. Reviews with higher numbers were added mostly because of their low ratings: use them for pains, features, swot and ideas, never list them under sentiment, and do not present them as the typical opinion. Give 3 to 6 features that are affirmatively mentioned, 3 to 5 pains, a SWOT of the compared apps as a group, and 2 to 4 ideas, each with a concrete test and its metric. Every item needs refs that directly support it. Each pain needs a quote of 6 to 100 characters copied exactly from one of its refs in the original language. Never state market size, revenue or any number that is not in the input. Write in ${lang()}, except for quotes.`,
+      { apps: apps.map((x, i) => ({ app: x.name, evidence: Object.fromEntries(Object.entries(index).filter(([id]) => id[0] === String.fromCharCode(65 + i))) })) });
+    return { ...C.checkInsights(C.extractJSON(a.text), index, C.MIX), sample: picks.map(({ mix, low, next }) => ({ mix, low, next })), excerpt: max };
   },
 
   async generate({ brief, model }) {

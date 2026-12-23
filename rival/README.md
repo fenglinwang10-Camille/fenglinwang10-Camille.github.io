@@ -8,4 +8,8 @@ Compares 2 to 5 iPhone apps using live App Store reviews. Static files only: no 
 - `core.js` parsing and the evidence checks on model output
 - `case.html` action camera case study
 
+Sample sizes: up to 500 reviews per app and market (Apple's cap). The AI analysis reads up to 100 per app: the newest 60, which alone set the sentiment split, plus up to 40 older 1-2 star reviews (or the next newest).
+
+After changing a script, raise `?v=` in every import and in the iframe address: browsers keep old copies for ten minutes.
+
 Tests: `node --test rival/test/*.mjs`

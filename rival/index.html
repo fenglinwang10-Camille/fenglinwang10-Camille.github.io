@@ -5,7 +5,7 @@
 label{display:block;margin:18px 0;color:#ccd0d9}input,textarea{display:block;resize:vertical;background:#101112;width:100%;border:1px solid #41434a;border-radius:9px;color:white;font:16px/1.55 Arial;margin-top:9px;padding:12px}textarea{min-height:105px}button:disabled{opacity:.45;cursor:not-allowed}main{overflow-wrap:anywhere}section>div:first-child{margin-right:auto}th,td{text-align:left}hr{border:0;border-top:1px solid var(--edge)}@media(max-width:700px){nav{gap:0;flex-wrap:wrap}nav button{padding:8px}section{flex-wrap:wrap}}  .answers article{display:flex;flex-direction:column}.answers .reading{flex:1;padding:24px clamp(18px,3vw,32px);background:#202329;line-height:1.62;color:#e4e7ee;font-size:16px}.reading p{margin:0 0 14px;color:inherit}.reading b,.reading h3{color:white}.reading h3{margin:20px 0 10px;line-height:1.22;font-size:19px;letter-spacing:-.02em}.reading h3.level1{font-size:26px}.reading .label{margin:20px 0 5px;font-size:12px;text-transform:uppercase;letter-spacing:1.3px}.reading .label b{color:var(--lime)}.reading :first-child{margin-top:0}.reading hr{margin:20px 0}.reading pre,.reading code{background:#121417;border-radius:6px;padding:3px}.reading pre{white-space:pre-wrap;padding:12px}.reading ul,.reading ol{padding-left:22px}.reading li{margin-bottom:6px}.answers .row{flex-wrap:wrap}@media(max-width:700px){.reading h3.level1{font-size:22px}} </style><header><b class="logo"><i></i>AI Arena</b><nav><button onclick="show(0)">Battle</button><button onclick="show(1)">Leaderboard</button><button onclick="show(2)">History</button><button onclick="show(3)">Prompt Lab</button><button onclick="studio()" style="color:#ccfa66">Compare apps ↗</button></nav><small>● &nbsp; No AI connected</small></header>
 <main></main><footer><span>AI Arena &nbsp; / &nbsp; Fenglin Wang</span><span>Samples use fictional models · <span id="scope">Local data</span></span></footer>
 <dialog><div id="art"></div><button onclick="this.parentNode.close()">Close</button></dialog>
-<script>const rival=async(p,o)=>(await import('./live.js')).handle(p,o)</script>
+<script>const rival=async(p,o)=>(await import('./live.js?v=3')).handle(p,o)</script>
 <script>
 const main=document.querySelector('main'), names=['Orbit','Prism','Echo'],tasks=[
 ['Poster design','Design a landscape poster for ECHO, an electronic music festival in Kuala Lumpur on 18 July 2027. Make the name unmistakable.',0,1],
@@ -198,7 +198,7 @@ function studio(importNotes=false){
  if(!box){
  box=document.createElement('iframe');box.id='studio';box.title='Briefly product studio'
  box.style='position:fixed;inset:0;width:100%;height:100%;border:none;z-index:90;background:white'
- box.src='studio.html'
+ box.src='studio.html?v=3'
  box.onload=()=>box.contentWindow.postMessage({notes:feedback.slice(-30),auto:importNotes},location.origin)
  document.body.append(box)
  document.body.style.overflow='hidden'

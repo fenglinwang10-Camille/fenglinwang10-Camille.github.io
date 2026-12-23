@@ -1,5 +1,5 @@
 // Network access: Apple's public App Store endpoints, and the model provider the user picks.
-import { parseFeed, dedupe, toLine, toListing } from './core.js';
+import { parseFeed, dedupe, toLine, toListing } from './core.js?v=3';
 
 const APPLE = 'https://itunes.apple.com';
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -96,11 +96,11 @@ export async function askModel(id, key, model, { system, user, json = true }) {
   const p = PROVIDERS[id], started = performance.now();
   let text, inp, total;
   if (id === 'gemini') {
-    const j = await call(`${p.base}/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ ...(system && { systemInstruction: { parts: [{ text: system }] } }), contents: [{ role: 'user', parts: [{ text: user }] }], ...(json && { generationConfig: { responseMimeType: 'application/json' } }) }) }, 180000);
+    const j = await call(`${p.base}/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ ...(system && { systemInstruction: { parts: [{ text: system }] } }), contents: [{ role: 'user', parts: [{ text: user }] }], ...(json && { generationConfig: { responseMimeType: 'application/json' } }) }) }, 300000);
     text = (j.candidates?.[0]?.content?.parts ?? []).filter(x => !x.thought).map(x => x.text ?? '').join('');
     inp = j.usageMetadata?.promptTokenCount; total = j.usageMetadata?.totalTokenCount;
   } else {
-    const j = await call(`${p.base}/chat/completions`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify({ model, messages: [...(system ? [{ role: 'system', content: system }] : []), { role: 'user', content: user }], ...(json && { response_format: { type: 'json_object' } }) }) }, 180000);
+    const j = await call(`${p.base}/chat/completions`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify({ model, messages: [...(system ? [{ role: 'system', content: system }] : []), { role: 'user', content: user }], ...(json && { response_format: { type: 'json_object' } }) }) }, 300000);
     text = j.choices?.[0]?.message?.content ?? '';
     inp = j.usage?.prompt_tokens; total = j.usage?.total_tokens;
   }

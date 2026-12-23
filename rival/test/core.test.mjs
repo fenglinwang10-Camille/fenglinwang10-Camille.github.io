@@ -18,7 +18,7 @@ test('review lines stay on one line, keep the rating and are capped', () => {
 });
 test('duplicates are removed', () => assert.equal(C.dedupe([{ id: '1' }, { id: '1' }, { id: '2' }]).length, 2));
 
-const index = C.buildIndex([{ listing: 'Edit video', reviews: ['The app crashes when I export', 'Love “it”'] }, { listing: 'Fly', reviews: ['Cannot connect'] }]);
+const index = C.buildIndex([{ listing: 'Edit video', reviews: [{ n: 1, text: 'The app crashes when I export' }, { n: 2, text: 'Love “it”' }] }, { listing: 'Fly', reviews: [{ n: 1, text: 'Cannot connect' }] }]);
 test('evidence index numbers listing and reviews', () => assert.deepEqual(Object.keys(index), ['A0', 'A1', 'A2', 'B0', 'B1']));
 test('invented references, fake quotes and unsupported claims are removed', () => {
   const r = C.checkInsights({
@@ -36,7 +36,7 @@ test('invented references, fake quotes and unsupported claims are removed', () =
 });
 test('an answer with nothing left is withheld', () => assert.throws(() => C.checkInsights({ pains: [{ text: 'x', refs: [] }] }, index), /evidence/));
 test('A10 and A20 count as reviews, not listings', () => {
-  const big = C.buildIndex([{ listing: 'l', reviews: Array.from({ length: 24 }, (_, i) => 'review number ' + i) }]);
+  const big = C.buildIndex([{ listing: 'l', reviews: Array.from({ length: 24 }, (_, i) => ({ n: i + 1, text: 'review number ' + i })) }]);
   assert.deepEqual(C.checkInsights({ sentiment: { positive: ['A10', 'A20', 'A0'] }, pains: [{ text: 'p', quote: 'review number 9', refs: ['A10'] }] }, big).sentiment.positive, ['A10', 'A20']);
 });
 test('quotes tolerate curly quotes and spacing only', () => {
@@ -70,4 +70,23 @@ test('a missing model, an overload and other failures are told apart', async t =
     t.mock.method(globalThis, 'fetch', async () => new Response('{}', { status }));
     await assert.rejects(N.askModel('gemini', 'test', 'gemini-2.5-flash', { user: 'hi' }), { message: code });
   }
+});
+
+test('the AI sample is the newest 60 plus older low ratings, and keeps the original review numbers', () => {
+  const list = Array.from({ length: 500 }, (_, i) => ({ rating: i % 10 ? 5 : 1, text: 't' + (i + 1) })), p = C.pickReviews(list);
+  assert.deepEqual([p.mix, p.low, p.next, p.reviews.length], [60, 40, 0, 100]);
+  assert.ok(p.reviews.slice(60).every(r => r.rating === 1 && r.text === 't' + r.n));
+  const few = C.pickReviews(list.slice(0, 90));
+  assert.deepEqual([few.mix, few.low, few.next, few.reviews.length], [60, 3, 27, 90]);
+  assert.equal(C.pickReviews(list.slice(0, 4)).reviews.length, 4);
+});
+test('added low ratings can be cited but never count as sentiment', () => {
+  const idx = C.buildIndex([{ listing: 'L', reviews: [{ n: 1, text: 'fine app' }, { n: 300, text: 'it crashes daily' }] }]);
+  const r = C.checkInsights({ sentiment: { positive: ['A1'], negative: ['A300'] }, pains: [{ text: 'Crash', quote: 'crashes daily', refs: ['A300'] }] }, idx, C.MIX);
+  assert.deepEqual(r.sentiment, { positive: ['A1'], mixed: [], negative: [] });
+  assert.equal(r.pains.length, 1);
+});
+test('excerpts shrink when a comparison is very large', () => {
+  assert.equal(C.excerptLength(['x'.repeat(400)]), 360);
+  assert.equal(C.excerptLength(Array(500).fill('x'.repeat(460))), 200);
 });
