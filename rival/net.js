@@ -67,7 +67,7 @@ export const PROVIDERS = {
   qwen: { name: 'Qwen 通义千问', keys: 'https://bailian.console.aliyun.com/?tab=model#/api-key', base: 'https://dashscope.aliyuncs.com/compatible-mode/v1', prefer: /^qwen-?(plus|flash)/i, only: /^qwen/i, skip: /vl|audio|omni|image|ocr|tts|asr|mt|coder|math|realtime|embedding|livetranslate/i },
   gemini: { name: 'Google Gemini', keys: 'https://aistudio.google.com/apikey', base: 'https://generativelanguage.googleapis.com/v1beta', prefer: /flash/i, only: /^gemini/i, skip: /image|live|tts|embedding|audio|robotics|computer/i },
 };
-const FAIL = { 401: 'key', 402: 'balance', 403: 'denied', 429: 'rate' };
+const FAIL = { 401: 'key', 402: 'balance', 403: 'denied', 404: 'gone', 429: 'rate', 503: 'overload', 529: 'overload' };
 async function call(url, init, ms) {
   let r, text;
   try { r = await fetch(url, { ...init, signal: AbortSignal.timeout(ms), credentials: 'omit', referrerPolicy: 'no-referrer' }); text = await r.text(); }
@@ -75,12 +75,22 @@ async function call(url, init, ms) {
   if (!r.ok) throw Error(r.status === 400 ? (/api.?key/i.test(text) ? 'key' : 'request') : FAIL[r.status] ?? 'server');
   try { return JSON.parse(text); } catch { throw Error('server'); }
 }
+// First in the list is what the page preselects. Gemini also lists models that refuse new accounts (2.5) or are shut down
+// (2.0 and older), so its newest stable Flash goes first, 2.5 goes last and older ones are left out.
+export function orderModels(id, names) {
+  const p = PROVIDERS[id], fits = [...new Set(names)].filter(n => (!p.only || p.only.test(n)) && !p.skip?.test(n));
+  const byName = (a, b) => p.prefer.test(b) - p.prefer.test(a) || a.length - b.length || a.localeCompare(b);
+  if (id !== 'gemini') return fits.sort(byName);
+  const version = n => +(n.match(/^gemini-(\d+(?:\.\d+)?)/)?.[1] ?? 3); // names without a number, such as gemini-flash-latest, follow the current model
+  const old = n => version(n) < 3, trial = n => /preview|exp/i.test(n), lite = n => /lite/i.test(n);
+  return fits.filter(n => version(n) >= 2.5).sort((a, b) => old(a) - old(b) || p.prefer.test(b) - p.prefer.test(a) || trial(a) - trial(b) || lite(a) - lite(b) || version(b) - version(a) || byName(a, b));
+}
 export async function listModels(id, key) {
   const p = PROVIDERS[id];
   let names;
   if (id === 'gemini') names = ((await call(`${p.base}/models?pageSize=200`, { headers: { 'x-goog-api-key': key } }, 20000)).models ?? []).filter(m => m.supportedGenerationMethods?.includes('generateContent')).map(m => m.name.replace('models/', ''));
   else names = ((await call(`${p.base}/models`, { headers: { Authorization: 'Bearer ' + key } }, 20000)).data ?? []).map(m => m.id);
-  return [...new Set(names)].filter(n => (!p.only || p.only.test(n)) && !p.skip?.test(n)).sort((a, b) => p.prefer.test(b) - p.prefer.test(a) || a.length - b.length || a.localeCompare(b));
+  return orderModels(id, names);
 }
 export async function askModel(id, key, model, { system, user, json = true }) {
   const p = PROVIDERS[id], started = performance.now();

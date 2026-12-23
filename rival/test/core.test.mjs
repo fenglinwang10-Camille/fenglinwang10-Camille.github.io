@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as C from '../core.js';
+import * as N from '../net.js';
 
 const entry = (id, rating, title, text) => ({ id: { label: id }, 'im:rating': { label: rating }, title: { label: title }, content: { label: text }, updated: { label: '2026-12-22T02:00:55-07:00' }, author: { name: { label: 'Someone Private' } } });
 
@@ -59,3 +60,14 @@ test('custom dimensions cannot carry markup or patterns', () => {
   assert.deepEqual(r.axes[0].words, ['crash', '闪退', 'a9b']);
 });
 test('evaluation batches must match the input length', () => assert.throws(() => C.checkLabels({ pred: [{ label: 'positive' }] }, 2), /format/));
+
+test('Gemini preselects the newest stable Flash, keeps 2.5 last and drops older models', () => {
+  const got = N.orderModels('gemini', ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-3.1-pro-preview', 'gemini-3-flash-preview', 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash', 'gemini-3.8-flash', 'gemini-flash-latest', 'gemini-2.5-flash-image', 'gemma-3']);
+  assert.deepEqual(got, ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview', 'gemini-2.5-flash']);
+});
+test('a missing model, an overload and other failures are told apart', async t => {
+  for (const [status, code] of [[404, 'gone'], [503, 'overload'], [500, 'server'], [429, 'rate']]) {
+    t.mock.method(globalThis, 'fetch', async () => new Response('{}', { status }));
+    await assert.rejects(N.askModel('gemini', 'test', 'gemini-2.5-flash', { user: 'hi' }), { message: code });
+  }
+});

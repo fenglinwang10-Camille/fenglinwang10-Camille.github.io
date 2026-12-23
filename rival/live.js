@@ -9,7 +9,8 @@ const link = () => memory.link ?? read('link', null, sessionStorage) ?? read('li
 
 const SAY = {
   key: 'The API key was rejected. Check it and connect again.', denied: 'This key cannot use that model.', balance: 'The model account has no balance left.',
-  rate: 'Rate limit or quota reached. Wait a minute and retry.', timeout: 'No answer within 3 minutes. Try a faster model.', network: 'Could not reach the model provider. Check your network.',
+  rate: 'Rate limit or quota reached. Wait a minute and retry, or choose another model.', timeout: 'No answer within 3 minutes. Try a faster model.', network: 'Could not reach the model provider. Check your network.',
+  gone: 'This model is not available to your account. Choose another one from the list.', overload: 'This model is overloaded right now. Wait a minute or choose another one.',
   server: 'The model provider failed. Try again later.', request: 'That model rejected the request. Choose another one.', format: 'The model returned an incomplete answer. Retry or choose another model.',
   evidence: 'The answer was not supported by the reviews, so it was withheld. Retry or choose another model.', connect: 'Connect an AI model first.',
 };
@@ -31,7 +32,7 @@ export const connection = () => { const l = link(); return { provider: l?.provid
 
 const rounds = new Map();
 const ROUTES = {
-  async status() { const l = link(); return { models: l?.models ?? [], ready: !!l, name: l && N.PROVIDERS[l.provider].name, records: read('votes', []) }; },
+  async status() { const l = link(); return { models: l ? N.orderModels(l.provider, l.models) : [], ready: !!l, name: l && N.PROVIDERS[l.provider].name, records: read('votes', []) }; },
 
   async apple({ region, name, id, limit = 200 }) {
     const m = String(region).toLowerCase();
