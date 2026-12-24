@@ -1,5 +1,5 @@
 // Network access: Apple's public App Store endpoints, and the model provider the user picks.
-import { parseFeed, dedupe, toLine, toListing } from './core.js?v=3';
+import { parseFeed, dedupe, toLine, toListing } from './core.js?v=4';
 
 const APPLE = 'https://itunes.apple.com';
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -92,15 +92,42 @@ export async function listModels(id, key) {
   else names = ((await call(`${p.base}/models`, { headers: { Authorization: 'Bearer ' + key } }, 20000)).data ?? []).map(m => m.id);
   return orderModels(id, names);
 }
-export async function askModel(id, key, model, { system, user, json = true }) {
+// Google answers these older names with the next model, so trying them after it would only repeat the same failure.
+const SAME = { 'gemini-3.7-flash': 'gemini-3.8-flash', 'gemini-3.5-flash': 'gemini-3.6-flash' };
+export function nextModels(id, model, models) {
+  const p = PROVIDERS[id], real = n => SAME[n] ?? n, seen = new Set([real(model)]);
+  const others = orderModels(id, models).filter(n => p.prefer.test(n) && !/preview|exp|latest|gemini-2/i.test(n));
+  return [model, ...others.filter(n => !seen.has(real(n)) && seen.add(real(n)))].slice(0, 3);
+}
+// Busy models refuse requests or leave them hanging, so another model of the same provider takes over.
+// A quick refusal is tried once more first. The last model gets the longest wait, because nothing comes after it.
+export async function askFirst(id, key, model, models, request, onStep = () => {}, pause = 2000) {
+  const plan = nextModels(id, model, models);
+  for (const [i, name] of plan.entries()) {
+    for (let attempt = 0; ; attempt++) {
+      onStep({ model: name, after: plan[i - 1] });
+      const started = Date.now();
+      try { return { ...await askModel(id, key, name, { ...request, quick: true, limit: i < plan.length - 1 ? 75000 : 180000 }), model: name }; }
+      catch (e) {
+        if (!['overload', 'server', 'timeout', 'gone', 'rate'].includes(e.message)) throw e;
+        if (attempt === 0 && e.message === 'overload' && Date.now() - started < 10000) { await wait(pause); continue; }
+        if (i === plan.length - 1) throw plan.length > 1 && ['overload', 'timeout', 'server'].includes(e.message) ? Error('allbusy') : e;
+        break;
+      }
+    }
+  }
+}
+export async function askModel(id, key, model, { system, user, json = true, quick = false, limit = 300000 }) {
   const p = PROVIDERS[id], started = performance.now();
   let text, inp, total;
+  // Less thinking is enough for sorting reviews and answers sooner. Gemini 2.5 rejects this setting.
+  const settings = { ...(json && { responseMimeType: 'application/json' }), ...(quick && !/^gemini-2/.test(model) && { thinkingConfig: { thinkingLevel: 'low' } }) };
   if (id === 'gemini') {
-    const j = await call(`${p.base}/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ ...(system && { systemInstruction: { parts: [{ text: system }] } }), contents: [{ role: 'user', parts: [{ text: user }] }], ...(json && { generationConfig: { responseMimeType: 'application/json' } }) }) }, 300000);
+    const j = await call(`${p.base}/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ ...(system && { systemInstruction: { parts: [{ text: system }] } }), contents: [{ role: 'user', parts: [{ text: user }] }], generationConfig: settings }) }, limit);
     text = (j.candidates?.[0]?.content?.parts ?? []).filter(x => !x.thought).map(x => x.text ?? '').join('');
     inp = j.usageMetadata?.promptTokenCount; total = j.usageMetadata?.totalTokenCount;
   } else {
-    const j = await call(`${p.base}/chat/completions`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify({ model, messages: [...(system ? [{ role: 'system', content: system }] : []), { role: 'user', content: user }], ...(json && { response_format: { type: 'json_object' } }) }) }, 300000);
+    const j = await call(`${p.base}/chat/completions`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify({ model, messages: [...(system ? [{ role: 'system', content: system }] : []), { role: 'user', content: user }], ...(json && { response_format: { type: 'json_object' } }) }) }, limit);
     text = j.choices?.[0]?.message?.content ?? '';
     inp = j.usage?.prompt_tokens; total = j.usage?.total_tokens;
   }

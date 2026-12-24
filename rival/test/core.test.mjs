@@ -90,3 +90,29 @@ test('excerpts shrink when a comparison is very large', () => {
   assert.equal(C.excerptLength(['x'.repeat(400)]), 360);
   assert.equal(C.excerptLength(Array(500).fill('x'.repeat(460))), 200);
 });
+
+const LIST = ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-3.1-pro-preview', 'gemini-2.5-flash'];
+test('the fallback order starts with the chosen model and skips names that lead to the same one', () => {
+  assert.deepEqual(N.nextModels('gemini', 'gemini-3.8-flash', LIST), ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite']);
+  assert.deepEqual(N.nextModels('gemini', 'gemini-3.5-flash', LIST), ['gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite']);
+});
+test('a busy model is retried once, then the next one answers', async t => {
+  const asked = [], steps = [];
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    asked.push(url.match(/models\/([^:]+)/)[1]);
+    if (url.includes('3.8')) return new Response('{}', { status: 503 });
+    assert.equal(JSON.parse(init.body).generationConfig.thinkingConfig.thinkingLevel, 'low');
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{}' }] } }] }));
+  });
+  const a = await N.askFirst('gemini', 'test', 'gemini-3.8-flash', LIST, { user: 'hi' }, s => steps.push(s.model), 0);
+  assert.equal(a.model, 'gemini-3.6-flash');
+  assert.deepEqual(asked, ['gemini-3.8-flash', 'gemini-3.8-flash', 'gemini-3.6-flash']);
+  assert.equal(steps.at(-1), 'gemini-3.6-flash');
+});
+test('a rejected key stops at once, and all models being busy has its own message', async t => {
+  let n = 0, status = 401;
+  t.mock.method(globalThis, 'fetch', async () => { n++; return new Response('{}', { status }); });
+  await assert.rejects(N.askFirst('gemini', 'x', 'gemini-3.8-flash', LIST, { user: 'hi' }, undefined, 0), { message: 'key' });
+  assert.equal(n, 1); status = 503;
+  await assert.rejects(N.askFirst('gemini', 'x', 'gemini-3.8-flash', LIST, { user: 'hi' }, undefined, 0), { message: 'allbusy' });
+});

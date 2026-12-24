@@ -55,7 +55,7 @@ body{background:#f4f5fa;color:#1e203a}#compare{width:min(1220px,94%)}#compare .h
 <button class="cta" id="go">Next sample step →</button><small id="notice">The example uses fictional interviews and competitors. Connect AI to analyze your own inputs.</small><div id="status" class="status" role="status"></div></aside>
 <div id="output"><div class="intro"><div id="source" class="eyebrow"></div><section><h1 id="name"></h1><button id="download">↓ Export PRD</button></section><p class="muted" id="audience"></p></div>
 <nav id="tabs"></nav><div id="content"></div></div></main><footer><small>Rival Research by <a href="../projects/rival.html" target="_top">Fenglin Wang</a> · Reviews come from Apple’s public feeds and belong to their authors. Reviewer names are never kept. Not affiliated with Apple or the brands compared.</small></footer>
-<script>const rival=async(p,o)=>(await import('./live.js?v=3')).handle(p,o)</script>
+<script>const rival=async(p,o)=>(await import('./live.js?v=4')).handle(p,o)</script>
 <script>
 const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const seed={idea:'Help student creators turn a rough idea into a short video they can share between classes.',voice:['I spent longer planning the shots than filming them.','When I change one scene, I lose the whole draft.','I know my topic but never know what to film first.','My data plan is small. Let me check the shots before rendering.','I want to keep the good shots and redo just one.','I need captions for people watching without sound.'],rivals:['Cutly | Offers instant rendering with limited scene controls.','Framepad | Lets me arrange shots manually but starts with an empty canvas.']}
@@ -106,7 +106,7 @@ function refreshLink(){return rival('/status').then(x=>x.json()).then(x=>{
 })}
 queueMicrotask(()=>refreshLink())
 async function openLink(){
- const L=await import('./live.js?v=3'),c=L.connection(),d=$('link')
+ const L=await import('./live.js?v=4'),c=L.connection(),d=$('link')
  d.innerHTML='<section><h2>Connect AI</h2><button onclick="this.closest(\'dialog\').close()">Close</button></section><p class="muted">Charts and statistics work without this. AI research, PRD drafts and model tests need an API key.</p><label for="lp">Provider</label><select id="lp">'+Object.entries(c.providers).map(([k,v])=>'<option value="'+k+'" '+(k===c.provider?'selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select><label for="lk">API key · <a id="lh" target="_blank" rel="noopener">Get a key ↗</a></label><input id="lk" type="password" autocomplete="off" spellcheck="false"><label for="ll">Write AI results in</label><select id="ll"><option value="zh" '+(c.lang==='zh'?'selected':'')+'>中文</option><option value="en" '+(c.lang==='en'?'selected':'')+'>English</option></select><label style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="lr" type="checkbox" style="width:auto" '+(c.kept?'checked':'')+'>Remember the key on this device</label><p class="muted">The key stays in this browser and is sent only to the provider you choose, which bills your account.</p><div class="row"><button class="cta" id="lgo">Connect</button>'+(c.on?'<button id="loff">Disconnect '+esc(c.name)+'</button>':'')+'</div><div class="status" id="lmsg" role="status"></div>'
  const help=()=>$('lh').href=c.providers[$('lp').value].keys
  $('lp').onchange=help;help()
@@ -125,13 +125,13 @@ $('go').onclick=async()=>{
  const b={idea:$('idea').value.trim(),voice:lines('voice'),rivals:lines('rivals')}
  if(!b.idea||!b.voice.length||b.voice.length>30||b.rivals.length>8){$('status').textContent='Add a project idea, 1–30 comments and up to 8 competitor notes.';return}
  const fromSample=b.rivals.some(x=>x.includes("Fictional sample"))||b.voice.some(x=>seed.voice.includes(x))||b.rivals.some(x=>seed.rivals.includes(x))
- $('status').textContent='Analyzing comments and drafting three screens…'
+ const wait=waiting($('status'),'Analyzing comments and drafting three screens')
  const controls=[...document.querySelectorAll('aside input,aside textarea,aside button,aside select,#sample')];controls.forEach(e=>e.disabled=true)
  try{
- const resp=await rival('/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({brief:b,model:$('model').value})})
- const data=await resp.json();if(!resp.ok)throw Error(data.error||'Generation failed.')
- result=data;brief=b;demo=fromSample;tab=step=0;picks=[];draft=makeDoc(result,b);render();$('status').textContent='Draft ready. Check the evidence before exporting.';$('output').scrollIntoView()
- }catch(e){$('status').textContent=e.message}finally{controls.forEach(e=>e.disabled=false)}
+ const resp=await rival('/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({brief:b,model:$('model').value}),onStep:wait.onStep})
+ wait.stop(); const data=await resp.json();if(!resp.ok)throw Error(data.error||'Generation failed.')
+ result=data;brief=b;demo=fromSample;tab=step=0;picks=[];draft=makeDoc(result,b);render();useModel(data.model);$('status').textContent='Draft ready, written by '+data.model+'. Check the evidence before exporting.';$('output').scrollIntoView()
+ }catch(e){wait.stop();$('status').textContent=e.message}finally{controls.forEach(e=>e.disabled=false)}
 }
 let savedNotes=[]
 function bring(){
@@ -307,17 +307,26 @@ function printBrief(){
  window.addEventListener('afterprint',()=>details.forEach(d=>d.open=shown.includes(d)),{once:true})
  window.print()
 }
+// Shows which model is working and for how long, so a slow provider does not look like a frozen page.
+function waiting(box,what){
+ let now='',after='',from=Date.now()
+ const draw=()=>{box.textContent=(after?after+' did not answer. Switched to another model. ':'')+(now?now+' · ':'')+what+' · '+Math.round((Date.now()-from)/1000)+' s'}
+ const timer=setInterval(draw,1000);draw()
+ return {onStep:x=>{now=x.model;after=x.after||'';draw()},stop:()=>clearInterval(timer)}
+}
+// The next request starts with the model that answered.
+function useModel(name){for(const id of ['researchModel','model','axisModel'])if($(id)&&[...$(id).options].some(o=>o.value===name))$(id).value=name}
 async function research(){
  const model=$('researchModel').value,now=version,button=$('analyzeAI'),msg=$('news')
  if(!model)return
  const apps=snapshot.map(x=>({name:x.name,listing:x.notes.slice(0,1200),reviews:x.list.map(v=>({rating:v.rating,text:v.text}))}))
- button.disabled=true;msg.textContent='Reading '+apps.reduce((s,x)=>s+Math.min(100,x.reviews.length),0)+' reviews and checking references. This can take a few minutes…'
+ button.disabled=true;const wait=waiting(msg,'Reading '+apps.reduce((s,x)=>s+Math.min(100,x.reviews.length),0)+' reviews. If a model is busy or silent for 75 s, another one takes over')
  try{
- const res=await rival('/insights',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,apps})})
- const payload=await res.json();if(now!==version)return
+ const res=await rival('/insights',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,apps}),onStep:wait.onStep})
+ wait.stop();const payload=await res.json();if(now!==version)return
  if(!res.ok)throw Error(payload.error||'Analysis unavailable')
- ai=payload;engine=model+' · AI draft';$('deep').innerHTML=deepPanel();msg.textContent='Select a reference such as A1 to inspect the original review.';$('deep').scrollIntoView()
- }catch(err){msg.textContent=err.message}finally{button.disabled=false}
+ ai=payload;engine=payload.model+' · AI draft';useModel(payload.model);$('deep').innerHTML=deepPanel();msg.textContent=(payload.model!==model?model+' was busy, so '+payload.model+' wrote this. ':'')+'Select a reference such as A1 to inspect the original review.';$('deep').scrollIntoView()
+ }catch(err){wait.stop();msg.textContent=err.message}finally{button.disabled=false}
 }
 
 
